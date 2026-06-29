@@ -1,94 +1,95 @@
 ---
 name: write-cumcm-paper
-description: Stage, verify, write, and typeset Chinese papers for the China Undergraduate Mathematical Contest in Modeling (CUMCM/国赛) from user-provided problem statements, per-question solution ideas, source code, data, numerical outputs, and result figures. Use whenever Codex needs to inventory a mathematical-modeling project, reproduce results without modifying originals, audit assumptions, draft or revise a CUMCM paper section by section, rebuild publication-quality figures from verified data, create LaTeX/PDF output, optionally export DOCX, organize supporting materials, or generate the required AI-use statement.
+description: Write, revise, and typeset high-quality Chinese CUMCM papers from user-provided problem statements, per-question solution ideas, code, data, process notes, numerical results, and figures. Use when Codex needs to turn a mathematical-modeling project into a coherent contest paper, strengthen its reasoning and exposition without changing the supplied modeling route, create compliant LaTeX/PDF or optional DOCX output, organize appendices and supporting files, check the 2026 CUMCM format, or prepare the required AI-use details.
 ---
 
 # Write CUMCM Paper
 
-Produce an evidence-backed Chinese CUMCM paper through explicit approval gates. Treat the user's model, code, data, and outputs as authoritative source artifacts, not material to silently repair.
+Turn the user's completed or substantially completed modeling work into a defensible CUMCM paper. Writing is the default task. Preserve the supplied solution route and make its reasoning, equations, results, and conclusions legible to judges.
 
-## Non-Negotiable Rules
+## Operating Contract
 
-- Keep the original project read-only. Copy it to an isolated verification workspace before running code.
-- Never modify the user's model, algorithm, parameters, source code, or supplied results without explicit authorization. Put diagnoses and suggestions in a separate report.
-- Never invent data, results, derivations, assumptions, citations, validation outcomes, or references.
-- Distinguish `已复现`, `部分复现`, `无法复现`, `存在冲突`, and `用户确认但未复现`.
-- When reproduction fails, state the exact file, command, environment, failure location, expected result, actual result, likely causes, and affected paper content.
-- Continue independent sections when one question is blocked; pause only the affected result-dependent content.
-- Use an unverified supplied result only after the user explicitly confirms it. Do not imply in the paper that it was reproduced.
-- Ask before installing dependencies or changing the execution environment.
-- Create independent validation scripts only inside the verification workspace. Do not patch the original solution.
-- Require user approval at every gate below. Do not skip a gate unless the user explicitly requests it.
+- Treat the problem statement, solution ideas, code, data, outputs, and figures as source material. Do not silently replace the model or optimize a different problem.
+- Do not invent data, numerical results, derivations, tests, citations, parameter sources, or claims of superiority.
+- Complete harmless exposition gaps—definitions, transitions, notation, and derivation steps—when they follow uniquely from the supplied route.
+- Ask only when a missing choice would change the model, result, or conclusion. Do not stop at routine approval gates.
+- When materials conflict, identify the exact conflict and continue with unaffected writing. Use a clearly marked placeholder only where the conflict blocks a result.
+- Keep diagnostics and internal checks out of formal prose unless they are part of the model analysis.
+- Verify or rerun code only when requested, when a result cannot be interpreted, or when materials materially disagree. Never make reproduction a prerequisite for writing.
+- Preserve original files. Put generated papers, optional verification work, and revised figures in separate directories.
 
-## Load References Selectively
+## Read References As Needed
 
-- Read [references/writing-rules.md](references/writing-rules.md) before outlining or drafting prose.
-- Read [references/assumptions-and-modeling.md](references/assumptions-and-modeling.md) before proposing assumptions, model names, derivations, pseudocode, or innovation claims.
-- Read [references/formulas-figures-tables.md](references/formulas-figures-tables.md) before writing equations, tables, captions, plots, or redrawing figures.
-- Read [references/verification-and-results.md](references/verification-and-results.md) before running code, comparing outputs, validating models, or reporting numerical results.
-- Read [references/citations-appendix-ai.md](references/citations-appendix-ai.md) before researching sources, building supporting materials, writing appendices, or producing the AI-use statement.
-- Read [references/latex-output.md](references/latex-output.md) before creating LaTeX, PDF, or DOCX deliverables.
+- Before outlining or drafting, read [references/official-2026-format.md](references/official-2026-format.md) and [references/writing-rules.md](references/writing-rules.md).
+- Before adding assumptions, derivations, model names, or contribution claims, read [references/assumptions-and-modeling.md](references/assumptions-and-modeling.md).
+- Before creating equations, figures, tables, or captions, read [references/formulas-figures-tables.md](references/formulas-figures-tables.md).
+- Before checking code or outputs, read [references/verification-and-results.md](references/verification-and-results.md).
+- Before references, appendices, supporting files, or AI disclosure, read [references/citations-appendix-ai.md](references/citations-appendix-ai.md).
+- Before generating LaTeX, PDF, or DOCX, read [references/latex-output.md](references/latex-output.md).
 
-## Stage 1: Inventory Materials
+## Workflow
 
-1. Accept a flexible project directory; do not require fixed names or subdirectories.
-2. Run `scripts/inventory_materials.py <project-dir> --format markdown` when a directory is provided.
-3. Map every problem part to its idea notes, code, input data, outputs, and figures.
-4. Report missing, ambiguous, duplicate, stale, or apparently unrelated files.
-5. Produce a material manifest and wait for approval.
+### 1. Map The Evidence
 
-## Stage 2: Reproduce In Isolation
+1. Accept individual files or a flexible project directory; do not require fixed names.
+2. When a directory is supplied, run `scripts/inventory_materials.py <project-dir> --format markdown`.
+3. For each question map: requirement → idea → model/algorithm → code/data → result/figure → validation.
+4. Separate writing gaps from modeling gaps. Resolve writing gaps directly; report only modeling gaps affecting correctness or a requested answer.
+5. Infer a paper plan and proceed unless competing interpretations would materially change it.
 
-1. Run `scripts/create_verification_workspace.py <project-dir> <verification-dir>` to make a clean copy.
-2. Detect languages, entry points, dependencies, expected commands, inputs, and outputs.
-3. Ask before installing any missing dependency.
-4. Run the unchanged code in the copied workspace and retain commands, logs, environment details, exit codes, outputs, and timing.
-5. Compare generated values and figures with supplied results using suitable numerical tolerances and visual checks.
-6. Produce a reproduction report with one status per claim or output and wait for approval.
+### 2. Design The Argument
 
-## Stage 3: Design The Paper
+1. Default to the original contest title. Propose another title only when it is more precise and the user wants one.
+2. Build the body around the questions, not around a catalogue of algorithms.
+3. For each question specify its direct answer, evidence, necessary equations, solving steps, result display, and suitable check.
+4. Reuse shared definitions and models; explain how later questions extend earlier ones.
+5. Plan figures and tables for information value. Do not add decorative or repeated displays.
 
-1. Use the original contest problem title unchanged.
-2. Build this default order: `题目 -> 摘要与关键词 -> 问题重述 -> 问题分析 -> 模型假设 -> 符号说明 -> 各问的模型建立、求解、结果与检验 -> 模型评价与改进 -> 参考文献 -> 附录 -> AI工具使用说明`.
-3. Build a per-question reasoning chain, model relationship map, unified symbol table, figure/table plan, and citation plan.
-4. Wait for approval of the detailed outline.
+### 3. Draft The Result-Bearing Body
 
-## Stage 4: Audit Assumptions
+Write the body before the abstract. Use only the subsections the question needs:
 
-1. Create an internal table with `候选假设 | 是否题设已知 | 必要性 | 使用位置 | 依据 | 失效影响 | 处理`.
-2. Delete restated givens, empty assurances, irrelevant conveniences, unsupported distributions, and duplicated assumptions.
-3. Validate data-dependent assumptions before stating them as facts.
-4. Submit the assumption audit to the user and wait for approval.
+`问题分析 → 数据或变量准备 → 模型建立 → 求解方法 → 结果表示与分析 → 检验或讨论 → 本问结论`
 
-## Stage 5: Draft Each Problem Part
+- Explain why the mathematical representation matches the question.
+- Define important symbols and connect each constraint to a real condition.
+- Describe standard algorithms through their role, inputs, key parameters, modifications, stopping rule, and outputs in this problem; avoid textbook surveys.
+- Put decisive results in the body and explain their meaning, comparison, feasibility, or limitation.
+- Adjust depth by question; do not force identical subsection counts or equal lengths.
+- Add concise pseudocode or a problem-specific flowchart only when it improves reproducibility or explains a nontrivial process.
 
-1. Draft one problem part at a time using `问题分析 -> 变量与准备 -> 模型建立 -> 求解方法 -> 参数依据 -> 结果表示 -> 结果分析 -> 模型检验 -> 本问结论` as applicable.
-2. Explain why the selected model fits the actual problem. Do not reproduce textbook descriptions of standard algorithms.
-3. Add concise pseudocode or a flowchart when the algorithm is complex or is a genuine contribution. Never paste complete runnable source code into the paper or appendix.
-4. Complete definitions, necessary derivations, and transitions only when they preserve the user's model meaning. Ask before adding a new assumption or material modeling choice.
-5. Wait for approval after each problem part.
+### 4. Complete The Paper
 
-## Stage 6: Complete Front And Back Matter
+1. Write concise restatement, overall analysis, necessary assumptions, and a unified symbol table after the argument is stable.
+2. Evaluate the model from demonstrated properties: strengths, scope, weaknesses, and actionable improvements.
+3. Write the abstract last. Give every question its method, principal result, and conclusion.
+4. Keep the Chinese abstract and 3–5 Chinese keywords on the first page. Do not use cross-references in place of answers.
+5. Add authentic references, the supporting-material list, complete runnable source code in the appendix, and the separate AI-use details required by current rules.
 
-1. Finalize the abstract after the result-bearing body is stable, but place it at the front.
-2. Keep the Chinese abstract and 3-5 Chinese keywords on one page. Do not add an English abstract unless the current official rules require it.
-3. Ensure every requested problem has a direct result in the abstract. Never use `详见正文`, `见图`, `见表`, or `见附件` instead of a result.
-4. Complete model evaluation, improvements, references, supporting-material index, appendix previews, and AI-use statement.
+### 5. Typeset And Audit
 
-## Stage 7: Typeset And Audit
+1. Copy `assets/latex-template/` into the output directory; never draft inside the installed skill.
+2. Use a supplied current-year official template when available; otherwise use the built-in 2026 baseline.
+3. Run `scripts/build_latex.py <main.tex>` and `scripts/audit_paper.py <main.tex> --log <main.log>`.
+4. Inspect every PDF page visually for the one-page abstract, margins, page count, headings, formulas, captions, floats, references, page breaks, and identity leakage.
+5. Deliver source, PDF, supporting files, and `AI工具使用详情.pdf`. Export DOCX only when requested and verify it separately.
 
-1. Copy `assets/latex-template/` into the paper output directory and adapt it to the current official template when one is supplied.
-2. Treat LaTeX and compiled PDF as the formal outputs. Export DOCX only when requested.
-3. Run `scripts/build_latex.py <main.tex>` and then `scripts/audit_paper.py <main.tex> --log <main.log>`.
-4. Inspect every page visually for overflow, broken formulas, detached captions, unreadable plots, bad page breaks, and abstract/keyword spillover.
-5. Check symbols, units, numbering, cross-references, significant digits, cited results, reference authenticity, and AI-use markers.
-6. Deliver the LaTeX source, PDF, supporting-material folder, reproduction report, and audit report.
+## Optional Verification Mode
 
-## Output Boundaries
+Use only under the conditions in the operating contract:
 
-- Use objective phrasing such as `本文`, `本研究`, and `本模型`; use `我们` sparingly.
-- Report body and abstract values with 3-4 significant digits unless domain accuracy requires otherwise. Retain full precision in supporting files.
-- Redraw or improve figures only from verified data, in new files, with separate plotting code and user approval. Preserve original figures and code.
-- Put complete large tables in CSV/XLSX supporting files. Show only representative and conclusion-bearing rows in the body; describe fields and files in the appendix.
-- Cite only sources actually used for modeling, algorithms, validation, or parameter justification. Do not pad references with policy or generic background material.
-- Describe contributions conservatively. Do not call a standard method original; claim innovation only when the evidence identifies a concrete new structure, substantive modification, or problem-specific combination.
+1. Create an isolated copy with `scripts/create_verification_workspace.py`; never patch originals.
+2. Record commands, environment, inputs, outputs, errors, and tolerances.
+3. Label internal claims as `已核对`, `部分一致`, `无法核对`, or `材料冲突`.
+4. Ask before installing dependencies or changing the environment.
+5. Keep diagnostics separate; change formal prose only after evidence or user direction resolves the issue.
+
+## Quality Bar
+
+- Every question has a direct, visible answer in both body and abstract.
+- The chain from assumptions and variables to model, solution, result, and conclusion is traceable.
+- Important values, units, precision, and conclusions agree across prose, equations, tables, figures, and abstract.
+- Model building and solving are explained; neither code listings nor result dumps replace mathematical exposition.
+- Innovation claims are concrete and conservative; citations and validations are real.
+- No generic AI filler, fabricated evidence, unresolved placeholders, identity information, or rule violations remain.
+- The 2026 electronic-paper baseline is met: A4, margins at least 2.5 cm, summary first page, no contents page, body at most 30 pages, and complete code in the appendix.
