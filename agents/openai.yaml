@@ -1,0 +1,6 @@
+interface:
+  display_name: "国赛数学建模论文"
+  short_description: "阶段式复现、撰写、校验并排版全国大学生数学建模竞赛论文。"
+  default_prompt: "使用 $write-cumcm-paper 读取我的项目目录，隔离复现结果，并分阶段撰写国赛数学建模论文。"
+policy:
+  allow_implicit_invocation: true

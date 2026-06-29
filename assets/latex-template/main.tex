@@ -1,0 +1,95 @@
+\documentclass[UTF8,zihao=-4,a4paper,fontset=fandol]{ctexart}
+\usepackage{cumcm-paper}
+
+\title{赛题原题目}
+
+\begin{document}
+
+\maketitle
+
+\begin{cumcmabstract}
+本文围绕赛题要求建立统一的总体建模路线。摘要首段应在约四行内概括研究对象、核心方法与整体结果。
+
+针对问题一，说明采用的方法、建立的模型、求解思路，并直接给出保留3--4位有效数字的关键结果及模型检验结论。对\textbf{核心模型}和\textbf{关键方法}进行选择性加粗，摘要应直接呈现答案。
+\end{cumcmabstract}
+
+\keywords{研究对象；核心模型；求解算法；模型检验}
+
+\newpage
+
+\section{问题重述}
+
+用自己的语言简明重述背景、条件和各子问题，不照抄题面，不改变问题要求。
+
+\section{问题分析}
+
+说明如何把现实问题转化为数学问题，以及各步骤之间的逻辑关系。
+
+\section{模型假设}
+
+这里只写经过必要性、使用位置和依据审查的假设，不复述题目已知条件。
+
+\section{符号说明}
+
+\begin{table}[H]
+  \centering
+  \caption{主要符号及其含义}
+  \label{tab:symbols}
+  \begin{tabular}{ccc}
+    \toprule
+    符号 & 含义 & 单位 \\
+    \midrule
+    $t$ & 时间 & \si{\second} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{问题一的模型建立与求解}
+
+\subsection{模型建立}
+
+先定义变量和模型依据，再给出数学关系。只给重要或需要引用的公式编号，例如
+\begin{equation}
+  y=f(x;\theta).
+  \label{eq:model}
+\end{equation}
+
+\subsection{求解方法}
+
+说明算法思想、步骤、关键参数和终止条件。复杂算法可给出精简伪代码，但不粘贴完整源代码。
+
+\subsection{结果与检验}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\rule{0pt}{42mm}\rule{0.75\linewidth}{0pt}}
+  \caption{问题一模型求解结果示意}
+  \label{fig:result-one}
+\end{figure}
+
+正文直接回答题目，解释图\ref{fig:result-one}和表\ref{tab:symbols}中的关键结果，并给出适合本模型的误差、稳定性或其他检验。
+
+\section{模型评价与改进}
+
+具体说明模型优点、适用边界、缺点和可执行改进。所有贡献描述都应有证据支持。
+
+\begin{thebibliography}{99}
+  \bibitem{example} 作者. 与模型方法直接相关的文献题名[J]. 期刊, 年, 卷(期): 页码.
+\end{thebibliography}
+
+\appendix
+\section{支撑材料索引}
+
+列出代码、完整数据和结果文件的名称、用途、运行环境、输入输出及复现状态。完整源代码作为额外支撑材料提交，不粘贴在论文中。
+
+\section{AI工具使用说明}
+
+[1] 工具名称，模型名称，提供方，使用日期范围。
+
+标注1：摘要部分（末尾加注）
+
+本段文字由AI工具辅助整理，经作者核验并修改；核心建模思想、代码与结果判断由作者独立完成。
+
+\end{document}
+
+
