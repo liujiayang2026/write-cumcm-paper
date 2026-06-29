@@ -33,9 +33,10 @@ def main() -> int:
         "摘要环境": r"\begin{cumcmabstract}",
         "关键词": r"\keywords{",
         "问题重述": r"\section{问题重述}",
-        "模型假设": r"\section{模型假设}",
         "参考文献": r"\begin{thebibliography}",
-        "AI工具使用说明": r"AI工具使用说明",
+        "附录": r"\appendix",
+        "支撑材料清单": r"支撑材料",
+        "完整源程序代码": r"完整源程序代码",
     }
     for label, token in required.items():
         if token not in text:
@@ -60,8 +61,14 @@ def main() -> int:
             if "\\label{" not in block:
                 warnings.append(f"第{index}个{name}缺少label，无法稳定交叉引用")
 
-    if re.search(r"\\begin\{(?:lstlisting|minted)\}", text):
-        warnings.append("检测到源代码环境；论文中不得粘贴完整可运行源代码，请确认仅为必要伪代码")
+    if r"\tableofcontents" in text:
+        errors.append("2026电子版论文不得设置目录")
+    if not re.search(r"\\(?:lstinputlisting|begin\{(?:lstlisting|minted)\})", text):
+        errors.append("附录未检测到完整源代码载入或代码环境")
+    if re.search(r"(?:TODO|待补充|待确认|交付前必须|占位)", text, re.I):
+        warnings.append("检测到未清理的占位或待办文字")
+    if re.search(r"(?:C:\\\\Users\\\\[^\\\s]+|/home/[^/\s]+)", text):
+        warnings.append("检测到可能泄露用户名的绝对路径")
     if re.search(r"(?:原创|首次提出|突破性)", text):
         warnings.append("检测到高风险创新措辞；必须有明确证据支持")
     if re.search(r"(?:数据真实可靠|计算机运行正常|不考虑其他因素)", text):

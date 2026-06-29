@@ -10,6 +10,8 @@
 \RequirePackage{float}
 \RequirePackage{subcaption}
 \RequirePackage{siunitx}
+\RequirePackage{listings}
+\RequirePackage{xurl}
 \RequirePackage{algorithm}
 \RequirePackage{algpseudocode}
 \RequirePackage{enumitem}
@@ -24,6 +26,19 @@
 \captionsetup[table]{position=top,name=表}
 \floatname{algorithm}{算法}
 \sisetup{detect-all,group-digits=false}
+\lstset{
+  basicstyle=\ttfamily\zihao{5},
+  numbers=left,
+  numberstyle=\tiny,
+  frame=single,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  captionpos=t
+}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt}
 \linespread{1.32}
@@ -74,3 +89,4 @@
 \newcommand{\aimark}[1]{（#1）}
 \newcommand{\diff}{\mathop{}\!\mathrm{d}}
 \newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\supportfile}[3]{\texttt{#1} & #2 & #3 \\}

@@ -1,6 +1,7 @@
 \documentclass[UTF8,zihao=-4,a4paper,fontset=fandol]{ctexart}
 \usepackage{cumcm-paper}
 
+% 电子版论文入口：不加入承诺书、编号页或目录。
 \title{赛题原题目}
 
 \begin{document}
@@ -56,7 +57,7 @@
 
 \subsection{求解方法}
 
-说明算法思想、步骤、关键参数和终止条件。复杂算法可给出精简伪代码，但不粘贴完整源代码。
+说明算法在本题中的输入、步骤、关键参数、终止条件和输出。复杂过程可给出精简伪代码；完整源代码统一收入附录。
 
 \subsection{结果与检验}
 
@@ -80,15 +81,32 @@
 \appendix
 \section{支撑材料索引}
 
-列出代码、完整数据和结果文件的名称、用途、运行环境、输入输出及复现状态。完整源代码作为额外支撑材料提交，不粘贴在论文中。
+\begin{longtable}{p{0.24\textwidth}p{0.15\textwidth}p{0.40\textwidth}}
+  \caption{支撑材料文件清单}\label{tab:support-files}\\
+  \toprule
+  文件名 & 对应问题 & 用途及输入输出 \\
+  \midrule
+  \endfirsthead
+  \toprule
+  文件名 & 对应问题 & 用途及输入输出 \\
+  \midrule
+  \endhead
+  \supportfile{code/problem1.py}{问题一}{读取题目数据，求解问题一并输出主要结果}
+  \supportfile{data/result1.csv}{问题一}{保存问题一完整数值结果}
+  \bottomrule
+\end{longtable}
 
-\section{AI工具使用说明}
+\section{完整源程序代码}
 
-[1] 工具名称，模型名称，提供方，使用日期范围。
+按文件分节收入全部可运行代码，不以伪代码、节选或外部链接替代。例如：
 
-标注1：摘要部分（末尾加注）
+\subsection{问题一程序：problem1.py}
 
-本段文字由AI工具辅助整理，经作者核验并修改；核心建模思想、代码与结果判断由作者独立完成。
+\IfFileExists{code/problem1.py}{%
+  \lstinputlisting[language=Python]{code/problem1.py}
+}{%
+  \textbf{交付前必须将完整的 code/problem1.py 放入此处并消除本提示。}
+}
 
 \end{document}
 
