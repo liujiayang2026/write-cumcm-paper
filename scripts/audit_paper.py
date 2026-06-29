@@ -37,6 +37,7 @@ def main() -> int:
         "附录": r"\appendix",
         "支撑材料清单": r"支撑材料",
         "完整源程序代码": r"完整源程序代码",
+        "AI内容标记": r"\aimark{",
     }
     for label, token in required.items():
         if token not in text:
