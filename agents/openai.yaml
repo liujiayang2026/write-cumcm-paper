@@ -1,0 +1,7 @@
+interface:
+  display_name: "国赛数学建模论文"
+  short_description: "依据题目、思路、代码和结果撰写并排版高质量 CUMCM 论文。"
+  default_prompt: "使用 $write-cumcm-paper 读取我提供的赛题、各问思路、代码、过程和结果，沿用既定建模路线完成符合 2026 规范的完整国赛论文；标准四问正文默认达到 15000--18000 个中文汉字并通过内容审计。"
+
+policy:
+  allow_implicit_invocation: true
