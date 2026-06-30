@@ -8,6 +8,42 @@ import re
 from pathlib import Path
 
 
+CJK_RE = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
+QUESTION_SECTION_RE = re.compile(
+    r'\\section\{((?:问题|第)[一二三四五六七八九十0-9]+(?:问)?)[^}]*\}'
+)
+
+
+def strip_latex_comments(text: str) -> str:
+    return re.sub(r'(?<!\\)%.*', '', text)
+
+
+def body_region(text: str) -> str:
+    start = text.find(r'\section{问题重述}')
+    if start < 0:
+        return ''
+    ends = [
+        position
+        for token in (r'\begin{thebibliography}', r'\appendix')
+        if (position := text.find(token, start)) >= 0
+    ]
+    return text[start : min(ends)] if ends else text[start:]
+
+
+def chinese_character_count(text: str) -> int:
+    return len(CJK_RE.findall(strip_latex_comments(text)))
+
+
+def question_character_counts(body: str) -> dict[str, int]:
+    matches = list(QUESTION_SECTION_RE.finditer(body))
+    counts: dict[str, int] = {}
+    for match in matches:
+        next_section = body.find(r'\section{', match.end())
+        end = next_section if next_section >= 0 else len(body)
+        counts[match.group(1)] = chinese_character_count(body[match.start() : end])
+    return counts
+
+
 def section(text: str, begin: str, end_patterns: tuple[str, ...]) -> str:
     start = text.find(begin)
     if start < 0:
@@ -21,13 +57,48 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tex", type=Path)
     parser.add_argument("--log", type=Path)
+    parser.add_argument("--min-body-chinese", type=int, default=15000)
+    parser.add_argument("--target-max-body-chinese", type=int, default=18000)
+    parser.add_argument("--min-question-chinese", type=int, default=2000)
+    parser.add_argument(
+        "--allow-short-draft",
+        action="store_true",
+        help="Allow a short paper only when the user explicitly requested one",
+    )
     args = parser.parse_args()
     if not args.tex.is_file():
         parser.error(f"not a file: {args.tex}")
 
     text = args.tex.read_text(encoding="utf-8")
+    body = body_region(text)
+    body_chinese = chinese_character_count(body)
+    per_question = question_character_counts(body)
     errors: list[str] = []
     warnings: list[str] = []
+
+    if body:
+        if body_chinese < args.min_body_chinese:
+            message = (
+                f"正文中文汉字数为{body_chinese}，低于完整稿门槛"
+                f"{args.min_body_chinese}"
+            )
+            if args.allow_short_draft:
+                warnings.append(message + "；已显式启用短稿模式")
+            else:
+                errors.append(message)
+        elif body_chinese > args.target_max_body_chinese:
+            warnings.append(
+                f"正文中文汉字数为{body_chinese}，超过默认目标上限"
+                f"{args.target_max_body_chinese}；请检查是否存在冗余"
+            )
+
+        if not args.allow_short_draft:
+            for label, count in per_question.items():
+                if count < args.min_question_chinese:
+                    errors.append(
+                        f"{label}正文中文汉字数为{count}，低于分问门槛"
+                        f"{args.min_question_chinese}"
+                    )
 
     required = {
         "摘要环境": r"\begin{cumcmabstract}",
@@ -86,7 +157,15 @@ def main() -> int:
             if re.search(pattern, log):
                 warnings.append(label)
 
+    figure_count = len(re.findall(r"\\begin\{figure\}", text))
+    table_count = len(re.findall(r"\\begin\{(?:table|longtable)\}", text))
+
     print("CUMCM paper audit")
+    print(f"METRIC: 正文中文汉字数={body_chinese}")
+    for label, count in per_question.items():
+        print(f"METRIC: {label}中文汉字数={count}")
+    print(f"METRIC: 图数量={figure_count}")
+    print(f"METRIC: 表数量={table_count}")
     for item in errors:
         print(f"ERROR: {item}")
     for item in warnings:

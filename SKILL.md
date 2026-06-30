@@ -9,6 +9,8 @@ Turn the user's completed or substantially completed modeling work into a defens
 
 ## Operating Contract
 
+- Treat requests to `write a paper`, `generate a paper`, or `show me the result/effect` as full-paper delivery. Do not silently downgrade them to an outline, sample, compressed demonstration, or paper skeleton. Use a shorter mode only when the user explicitly asks for an outline, abstract, short draft, sample, or specified word limit.
+- For a standard four-question CUMCM paper, target 15,000--18,000 Chinese characters in the body by default. Count from problem restatement through model evaluation; exclude the abstract, references, appendices, code, supporting-material lists, and AI-use details. Treat 15,000 as a completion gate, not a writing target to evade with formulas, tables, figures, or code.
 - Treat the problem statement, solution ideas, code, data, outputs, and figures as source material. Do not silently replace the model or optimize a different problem.
 - Do not invent data, numerical results, derivations, tests, citations, parameter sources, or claims of superiority.
 - Complete harmless exposition gaps—definitions, transitions, notation, and derivation steps—when they follow uniquely from the supplied route.
@@ -36,6 +38,7 @@ Turn the user's completed or substantially completed modeling work into a defens
 3. For each question map: requirement → idea → model/algorithm → code/data → result/figure → validation.
 4. Separate writing gaps from modeling gaps. Resolve writing gaps directly; report only modeling gaps affecting correctness or a requested answer.
 5. Infer a paper plan and proceed unless competing interpretations would materially change it.
+6. Keep the evidence map until final audit. Every requested question must map to a body section, a direct answer, at least one result-bearing artifact, and an appropriate validation or explicit limitation.
 
 ### 2. Design The Argument
 
@@ -44,6 +47,7 @@ Turn the user's completed or substantially completed modeling work into a defens
 3. For each question specify its direct answer, evidence, necessary equations, solving steps, result display, and suitable check.
 4. Reuse shared definitions and models; explain how later questions extend earlier ones.
 5. Plan figures and tables for information value. Do not add decorative or repeated displays.
+6. Set a body-length budget before drafting. For a standard four-question paper, allocate enough depth to reach 15,000--18,000 Chinese characters without padding; no question may be reduced to a method-and-conclusion summary.
 
 ### 3. Draft The Result-Bearing Body
 
@@ -57,6 +61,8 @@ Write the body before the abstract. Use only the subsections the question needs:
 - Put decisive results in the body and explain their meaning, comparison, feasibility, or limitation.
 - Adjust depth by question; do not force identical subsection counts or equal lengths.
 - Add concise pseudocode or a problem-specific flowchart only when it improves reproducibility or explains a nontrivial process.
+- For every question, include the problem-specific analysis, data or variable preparation, model construction, solving procedure, numerical results, interpretation, validation or limitation, and a visible conclusion. Tables, figures, formulas, and code do not replace prose that explains the reasoning chain.
+- After drafting each question, compare it with the evidence map and record its Chinese-character count. Expand missing reasoning from supplied evidence; never add generic filler merely to reach the length gate.
 
 ### 4. Complete The Paper
 
@@ -71,8 +77,10 @@ Write the body before the abstract. Use only the subsections the question needs:
 1. Copy `assets/latex-template/` into the output directory; never draft inside the installed skill.
 2. Use a supplied current-year official template when available; otherwise use the built-in 2026 baseline.
 3. Run `scripts/build_latex.py <main.tex>` and `scripts/audit_paper.py <main.tex> --log <main.log>`.
-4. Inspect every PDF page visually for the one-page abstract, margins, page count, headings, formulas, captions, floats, references, page breaks, and identity leakage.
-5. Deliver source, PDF, supporting files, and `AI工具使用详情.pdf`. Export DOCX only when requested and verify it separately.
+4. Treat any content-audit error, including a body below 15,000 Chinese characters, as incomplete work. `--allow-short-draft` is permitted only when the user explicitly requested a short deliverable; never use it for phrases such as `看看效果`.
+5. Inspect every PDF page visually for the one-page abstract, margins, page count, headings, formulas, captions, floats, references, page breaks, and identity leakage.
+6. Before declaring completion, report the body Chinese-character count, body page count, per-question character counts, figure/table counts, and audit status.
+7. Deliver source, PDF, supporting files, and `AI工具使用详情.pdf`. Export DOCX only when requested and verify it separately.
 
 ## Optional Verification Mode
 
@@ -86,6 +94,8 @@ Use only under the conditions in the operating contract:
 
 ## Quality Bar
 
+- Full-paper requests produce a full paper, never a compressed demonstration inferred from casual wording.
+- A standard four-question body contains 15,000--18,000 Chinese characters by default, excluding abstract, references, appendices, code, and AI-use details. A body below 15,000 is incomplete unless the user explicitly requested a short draft.
 - Every question has a direct, visible answer in both body and abstract.
 - The chain from assumptions and variables to model, solution, result, and conclusion is traceable.
 - Important values, units, precision, and conclusions agree across prose, equations, tables, figures, and abstract.
