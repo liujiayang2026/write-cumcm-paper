@@ -3,6 +3,8 @@
 
 % 电子版论文入口：不加入承诺书、编号页或目录。
 \title{赛题原题目}
+\author{}
+\date{}
 
 \begin{document}
 
@@ -16,7 +18,7 @@
 
 \keywords{研究对象；核心模型；求解算法；模型检验}
 
-\newpage
+\CumcmBodyStart
 
 \section{问题重述}
 
@@ -79,10 +81,12 @@
   \bibitem{ai-tool} 实际使用的AI工具、模型与提供方，使用日期.
 \end{thebibliography}
 
+\CumcmMainMatterEnd
 \appendix
+\ctexset{section={name={附录,、},number=\Alph{section}}}
 \section{支撑材料索引}
 
-\begin{longtable}{p{0.24\textwidth}p{0.15\textwidth}p{0.40\textwidth}}
+\begin{longtable}{L{0.30\textwidth}L{0.13\textwidth}L{0.36\textwidth}}
   \caption{支撑材料文件清单}\label{tab:support-files}\\
   \toprule
   文件名 & 对应问题 & 用途及输入输出 \\
@@ -94,6 +98,7 @@
   \endhead
   \supportfile{code/problem1.py}{问题一}{读取题目数据，求解问题一并输出主要结果}
   \supportfile{data/result1.csv}{问题一}{保存问题一完整数值结果}
+  \supportfile{AI 工具使用详情.pdf}{全文}{记录AI工具、关键交互、采纳内容及人工修改核验}
   \bottomrule
 \end{longtable}
 
@@ -106,7 +111,7 @@
 \IfFileExists{code/problem1.py}{%
   \lstinputlisting[language=Python]{code/problem1.py}
 }{%
-  \textbf{交付前必须将完整的 code/problem1.py 放入此处并消除本提示。}
+  \PackageError{cumcm-paper}{Missing code/problem1.py}{Add the complete source file before delivery.}
 }
 
 \end{document}

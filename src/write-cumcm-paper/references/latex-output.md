@@ -22,12 +22,29 @@
 - 图表就近放置，题注与主体不跨页；长代码允许换行并按文件分节。
 - 公式、表格和图形均使用稳定交叉引用，避免手写编号。
 
-## 构建与视觉检查
+## 构建与格式门禁
 
 - 从 `assets/latex-template/` 复制模板到输出目录，不在 Skill 安装目录写作。
-- 运行 `scripts/build_latex.py <main.tex>`，再运行 `scripts/audit_paper.py <main.tex> --log <main.log>`。
-- 检查未定义引用、缺失文献、溢出盒、缺字、字体替代、正文页数、目录误入、身份信息和代码附录。
-- 将 PDF 逐页渲染检查：摘要分页、公式断行、浮动体漂移、题注孤立、字体大小、图轴可读性、页码和异常空白页。
+- 保留 `\CumcmBodyStart` 和 `\CumcmMainMatterEnd`，分别标记正文起始页和附录前最后一页。
+- 构建主论文；使用 AI 时再构建 `ai-use-details.tex`，成品命名为 `AI 工具使用详情.pdf`，列入附录清单并放入支撑材料压缩包。未使用 AI 时不生成该文件，并在参考文献后使用官方声明。
+- 创建 ZIP 或 RAR 支撑材料包，清单中的代码、数据和图片必须真实存在。
+- 运行：
+
+```powershell
+python scripts/audit_format.py main.tex `
+  --pdf main.pdf --log main.log --aux main.aux `
+  --ai-details-tex ai-use-details.tex `
+  --ai-details-pdf "AI 工具使用详情.pdf" `
+  --support-archive 支撑材料.zip
+```
+
+格式门禁检查 A4、四周最小页边距、正文页数、文件大小、PDF 作者元数据、字体嵌入、目录、引用文件、程序或无程序声明、支撑材料清单、AI 文件及 ZIP 内容一致性。未传入 PDF、日志或 AUX 时只能得到不完整的源文件检查，不能作为交付验收。官方自定义模板没有内置页标记时，使用 `--main-pages` 提供正文页数。
+
+## 视觉检查
+
+- 将主论文和 AI 详情 PDF 逐页渲染为图片。
+- 检查摘要是否独占第一页，公式和表格是否越界，浮动体与题注是否分离，附录标题与代码是否清晰，页码是否连续，是否存在空白页或身份信息。
+- XeLaTeX 中文字体可能缺少可靠的 Unicode 映射；自动文本抽取失败时必须以渲染页面为准。
 
 ## DOCX
 

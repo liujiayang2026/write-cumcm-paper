@@ -12,6 +12,7 @@
 \RequirePackage{siunitx}
 \RequirePackage{listings}
 \RequirePackage{xurl}
+\RequirePackage{seqsplit}
 \RequirePackage{algorithm}
 \RequirePackage{algpseudocode}
 \RequirePackage{enumitem}
@@ -19,8 +20,15 @@
 \RequirePackage{hyperref}
 \RequirePackage{caption}
 \RequirePackage{xcolor}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\hypersetup{hidelinks,unicode=true}
+\hypersetup{
+  hidelinks,
+  unicode=true,
+  pdfauthor={},
+  pdfsubject={},
+  pdfkeywords={}
+}
 \captionsetup{font=small,labelsep=quad}
 \captionsetup[figure]{position=bottom,name=图}
 \captionsetup[table]{position=top,name=表}
@@ -28,6 +36,7 @@
 \sisetup{detect-all,group-digits=false}
 \lstset{
   basicstyle=\ttfamily\zihao{5},
+  commentstyle=\color{gray},
   numbers=left,
   numberstyle=\tiny,
   frame=single,
@@ -43,6 +52,16 @@
 \setlength{\parskip}{0pt}
 \linespread{1.32}
 \setlist{nosep,leftmargin=2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -89,4 +108,6 @@
 \newcommand{\aimark}[1]{（#1）}
 \newcommand{\diff}{\mathop{}\!\mathrm{d}}
 \newcommand{\vect}[1]{\bm{#1}}
-\newcommand{\supportfile}[3]{\texttt{#1} & #2 & #3 \\}
+\newcommand{\supportfile}[3]{{\expandafter\seqsplit\expandafter{\detokenize{#1}}} & #2 & #3 \\}
+\newcommand{\CumcmBodyStart}{\clearpage\label{cumcm:body-start}}
+\newcommand{\CumcmMainMatterEnd}{\label{cumcm:main-end}}

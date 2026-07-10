@@ -74,19 +74,25 @@ Write the body before the abstract. Use only the subsections the question needs:
 2. Evaluate the model from demonstrated properties: strengths, scope, weaknesses, and actionable improvements.
 3. Write the abstract last. Give every question its method, principal result, and conclusion.
 4. Keep the Chinese abstract and 3–5 Chinese keywords on the first page. Do not use cross-references in place of answers.
-5. Add authentic references, the supporting-material list, complete runnable source code in the appendix, and the separate AI-use details required by current rules.
+5. Add authentic references, the supporting-material list, complete runnable source code in the appendix, and, when AI was used, the AI-use details that must be listed and packaged with the support materials.
 6. Run a compression and coherence pass before typesetting: remove repeated statements across problem analysis, overall framework, per-question conclusions, overall conclusions, and model evaluation; merge sections that perform the same argumentative role; verify that each paragraph advances a distinct claim.
 
 ### 5. Typeset And Audit
 
 1. Copy `assets/latex-template/` into the output directory; never draft inside the installed skill.
-2. Use a supplied current-year official template when available; otherwise use the built-in 2026 baseline.
-3. Run `scripts/build_latex.py <main.tex>` and `scripts/audit_paper.py <main.tex> --log <main.log>`.
-4. Treat any content-audit error, including a body below 15,000 Chinese characters, as incomplete work. `--allow-short-draft` is permitted only when the user explicitly requested a short deliverable; never use it for phrases such as `看看效果`.
-5. Treat a near-threshold or high-similarity warning as a request for manual coherence review, not as a request to add words. Check the evidence map, paragraph roles, repeated conclusions, and transitions; revise or delete as needed, then rerun the audit.
-6. Inspect every PDF page visually for the one-page abstract, margins, page count, headings, formulas, captions, floats, references, page breaks, and identity leakage.
-7. Before declaring completion, report the body Chinese-character count, body page count, per-question character counts, figure/table counts, and audit status.
-8. Deliver source, PDF, supporting files, and `AI工具使用详情.pdf`. Export DOCX only when requested and verify it separately.
+2. Use a supplied current-year official template when available; otherwise use the built-in 2026 baseline. Keep `\CumcmBodyStart` after the keywords and `\CumcmMainMatterEnd` immediately before the appendix so the body-page limit can be audited.
+3. Build the paper with `scripts/build_latex.py`. When AI was used, also build `ai-use-details.tex`, rename the output to `AI 工具使用详情.pdf`, list it in the appendix, and place it inside the ZIP or RAR support archive. When AI was not used, omit the AI file and place the official no-AI declaration after the references.
+4. Run the deterministic format gate:
+
+   `python scripts/audit_format.py <main.tex> --pdf <main.pdf> --log <main.log> --aux <main.aux> --ai-details-tex <ai-use-details.tex> --ai-details-pdf <AI 工具使用详情.pdf> --support-archive <支撑材料.zip>`
+
+   Omit the AI arguments only when the paper contains the official no-AI declaration. Omit the support archive only when the appendix declares that there is no support material. For an official custom template without the built-in page labels, pass `--main-pages <正文页数>`.
+
+5. Run `scripts/audit_paper.py <main.tex> --log <main.log>` for content-structure diagnostics. Format-gate errors and content-audit errors are separate and both block delivery.
+6. Treat a near-threshold or high-similarity content warning as a request for manual coherence review, not as a request to add words.
+7. Render every PDF page and inspect the one-page abstract, margins, headings, equations, captions, floats, appendix, code, page numbers, blank pages, and identity leakage. PDF text extraction is not a substitute for visual review because Chinese fonts may lack reliable Unicode maps.
+8. Before declaring completion, report the body Chinese-character count, body page count, per-question character counts, figure/table counts, format-gate status, and content-audit status.
+9. Deliver the editable source bundle to the user. For competition submission, prepare the paper file plus the ZIP or RAR support archive when required; `AI 工具使用详情.pdf` belongs inside that archive and is not a separate third submission file. Export DOCX only when requested and verify it separately.
 
 ## Optional Verification Mode
 
