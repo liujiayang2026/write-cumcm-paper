@@ -1,0 +1,21 @@
+# Generated paper and evaluation artifacts
+/outputs/
+/test-home/
+/tests/tmp/
+/tests/results/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
