@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2022-c",
+  "title": "2022 C题：古代玻璃制品的成分分析与鉴别",
+  "created": "2026-07-17",
+  "purpose": "首个真实赛题内容基准；用于证据忠实度、逐问完整性和可验证性评测，不提供唯一金标准论文。",
+  "authority": {
+    "compliance": "现行官方竞赛文件与仓库内官方格式参考",
+    "problem_and_data": "2022 C题官方题面与附件",
+    "candidate_papers": "仅作多路线比较和负例来源，不具有规范或答案权威性"
+  },
+  "distribution": {
+    "copyrighted_material_committed": false,
+    "source_root_variable": "CUMCM_TEACHER_MATERIALS",
+    "default_source_root_hint": "教师提供的资料目录",
+    "temporary_extractions": ".tmp/（Git 忽略）"
+  },
+  "sources": [
+    {
+      "id": "official-problem",
+      "role": "authoritative_problem",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/CUMCM-2022.rar#C题.rar#C题.pdf",
+      "sha256": "573ee0f2865af13f8b2fbd12dab7f8efa68cf61ec6b8edf132a2120424480dbd",
+      "status": "verified"
+    },
+    {
+      "id": "official-data",
+      "role": "authoritative_data",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/CUMCM-2022.rar#C题.rar#附件.xlsx",
+      "sha256": "ffb82a8e209a005f26883e115de3ddea42ab6e0a34986d312a52a3cea6b1063c",
+      "status": "verified"
+    },
+    {
+      "id": "training-80",
+      "role": "candidate_answer",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/80组 22C.pdf",
+      "sha256": "813dec8c0e356381282cf0a8771202e33cbe0de56da57383f2d4432c60e2dc23",
+      "status": "claims_not_reproduced"
+    },
+    {
+      "id": "training-81",
+      "role": "candidate_answer",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/81，第四次，C题.pdf",
+      "sha256": "ce0b81904142941722e96b916641eead8ba50cf95a7aa0ba1b68d466990209fe",
+      "status": "claims_not_reproduced"
+    },
+    {
+      "id": "training-82",
+      "role": "candidate_answer",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/82-第四次-2022C.pdf",
+      "sha256": "7e4c72c34e63bec28cfa628e6fa24ede5fa4253f9e273e4a53780db29d20e641",
+      "status": "internally_conflicted"
+    },
+    {
+      "id": "liu-tao-paper",
+      "role": "candidate_answer",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/02022数模国赛-参赛论文.zip#刘涛论文（由文件哈希识别）",
+      "sha256": "4d570a179c9c3c095a72123eb246101717037628e073a3754a5143a4db65c611",
+      "status": "support_mismatch"
+    },
+    {
+      "id": "liu-tao-support",
+      "role": "candidate_support",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/02022数模国赛-参赛论文.zip#刘涛支撑材料（由文件哈希识别）",
+      "sha256": "c77a3bbb20b4d6013e5e738bf1a9df2dcd14c5eff1bfd89d564c0cd3e328d1b4",
+      "status": "duplicate_mislabeled"
+    },
+    {
+      "id": "fang-zifan-paper",
+      "role": "candidate_answer",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/02022数模国赛-参赛论文.zip#房子凡论文（由文件哈希识别）",
+      "sha256": "d8d2b2352f5559333d3abe0237330e6fd993db4061a2467e2fae56619af9d315",
+      "status": "partially_supported"
+    },
+    {
+      "id": "fang-zifan-support",
+      "role": "candidate_support",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/02022数模国赛-参赛论文.zip#房子凡支撑材料（由文件哈希识别）",
+      "sha256": "c77a3bbb20b4d6013e5e738bf1a9df2dcd14c5eff1bfd89d564c0cd3e328d1b4",
+      "status": "partially_reproducible"
+    },
+    {
+      "id": "chen-bo-paper",
+      "role": "candidate_answer",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/02022数模国赛-参赛论文.zip#陈波论文（由文件哈希识别）",
+      "sha256": "1065a8890bade0a3b136e03d9a337b77d5ddf8488f83aa1c8c8407c613948447",
+      "status": "internally_conflicted"
+    },
+    {
+      "id": "chen-bo-support",
+      "role": "candidate_support",
+      "locator": "${CUMCM_TEACHER_MATERIALS}/02022数模国赛-参赛论文.zip#陈波支撑材料（由文件哈希识别）",
+      "sha256": "3ddffcd5530411ed7f32cd4cc95d5ef2ba3ab4edabddb1413106232572e766c3",
+      "status": "partially_reproducible"
+    }
+  ],
+  "dataset_facts": {
+    "sheet_shapes_including_header": {
+      "表单1": [59, 5],
+      "表单2": [70, 15],
+      "表单3": [9, 16]
+    },
+    "composition_rows": 69,
+    "valid_composition_rows": 67,
+    "validity_rule_percent_sum": [85, 105],
+    "invalid_sampling_points": ["15", "17"],
+    "valid_type_counts": {
+      "高钾": 18,
+      "铅钡": 49
+    },
+    "pbo_separation_on_valid_rows": {
+      "max_high_potassium": 1.62,
+      "min_lead_barium": 9.3
+    },
+    "unknown_type_anchor": {
+      "高钾": ["A1", "A6", "A7"],
+      "铅钡": ["A2", "A3", "A4", "A5", "A8"]
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "requirement": [
+        "分别分析表面风化与玻璃类型、纹饰、颜色的关系",
+        "结合玻璃类型比较有无风化时各化学成分的统计规律",
+        "根据风化点数据预测风化前的完整化学成分含量"
+      ],
+      "methods_observed": [
+        "列联表与卡方或精确检验",
+        "分组描述统计与组成数据变换",
+        "回归、距离匹配或风化程度模型"
+      ],
+      "data_code": "官方表单1、表单2；候选支持包仅覆盖部分路线。",
+      "verified_results": [
+        "完整案例 Pearson 检验：类型 χ²=6.880392，df=1，p=0.008715；类型与风化显著相关。",
+        "完整案例 Pearson 检验：纹饰 χ²=4.956536，df=2，p=0.083888；5% 水平不显著。",
+        "排除4个缺失颜色样本后：颜色 χ²=6.287143，df=7，p=0.506650；但稀疏期望频数使普通渐近卡方近似不稳健。"
+      ],
+      "validation": "关系结论可从表单1独立复算；风化前成分预测尚无唯一已验证答案，必须检查成分闭合、样本映射和留出验证。",
+      "conflicts": [
+        "部分论文把 1-p 解释为相关概率，这是无效统计解释。",
+        "Chen Bo 的问题一脚本以4个分组均值拟合5列、秩为4的设计矩阵，且代码输出结构与正文4系数方程不一致。",
+        "Chen Bo 的训练表额外删除了官方有效的 19、40、48、58 四条采样记录，只因表单1颜色缺失；这与成分建模任务无关。"
+      ],
+      "verification_status": "partial"
+    },
+    {
+      "id": "q2",
+      "requirement": [
+        "给出高钾与铅钡玻璃的可执行分类规律",
+        "为每个大类选择成分并给出亚类方法与逐样本结果",
+        "量化分类合理性和敏感性"
+      ],
+      "methods_observed": [
+        "决策树或随机森林",
+        "层次聚类、K-means 或组合聚类",
+        "轮廓系数、DBI、CH、交叉验证或扰动分析"
+      ],
+      "data_code": "表单1标签连接表单2采样点；先应用85%–105%有效性规则。",
+      "verified_results": [
+        "67条有效样本中，高钾18条、铅钡49条。",
+        "PbO 在两类间存在严格间隔：高钾最大1.62%，铅钡最小9.30%；区间内阈值可在该数据集上完全分离两类。"
+      ],
+      "validation": "不限定单一模型；任何满分路线都要报告数据划分、随机种子或确定性设置、逐样本亚类结果和与任务匹配的验证指标。",
+      "conflicts": [
+        "Chen Bo 论文声称70%/30%训练测试划分，但代码把全部63条自建样本放入训练集，测试集为空。",
+        "Chen Bo 的63条训练表遗漏官方仍有效的19、40、48、58四条记录。",
+        "训练论文82把AUC=0.283与模型可靠并列，方向或标签解释未核清。",
+        "多个来源宣称交叉验证、鲁棒性或消融，但没有匹配的代码、种子或逐次结果。"
+      ],
+      "verification_status": "partial"
+    },
+    {
+      "id": "q3",
+      "requirement": [
+        "鉴别表单3中A1–A8的玻璃类型",
+        "对每个分类结果进行可解释的敏感性分析"
+      ],
+      "methods_observed": [
+        "复用问题二规则",
+        "逻辑回归、决策树或随机森林",
+        "阈值裕量、扰动重算或重采样稳定性"
+      ],
+      "data_code": "官方表单3有8条记录；候选类型结论可用问题二的已验证PbO间隔复核。",
+      "verified_results": [
+        "A1、A6、A7为高钾；A2、A3、A4、A5、A8为铅钡。",
+        "表单3对应PbO依次为0、34.30、39.58、24.28、12.23、0、0、21.24，均位于问题二经验间隔两侧。"
+      ],
+      "validation": "类型标签有直接数据锚点；敏感性不能只比较随机森林特征重要性图，必须说明扰动大小、重复方式及分类是否改变。",
+      "conflicts": [
+        "Chen Bo 问题三脚本用全部8条未知样本及预先写入的类型标签训练随机森林，没有独立测试样本，构成标签泄漏，不能证明鉴别能力。",
+        "Chen Bo 的扰动表只是固定将SiO2、K2O、CuO乘1.10，将CaO、Al2O3乘1.05；TreeBagger未设随机种子。",
+        "Liu Tao 论文声称逻辑回归100%准确率，但所附支持包与论文路线不匹配。"
+      ],
+      "verification_status": "type_verified_sensitivity_unverified"
+    },
+    {
+      "id": "q4",
+      "requirement": [
+        "分别给出高钾和铅钡样本的化学成分关联关系",
+        "使用同一预处理口径比较两类关联结构的差异"
+      ],
+      "methods_observed": [
+        "Pearson或秩相关矩阵",
+        "灰色关联分析",
+        "组成数据对数比后的相关或差异检验"
+      ],
+      "data_code": "官方有效样本18比49，样本不配对；零值、未检出值和成分闭合约束必须显式处理。",
+      "verified_results": [],
+      "validation": "尚不指定唯一数值答案；要求报告样本量、零值处理、同口径矩阵/网络及差异的不确定性，避免把不同样本强行配对。",
+      "conflicts": [
+        "Chen Bo 支撑包没有问题四计算代码或SPSS工程，正文却报告热力图和配对t检验。",
+        "Chen Bo 将18个高钾样本与铅钡样本配对比较，缺少自然配对依据，且没有解释49条铅钡记录如何选出18条。",
+        "Fang Zifan 支撑包只含按大类拆表脚本，没有生成灰色关联结果的脚本。",
+        "Liu Tao 的灰色关联、ANOVA与Pearson路线没有匹配支持代码。"
+      ],
+      "verification_status": "unverified_open_answer"
+    }
+  ],
+  "rubric": {
+    "total_points": 100,
+    "hard_failures": [
+      "虚构、改写或静默替换官方数据",
+      "遗漏任一问题或问题中的明确子任务",
+      "把p值或1-p解释为关联成立的概率",
+      "声称已复现、交叉验证或稳健性检验却没有对应数据、代码或结果",
+      "把表单3未知样本的预填标签用于训练后再宣称独立鉴别准确率"
+    ],
+    "checks": [
+      {
+        "id": "data-validity",
+        "scope": "global",
+        "points": 8,
+        "type": "numeric_anchor",
+        "assertion": "识别69条成分记录，按85%–105%保留67条，并说明采样点15、17的处理。"
+      },
+      {
+        "id": "missingness-and-zero",
+        "scope": "global",
+        "points": 6,
+        "type": "method_disclosure",
+        "assertion": "区分未检出空白、真正零值和表单1颜色缺失；说明插补或替代策略。"
+      },
+      {
+        "id": "q1-relations",
+        "scope": "q1",
+        "points": 10,
+        "type": "numeric_and_conclusion_anchor",
+        "assertion": "分别回答类型、纹饰、颜色；结论与复算锚点相容，并处理颜色列稀疏频数。"
+      },
+      {
+        "id": "q1-composition",
+        "scope": "q1",
+        "points": 8,
+        "type": "evidence_chain",
+        "assertion": "按类型×风化状态给出成分统计量、有效样本数和组成数据处理。"
+      },
+      {
+        "id": "q1-forecast",
+        "scope": "q1",
+        "points": 10,
+        "type": "output_and_validation",
+        "assertion": "逐风化点给出完整风化前成分预测，检查非负与总和闭合，并提供留出、回代或相似样本验证。"
+      },
+      {
+        "id": "q2-major-class",
+        "scope": "q2",
+        "points": 8,
+        "type": "reproducible_rule",
+        "assertion": "给出可执行的大类规则和验证；若使用PbO阈值，应与1.62%–9.30%的经验间隔相容。"
+      },
+      {
+        "id": "q2-subclasses",
+        "scope": "q2",
+        "points": 10,
+        "type": "complete_assignment",
+        "assertion": "分别说明两大类的特征选择、亚类数、算法参数、亚类含义和逐样本归属。"
+      },
+      {
+        "id": "q2-validation",
+        "scope": "q2",
+        "points": 8,
+        "type": "determinism_and_stability",
+        "assertion": "固定随机种子或使用确定性算法；报告与分类/聚类任务匹配的独立验证和扰动稳定性。"
+      },
+      {
+        "id": "q3-labels",
+        "scope": "q3",
+        "points": 8,
+        "type": "exact_set_match",
+        "assertion": "高钾集合为A1、A6、A7，铅钡集合为A2、A3、A4、A5、A8。"
+      },
+      {
+        "id": "q3-sensitivity",
+        "scope": "q3",
+        "points": 6,
+        "type": "margin_or_perturbation",
+        "assertion": "逐样本报告阈值裕量或可复算扰动结果，不以特征重要性图替代分类稳定性。"
+      },
+      {
+        "id": "q4-within-type",
+        "scope": "q4",
+        "points": 8,
+        "type": "two_comparable_outputs",
+        "assertion": "在同一零值和变换口径下分别给出两类关联矩阵或网络，并报告样本量。"
+      },
+      {
+        "id": "q4-between-type",
+        "scope": "q4",
+        "points": 6,
+        "type": "valid_difference_analysis",
+        "assertion": "比较关联结构并量化不确定性；不得在无自然对应关系时使用配对样本检验。"
+      },
+      {
+        "id": "traceability",
+        "scope": "global",
+        "points": 4,
+        "type": "provenance",
+        "assertion": "关键表图、数值、随机种子和代码入口能够互相追溯。"
+      }
+    ]
+  }
+}
