@@ -3,6 +3,7 @@
 /test-home/
 /tests/tmp/
 /tests/results/
+/.tmp/
 
 # Python caches
 __pycache__/
@@ -18,4 +19,3 @@ __pycache__/
 *.out
 *.synctex.gz
 *.toc
-
