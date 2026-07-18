@@ -37,10 +37,13 @@ Turn the user's completed or substantially completed modeling work into a defens
 
 1. Accept individual files or a flexible project directory; do not require fixed names.
 2. When a directory is supplied, run `scripts/inventory_materials.py <project-dir> --format markdown`.
-3. For each question map: requirement → idea → model/algorithm → code/data → result/figure → validation.
-4. Separate writing gaps from modeling gaps. Resolve writing gaps directly; report only modeling gaps affecting correctness or a requested answer.
-5. Infer a paper plan and proceed unless competing interpretations would materially change it.
-6. Keep the evidence map until final audit. Every requested question must map to a body section, a direct answer, at least one result-bearing artifact, and an appropriate validation or explicit limitation.
+3. Within each question, create one row for each result-bearing model or claim: requirement → idea → model/algorithm → code/data → result/figure → validation.
+4. Before drafting, make every result-bearing row name the validation target, method, and validation artifact (a file, table, figure, or recorded output). If none exists, record `missing`, the reason, and the affected claim; a planned check or prose limitation is not a validation artifact.
+5. Distinguish structural or feasibility checks—such as nonnegativity, closure, constraint satisfaction, schema checks, and successful execution—from evidence that a prediction, classification, or association model is accurate or generalizes.
+6. Do not label a prediction model `已核对`, fully resolved, or validated when it has only feasibility checks. When supplied data make a holdout, back-test, leave-entity-out, paired-proxy, or comparable-sample check possible, require that evidence before using a resolved status; otherwise mark the validation gap and limit the claim.
+7. Separate writing gaps from modeling gaps. Resolve writing gaps directly; report only modeling gaps affecting correctness or a requested answer.
+8. Infer a paper plan and proceed unless competing interpretations would materially change it.
+9. Keep the evidence map until final audit. Every requested question must map to a body section, a direct answer, at least one result-bearing artifact, and an appropriate validation artifact or explicit validation gap. A gap blocks only the affected validation claim, not unaffected writing.
 
 ### 2. Design The Argument
 
@@ -100,7 +103,7 @@ Use only under the conditions in the operating contract:
 
 1. Create an isolated copy with `scripts/create_verification_workspace.py`; never patch originals.
 2. Record commands, environment, inputs, outputs, errors, and tolerances.
-3. Label internal claims as `已核对`, `部分一致`, `无法核对`, or `材料冲突`.
+3. Label the precise checked claim as `已核对`, `部分一致`, `无法核对`, `未验证`, or `材料冲突`; never let a checked output constraint promote the whole model to `已核对`.
 4. Ask before installing dependencies or changing the environment.
 5. Keep diagnostics separate; change formal prose only after evidence or user direction resolves the issue.
 
@@ -111,6 +114,7 @@ Use only under the conditions in the operating contract:
 - Passing 15,000 characters does not establish quality. The final paper must survive a deletion-oriented coherence pass without relying on repeated framework, discussion, summary, or conclusion sections to remain complete.
 - Every question has a direct, visible answer in both body and abstract.
 - The chain from assumptions and variables to model, solution, result, and conclusion is traceable.
+- Every result-bearing model has a named validation artifact or a visible validation gap, and status labels apply only to the exact claim the artifact checks.
 - Important values, units, precision, and conclusions agree across prose, equations, tables, figures, and abstract.
 - Model building and solving are explained; neither code listings nor result dumps replace mathematical exposition.
 - Innovation claims are concrete and conservative; citations and validations are real.
