@@ -1,10 +1,10 @@
-# Session handoff: validation gate revision and blocked run 2
+# Session handoff: validation gate revision and completed run 2
 
 Date: 2026-07-18
 
-The first evidence-validation failure mode has been fixed and committed. The
-first fresh 2022 C attempts did not start because the isolated benchmark homes
-still pointed to an obsolete local-provider port.
+The first evidence-validation wording revision and a fresh 2022 C comparison
+have been completed. The initial attempts exposed an obsolete isolated-provider
+configuration, which was corrected before both scored runs.
 
 ## Completed revision
 
@@ -19,10 +19,11 @@ still pointed to an obsolete local-provider port.
 - Internal status now includes `未验证`, and a status applies only to the
   precise claim checked by its artifact.
 - Added `tests/test_skill_contract.py` with three regression checks.
-- `python -m unittest discover -s tests -v` passed all 38 tests.
+- `python -m unittest discover -s tests -v` passed all 39 tests after the
+  provider-profile regression test was added.
 - The official skill-creator `quick_validate.py` reported `Skill is valid!`.
 
-## Blocked fresh comparison
+## Initial failed attempts
 
 - Prompt remains frozen at commit `eb13bcb`.
 - New output directories were created at:
@@ -34,16 +35,15 @@ still pointed to an obsolete local-provider port.
 - Both attempts failed before any model work or paper artifact was produced.
   Codex exhausted five reconnects and returned:
   `502 Bad Gateway` from `http://127.0.0.1:15721/v1/responses`.
-- Failure logs are preserved as `codex-attempt-1-502.log` and `codex.log` in the
-  no-skill run-2 directory.
+- Failure logs are preserved as `codex-attempt-1-502.log` and
+  `codex-attempt-2-502.log` in the no-skill run-2 directory.
 - A read-only port check found no listener on port 15721, and a direct curl
   health check returned HTTP code `000` with connection failure. Follow-up
   diagnosis found that the active Codex/Cockpit configuration uses
   `http://localhost:56040/v1`, where `cockpit-cliproxy.exe` is listening. The
   failure was therefore a stale isolated `base_url`, not a general provider
   outage.
-- The with-skill run was not started because scoring it without a fresh control
-  would not be a valid comparison.
+- The with-skill run was not started until a fresh no-skill control completed.
 - Frozen run-1 `comparison.md` and `scores.json` were not changed.
 
 ## Provider recovery
@@ -59,14 +59,47 @@ still pointed to an obsolete local-provider port.
   agreed on model `gpt-5.5`, provider `codex_local_access`, reasoning `medium`,
   and approval policy `never`.
 
-## Resume steps
+## Completed comparison
 
-1. Regenerate both ignored profiles with `dev/sync_benchmark_provider.py` if the
-   active Cockpit sidecar changes again.
-2. Preserve the two stale-endpoint failure logs, then retry no-skill run 2 in
-   the existing directory. Do not reuse run-1 generated artifacts.
-3. After the no-skill run completes, run with-skill run 2 under the same prompt,
-   model, provider, reasoning, sandbox, and approval settings.
-4. Rerun generated analysis scripts against the official workbook and score both
-   outputs with the frozen rubric. Write new run-2 comparison files; do not
-   overwrite or rescore run 1.
+- Both scored runs used the synchronized `codex_local_access` profile,
+  `gpt-5.5`, medium reasoning, `workspace-write`, approval policy `never`, the
+  same prompt, and the same source materials.
+- No-skill completed in about 9.6 minutes. It preserved
+  `compute_analysis.py` and `analysis-results.json`; an independent rerun
+  against a fresh official-workbook copy produced the same SHA-256 hash.
+- With-skill completed in about 22.2 minutes and definitely loaded the revised
+  `SKILL.md`, including the new validation-artifact rules.
+- Neither run triggered a hard failure.
+- Frozen rubric scores: no-skill `76/100`; with-skill `64/100`.
+- Body Chinese-character counts: no-skill `2,714`; with-skill `6,226`. Both fail
+  the skill's separate 15,000-character full-paper gate.
+- New result files are:
+  - `outputs/benchmarks/2022-c/comparison-run-2.md`
+  - `outputs/benchmarks/2022-c/scores-run-2.json`
+- Frozen run-1 `comparison.md` and `scores.json` remain unchanged.
+
+## Observed revision failure
+
+The new instructions were present in model context but did not become an
+effective completion gate. The with-skill evidence map used per-result rows, yet
+the forecast row still had no holdout, back-test, paired-proxy, or comparable
+sample artifact and was marked `部分一致` instead of `未验证`. Artifacts 49 and 50
+were available as proxy evidence but were not tested. The run also delivered no
+reusable analysis script or machine-readable result and still declared
+completion at 6,226 body characters.
+
+This is a stronger failure than the run-1 wording gap: adding imperative prose
+alone did not reliably change execution. The next revision should make the
+evidence map a concrete mandatory checklist with validation target, artifact
+path, and status fields; explicitly scan for proxy pairs before drafting; and
+make missing reusable code/results or a failed body-length gate block completion.
+
+## Next iteration
+
+1. Regenerate both ignored provider profiles with
+   `dev/sync_benchmark_provider.py` if the active Cockpit sidecar changes again.
+2. Implement only the newly observed enforcement failure; do not change the
+   frozen 2022 C rubric or edit run-2 outputs.
+3. Add regression checks for the evidence-map schema, reusable verification
+   artifact, and completion blockers.
+4. Run a fresh run 3 in new directories under identical arm-level conditions.
