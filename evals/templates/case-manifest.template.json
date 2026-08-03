@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "replace-me",
+  "title": "Replace with the contest problem title",
+  "source_group": "replace-me",
+  "split": "train",
+  "problem_types": [
+    "data-analysis-statistics"
+  ],
+  "competition": {
+    "year": null,
+    "problem": null
+  },
+  "minimum_body_chinese_characters": 15000,
+  "questions": [
+    {
+      "id": "q1",
+      "requirement": "Replace with the exact requirement for question 1.",
+      "answer_form": "Replace with the expected answer form."
+    }
+  ],
+  "distribution": {
+    "copyrighted_material_committed": false
+  },
+  "runner_context": {
+    "prompt_path": "evals/benchmarks/replace-me/prompt.md",
+    "material_paths": [
+      "practice/replace-me/input"
+    ]
+  },
+  "grader_only_paths": [
+    "evals/benchmarks/replace-me/rubric.json",
+    "practice/replace-me/grader-only"
+  ],
+  "rubric_path": "evals/benchmarks/replace-me/rubric.json",
+  "required_deliverables": [
+    "paper",
+    "machine-results",
+    "verification-evidence"
+  ],
+  "notes": [
+    "Keep generated artifacts outside runner_context."
+  ]
+}

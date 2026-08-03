@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/write-cumcm-paper/training-scorecard.schema.json",
+  "title": "Completed training scorecard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "experiment_id",
+    "split",
+    "arm",
+    "repetition",
+    "run_record_path",
+    "rubric_id",
+    "rubric_sha256",
+    "grader",
+    "graded_at",
+    "checks",
+    "hard_failures",
+    "raw_total",
+    "final_score",
+    "valid_for_comparison",
+    "blind_grading",
+    "cross_case_rubric_id",
+    "cross_case_rubric_sha256",
+    "cross_case_score",
+    "cross_case_evidence_paths",
+    "cross_case_rationale",
+    "failure_ids"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "case_id": { "$ref": "#/$defs/slug" },
+    "experiment_id": { "$ref": "#/$defs/slug" },
+    "split": { "enum": ["train", "validation", "holdout"] },
+    "arm": { "enum": ["no-skill", "with-skill"] },
+    "repetition": { "type": "integer", "minimum": 1 },
+    "run_record_path": { "$ref": "#/$defs/relativePath" },
+    "rubric_id": { "$ref": "#/$defs/slug" },
+    "rubric_sha256": { "$ref": "#/$defs/sha256" },
+    "grader": { "type": "string", "minLength": 1 },
+    "graded_at": { "type": "string", "format": "date-time" },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "awarded_points", "max_points", "evidence_paths", "rationale"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "awarded_points": { "type": "number", "minimum": 0 },
+          "max_points": { "type": "integer", "minimum": 1 },
+          "evidence_paths": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/relativePath" }
+          },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "hard_failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "triggered", "evidence_paths", "rationale"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "triggered": { "type": "boolean" },
+          "evidence_paths": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/relativePath" }
+          },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "raw_total": { "type": "number", "minimum": 0 },
+    "final_score": { "type": "number", "minimum": 0 },
+    "valid_for_comparison": { "type": "boolean" },
+    "blind_grading": { "type": "boolean" },
+    "cross_case_rubric_id": { "$ref": "#/$defs/slug" },
+    "cross_case_rubric_sha256": { "$ref": "#/$defs/sha256" },
+    "cross_case_score": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "cross_case_evidence_paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "cross_case_rationale": { "type": "string", "minLength": 1 },
+    "failure_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^F-[0-9]{4}$" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000]+$"
+    }
+  }
+}

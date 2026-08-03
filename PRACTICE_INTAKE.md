@@ -52,6 +52,12 @@ Provide these before starting:
 - Required deliverables: Markdown, LaTeX, PDF, DOCX, support archive, or all.
 - Whether missing modeling work should be solved collaboratively or reported as
   unresolved.
+- Dataset split (`train`, `validation`, or sealed `holdout`) and a shared
+  `source_group` for every derivative of the same source problem.
+- One or more controlled problem types: `optimization-scheduling`,
+  `physics-mechanism`, `time-series-forecasting`, `multi-criteria-decision`,
+  `graph-network-routing`, `classification-clustering`,
+  `multi-objective-optimization`, or `data-analysis-statistics`.
 
 ## Recommended directory layout
 
@@ -83,6 +89,34 @@ directories so the source materials remain unchanged.
 - Treat the first bundle as the simulated submission; do not silently edit it
   during scoring.
 - Separate paper-specific corrections from reusable skill improvements.
+- Never place variants from one `source_group` in different dataset splits.
+- Keep `TRAINING_CONTEXT_BOUNDARY_V1` in the paired prompt. Neither arm may read
+  grader-only files, evaluation records, another arm's output, or repository
+  source; the with-Skill arm receives the intervention only through its isolated
+  `CODEX_HOME`.
+- Treat that context boundary as an evaluation protocol, not an operating-system
+  read ACL. If a log shows either arm reading undeclared repository material,
+  invalidate the comparison and record the deviation.
+- Treat `timeout_seconds` as a recorded manual cutoff. The foreground runner
+  deliberately does not terminate a process by PID.
+
+## Initialize the case
+
+```powershell
+python dev/init_training_case.py <case-id> `
+  --title "<problem title>" `
+  --split train `
+  --problem-type optimization-scheduling `
+  --source-group <source-group>
+```
+
+Then fill the competition fields and every question in the generated manifest,
+replace only the task paragraph in the generated prompt, add the real ignored
+materials, and tailor the case rubric. Run
+`python dev/validate_training_records.py --check-materials` before freezing.
+
+The complete freeze, paired-run, finalization, blind-grading, failure, and
+summary sequence is in `SESSION_HANDOFF_TRAINING_READY.md`.
 
 ## Next-session start message
 
@@ -90,6 +124,7 @@ directories so the source materials remain unchanged.
 Continue F:\write-cumcm-paper and start the full practice problem.
 Materials: <absolute path>
 Target year/problem: <year and identifier>
+Case id/source group/split/problem types: <values>
 Time limit: <duration or deadline>
 Deliverables: <requested files>
 Internet/dependency policy: <policy>

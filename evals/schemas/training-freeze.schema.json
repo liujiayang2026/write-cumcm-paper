@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/write-cumcm-paper/training-freeze.schema.json",
+  "title": "Frozen paired training experiment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "experiment_id",
+    "split",
+    "created_at",
+    "case_manifest",
+    "context_snapshot",
+    "grader_snapshot",
+    "skill_snapshot",
+    "protocol"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "case_id": { "$ref": "#/$defs/slug" },
+    "experiment_id": { "$ref": "#/$defs/slug" },
+    "split": { "enum": ["train", "validation", "holdout"] },
+    "created_at": { "$ref": "#/$defs/timestamp" },
+    "case_manifest": { "$ref": "#/$defs/snapshotFile" },
+    "context_snapshot": { "$ref": "#/$defs/treeSnapshot" },
+    "grader_snapshot": { "$ref": "#/$defs/treeSnapshot" },
+    "skill_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["git_commit", "tree_sha256", "files"],
+      "properties": {
+        "git_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "tree_sha256": { "$ref": "#/$defs/sha256" },
+        "files": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skillSnapshotFile" }
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repetitions", "arms", "shared_environment", "symmetry_fields"],
+      "properties": {
+        "repetitions": { "type": "integer", "minimum": 1 },
+        "arms": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "intervention"],
+            "properties": {
+              "id": { "enum": ["no-skill", "with-skill"] },
+              "intervention": { "enum": ["none", "skill"] }
+            }
+          }
+        },
+        "shared_environment": { "$ref": "#/$defs/environment" },
+        "symmetry_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000]+$"
+    },
+    "snapshotFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "size": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "skillSnapshotFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size", "git_blob_sha256", "git_blob_size"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "size": { "type": "integer", "minimum": 0 },
+        "git_blob_sha256": { "$ref": "#/$defs/sha256" },
+        "git_blob_size": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "treeSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tree_sha256", "files"],
+      "properties": {
+        "tree_sha256": { "$ref": "#/$defs/sha256" },
+        "files": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/snapshotFile" }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "provider", "reasoning", "sandbox", "approval", "internet", "timeout_seconds", "timeout_enforcement"],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "reasoning": { "type": "string", "minLength": 1 },
+        "sandbox": { "type": "string", "minLength": 1 },
+        "approval": { "type": "string", "minLength": 1 },
+        "internet": { "enum": ["disabled", "enabled"] },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "timeout_enforcement": { "const": "manual" }
+      }
+    }
+  }
+}

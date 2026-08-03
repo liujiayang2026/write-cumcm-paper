@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/write-cumcm-paper/training-case.schema.json",
+  "title": "CUMCM training case manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "source_group",
+    "split",
+    "problem_types",
+    "competition",
+    "minimum_body_chinese_characters",
+    "questions",
+    "distribution",
+    "runner_context",
+    "grader_only_paths",
+    "rubric_path",
+    "required_deliverables"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "$ref": "#/$defs/slug" },
+    "title": { "type": "string", "minLength": 1 },
+    "source_group": { "$ref": "#/$defs/slug" },
+    "split": { "enum": ["train", "validation", "holdout"] },
+    "problem_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/problemType" }
+    },
+    "competition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year", "problem"],
+      "properties": {
+        "year": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1985, "maximum": 2100 },
+            { "type": "null" }
+          ]
+        },
+        "problem": {
+          "oneOf": [
+            { "type": "string", "minLength": 1, "maxLength": 64 },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "minimum_body_chinese_characters": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "requirement", "answer_form"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "requirement": { "type": "string", "minLength": 1 },
+          "answer_form": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["copyrighted_material_committed"],
+      "properties": {
+        "copyrighted_material_committed": { "const": false }
+      }
+    },
+    "runner_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt_path", "material_paths"],
+      "properties": {
+        "prompt_path": { "$ref": "#/$defs/relativePath" },
+        "material_paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/relativePath" }
+        }
+      }
+    },
+    "grader_only_paths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "rubric_path": { "$ref": "#/$defs/relativePath" },
+    "required_deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/slug" }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "problemType": {
+      "enum": [
+        "optimization-scheduling",
+        "physics-mechanism",
+        "time-series-forecasting",
+        "multi-criteria-decision",
+        "graph-network-routing",
+        "classification-clustering",
+        "multi-objective-optimization",
+        "data-analysis-statistics"
+      ]
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000]+$"
+    }
+  }
+}

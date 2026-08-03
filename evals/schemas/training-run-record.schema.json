@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/write-cumcm-paper/training-run-record.schema.json",
+  "title": "Single arm training run record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "experiment_id",
+    "split",
+    "arm",
+    "repetition",
+    "status",
+    "freeze_path",
+    "freeze_sha256",
+    "environment",
+    "context_paths",
+    "context_tree_sha256",
+    "skill_tree_sha256",
+    "output_path",
+    "artifact_paths"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "case_id": { "$ref": "#/$defs/slug" },
+    "experiment_id": { "$ref": "#/$defs/slug" },
+    "split": { "enum": ["train", "validation", "holdout"] },
+    "arm": { "enum": ["no-skill", "with-skill"] },
+    "repetition": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["pending", "running", "completed", "failed"] },
+    "freeze_path": { "$ref": "#/$defs/relativePath" },
+    "freeze_sha256": { "$ref": "#/$defs/sha256" },
+    "environment": { "$ref": "#/$defs/environment" },
+    "context_paths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "context_tree_sha256": { "$ref": "#/$defs/sha256" },
+    "skill_tree_sha256": {
+      "oneOf": [
+        { "$ref": "#/$defs/sha256" },
+        { "type": "null" }
+      ]
+    },
+    "output_path": { "$ref": "#/$defs/relativePath" },
+    "artifact_paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "body_chinese_characters": { "type": "integer", "minimum": 0 },
+    "question_character_counts": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/slug" },
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "completion_blockers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "deviations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "audits": { "$ref": "#/$defs/audits" },
+    "audit_evidence": { "$ref": "#/$defs/auditEvidence" },
+    "started_at": { "$ref": "#/$defs/timestamp" },
+    "finished_at": { "$ref": "#/$defs/timestamp" },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "completed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": [
+          "body_chinese_characters",
+          "question_character_counts",
+          "completion_blockers",
+          "deviations",
+          "audits",
+          "audit_evidence"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000]+$"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "provider", "reasoning", "sandbox", "approval", "internet", "timeout_seconds", "timeout_enforcement"],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "reasoning": { "type": "string", "minLength": 1 },
+        "sandbox": { "type": "string", "minLength": 1 },
+        "approval": { "type": "string", "minLength": 1 },
+        "internet": { "enum": ["disabled", "enabled"] },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "timeout_enforcement": { "const": "manual" }
+      }
+    },
+    "audits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content", "format", "completion", "visual", "reproducibility"],
+      "properties": {
+        "content": { "$ref": "#/$defs/auditStatus" },
+        "format": { "$ref": "#/$defs/auditStatus" },
+        "completion": { "$ref": "#/$defs/auditStatus" },
+        "visual": { "$ref": "#/$defs/auditStatus" },
+        "reproducibility": { "$ref": "#/$defs/auditStatus" }
+      }
+    },
+    "auditEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content", "format", "completion", "visual", "reproducibility"],
+      "properties": {
+        "content": { "$ref": "#/$defs/nullableRelativePath" },
+        "format": { "$ref": "#/$defs/nullableRelativePath" },
+        "completion": { "$ref": "#/$defs/nullableRelativePath" },
+        "visual": { "$ref": "#/$defs/nullableRelativePath" },
+        "reproducibility": { "$ref": "#/$defs/nullableRelativePath" }
+      }
+    },
+    "nullableRelativePath": {
+      "oneOf": [
+        { "$ref": "#/$defs/relativePath" },
+        { "type": "null" }
+      ]
+    },
+    "auditStatus": {
+      "enum": ["pass", "fail", "na"]
+    }
+  }
+}

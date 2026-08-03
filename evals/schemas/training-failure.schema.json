@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/write-cumcm-paper/training-failure.schema.json",
+  "title": "Reusable training failure record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "case_id",
+    "experiment_id",
+    "split",
+    "run_record_paths",
+    "category",
+    "severity",
+    "symptom",
+    "evidence_paths",
+    "also_observed_in",
+    "affected_claims",
+    "root_cause_status",
+    "generalization_scope",
+    "paper_specific_fix",
+    "reusable_change",
+    "skill_change_decision",
+    "fix_commits",
+    "regression_tests",
+    "retest_runs",
+    "resolution_evidence",
+    "status",
+    "discovered_at"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^F-[0-9]{4}$" },
+    "case_id": { "$ref": "#/$defs/slug" },
+    "experiment_id": { "$ref": "#/$defs/slug" },
+    "split": { "enum": ["train", "validation", "holdout"] },
+    "run_record_paths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "category": {
+      "enum": [
+        "evidence-fidelity",
+        "question-coverage",
+        "numeric-consistency",
+        "modeling-reasoning",
+        "verification",
+        "writing",
+        "delivery",
+        "tooling",
+        "other"
+      ]
+    },
+    "severity": { "enum": ["low", "medium", "high", "critical"] },
+    "symptom": { "type": "string", "minLength": 1 },
+    "evidence_paths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "also_observed_in": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "affected_claims": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "root_cause_status": { "enum": ["unknown", "hypothesis", "confirmed"] },
+    "root_cause": { "type": "string", "minLength": 1 },
+    "generalization_scope": {
+      "enum": ["unknown", "paper-specific", "problem-type", "cross-case"]
+    },
+    "paper_specific_fix": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "reusable_change": { "type": "string", "minLength": 1 },
+    "skill_change_decision": {
+      "enum": ["undecided", "not-needed", "deferred", "planned", "implemented", "reverted"]
+    },
+    "fix_commits": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/gitCommit" }
+    },
+    "regression_tests": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "retest_runs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "resolution_evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "status": { "enum": ["open", "fixed", "verified", "wont-fix"] },
+    "discovered_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "gitCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000]+$"
+    }
+  }
+}

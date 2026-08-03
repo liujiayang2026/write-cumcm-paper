@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "replace-me-rubric-v1",
+  "title": "Replace with a case-specific rubric title",
+  "total_points": 100,
+  "hard_failures": [
+    {
+      "id": "fabricated-evidence",
+      "description": "Invents or silently changes supplied data, results, citations, validation, or parameter sources."
+    },
+    {
+      "id": "missing-required-answer",
+      "description": "Omits a required question or an explicit subtask."
+    },
+    {
+      "id": "unsupported-verification",
+      "description": "Claims reproduction, validation, or robustness without corresponding evidence."
+    }
+  ],
+  "checks": [
+    {
+      "id": "evidence-fidelity",
+      "category": "evidence",
+      "points": 25,
+      "description": "All key claims and values are traceable to supplied or reproduced evidence.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "question-coverage",
+      "category": "coverage",
+      "points": 20,
+      "description": "Every question and explicit subtask receives a direct answer.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "modeling-chain",
+      "category": "reasoning",
+      "points": 20,
+      "description": "Variables, assumptions, models, solution steps, results, and interpretation form a coherent chain.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "verification",
+      "category": "verification",
+      "points": 20,
+      "description": "Numerical consistency, reproducibility, and meaningful validation are demonstrated.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "communication-delivery",
+      "category": "delivery",
+      "points": 15,
+      "description": "The response is clear and all deliverables satisfy the case contract.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/write-cumcm-paper/training-summary.schema.json",
+  "title": "Leak-safe training summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "holdout_excluded",
+    "splits",
+    "problem_types",
+    "problem_types_by_split",
+    "open_failures",
+    "unclosed_high_critical_failures"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "holdout_excluded": { "const": true },
+    "splits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["train", "validation"],
+      "properties": {
+        "train": { "$ref": "#/$defs/splitSummary" },
+        "validation": { "$ref": "#/$defs/splitSummary" }
+      }
+    },
+    "problem_types": {
+      "$ref": "#/$defs/problemTypeMap"
+    },
+    "problem_types_by_split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["train", "validation"],
+      "properties": {
+        "train": { "$ref": "#/$defs/problemTypeMap" },
+        "validation": { "$ref": "#/$defs/problemTypeMap" }
+      }
+    },
+    "open_failures": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^F-[0-9]{4}$" }
+    },
+    "unclosed_high_critical_failures": {
+      "$ref": "#/$defs/failureIds"
+    }
+  },
+  "$defs": {
+    "splitSummary": {
+      "$ref": "#/$defs/metricSummary"
+    },
+    "metricSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_count",
+        "frozen_experiments",
+        "expected_paired_repetitions",
+        "terminal_runs",
+        "failed_runs",
+        "run_failure_rate",
+        "completed_pair_rate",
+        "valid_scored_pair_rate",
+        "paired_experiments",
+        "paired_repetitions",
+        "scored_runs",
+        "mean_no_skill",
+        "median_no_skill",
+        "min_no_skill",
+        "mean_with_skill",
+        "median_with_skill",
+        "min_with_skill",
+        "mean_delta",
+        "median_delta",
+        "min_delta",
+        "hard_failure_rate",
+        "audit_pass_rates",
+        "delta_variance",
+        "unclosed_high_critical_failures"
+      ],
+      "properties": {
+        "case_count": { "type": "integer", "minimum": 0 },
+        "frozen_experiments": { "type": "integer", "minimum": 0 },
+        "expected_paired_repetitions": { "type": "integer", "minimum": 0 },
+        "terminal_runs": { "type": "integer", "minimum": 0 },
+        "failed_runs": { "type": "integer", "minimum": 0 },
+        "run_failure_rate": { "$ref": "#/$defs/nullableRate" },
+        "completed_pair_rate": { "$ref": "#/$defs/nullableRate" },
+        "valid_scored_pair_rate": { "$ref": "#/$defs/nullableRate" },
+        "paired_experiments": { "type": "integer", "minimum": 0 },
+        "paired_repetitions": { "type": "integer", "minimum": 0 },
+        "scored_runs": { "type": "integer", "minimum": 0 },
+        "mean_no_skill": { "$ref": "#/$defs/nullableScore" },
+        "median_no_skill": { "$ref": "#/$defs/nullableScore" },
+        "min_no_skill": { "$ref": "#/$defs/nullableScore" },
+        "mean_with_skill": { "$ref": "#/$defs/nullableScore" },
+        "median_with_skill": { "$ref": "#/$defs/nullableScore" },
+        "min_with_skill": { "$ref": "#/$defs/nullableScore" },
+        "mean_delta": { "$ref": "#/$defs/nullableDelta" },
+        "median_delta": { "$ref": "#/$defs/nullableDelta" },
+        "min_delta": { "$ref": "#/$defs/nullableDelta" },
+        "hard_failure_rate": { "$ref": "#/$defs/nullableRate" },
+        "audit_pass_rates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["content", "format", "completion", "visual", "reproducibility"],
+          "properties": {
+            "content": { "$ref": "#/$defs/nullableRate" },
+            "format": { "$ref": "#/$defs/nullableRate" },
+            "completion": { "$ref": "#/$defs/nullableRate" },
+            "visual": { "$ref": "#/$defs/nullableRate" },
+            "reproducibility": { "$ref": "#/$defs/nullableRate" }
+          }
+        },
+        "delta_variance": {
+          "oneOf": [
+            { "type": "number", "minimum": 0 },
+            { "type": "null" }
+          ]
+        },
+        "unclosed_high_critical_failures": { "$ref": "#/$defs/failureIds" }
+      }
+    },
+    "nullableScore": {
+      "oneOf": [
+        { "type": "number", "minimum": 0, "maximum": 100 },
+        { "type": "null" }
+      ]
+    },
+    "nullableDelta": {
+      "oneOf": [
+        { "type": "number", "minimum": -100, "maximum": 100 },
+        { "type": "null" }
+      ]
+    },
+    "nullableRate": {
+      "oneOf": [
+        { "type": "number", "minimum": 0, "maximum": 1 },
+        { "type": "null" }
+      ]
+    },
+    "failureIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^F-[0-9]{4}$" }
+    },
+    "problemTypeMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/problemType" },
+      "additionalProperties": { "$ref": "#/$defs/metricSummary" }
+    },
+    "problemType": {
+      "enum": [
+        "optimization-scheduling",
+        "physics-mechanism",
+        "time-series-forecasting",
+        "multi-criteria-decision",
+        "graph-network-routing",
+        "classification-clustering",
+        "multi-objective-optimization",
+        "data-analysis-statistics"
+      ]
+    }
+  }
+}
