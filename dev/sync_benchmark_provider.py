@@ -71,6 +71,7 @@ def sync_home(
     source: dict[str, object],
     profile: str,
     target_home: Path,
+    source_auth: Path | None = None,
 ) -> Path:
     target_home.mkdir(parents=True, exist_ok=True)
     profile_path = target_home / PROFILE_NAME
@@ -82,6 +83,11 @@ def sync_home(
         if not source_catalog.is_file():
             raise FileNotFoundError(f"Model catalog not found: {source_catalog}")
         shutil.copy2(source_catalog, target_home / Path(catalog).name)
+
+    if source_auth is not None:
+        if not source_auth.is_file():
+            raise FileNotFoundError(f"Auth file not found: {source_auth}")
+        shutil.copy2(source_auth, target_home / "auth.json")
 
     return profile_path
 
@@ -95,6 +101,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--provider")
     parser.add_argument("--model", default="gpt-5.5")
     parser.add_argument("--reasoning", default="medium")
+    parser.add_argument(
+        "--sync-auth",
+        action="store_true",
+        help="Copy auth.json beside source_config into each ignored isolated home",
+    )
     return parser.parse_args()
 
 
@@ -107,8 +118,15 @@ def main() -> int:
         raise ValueError("Source config does not define model_provider")
 
     profile = render_profile(source, provider_name, args.model, args.reasoning)
+    source_auth = source_config.parent / "auth.json" if args.sync_auth else None
     for target_home in args.target_homes:
-        path = sync_home(source_config, source, profile, target_home.resolve())
+        path = sync_home(
+            source_config,
+            source,
+            profile,
+            target_home.resolve(),
+            source_auth,
+        )
         print(f"Synced {provider_name} profile to {path}")
     return 0
 

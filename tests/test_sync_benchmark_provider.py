@@ -66,6 +66,48 @@ http_headers = { x-test-header = "benchmark" }
             )
             self.assertTrue((target_home / "catalog.json").is_file())
 
+    def test_optionally_syncs_auth_without_rendering_it_into_profile(self):
+        module = load_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source_home = root / "source"
+            target_home = root / "target"
+            source_home.mkdir()
+            source_config = source_home / "config.toml"
+            source_config.write_text(
+                """
+model_provider = "local_access"
+
+[model_providers.local_access]
+base_url = "http://localhost:56040/v1"
+wire_api = "responses"
+requires_openai_auth = true
+""".lstrip(),
+                encoding="utf-8",
+            )
+            source_auth = source_home / "auth.json"
+            source_auth.write_text(
+                '{"OPENAI_API_KEY":"fake-secret"}', encoding="utf-8"
+            )
+            source = tomllib.loads(source_config.read_text(encoding="utf-8"))
+            profile = module.render_profile(
+                source, "local_access", "gpt-5.5", "medium"
+            )
+
+            profile_path = module.sync_home(
+                source_config,
+                source,
+                profile,
+                target_home,
+                source_auth,
+            )
+
+            self.assertEqual(
+                (target_home / "auth.json").read_text(encoding="utf-8"),
+                source_auth.read_text(encoding="utf-8"),
+            )
+            self.assertNotIn("fake-secret", profile_path.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
