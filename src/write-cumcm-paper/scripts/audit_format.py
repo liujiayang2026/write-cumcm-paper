@@ -318,9 +318,31 @@ def support_file_paths(text: str) -> list[str]:
     return list(dict.fromkeys(re.findall(r"\\supportfile\{([^}]+)\}", text)))
 
 
+def code_listing_paths(text: str) -> list[str]:
+    return list(
+        dict.fromkeys(
+            re.findall(r"\\lstinputlisting(?:\[[^]]*\])?\{([^}]+)\}", text)
+        )
+    )
+
+
+def is_code_path(reference: str) -> bool:
+    return bool(
+        re.search(
+            r"\.(?:py|m|mlx|r|ipynb|jl|cpp|c|java)$",
+            reference,
+            re.I,
+        )
+    )
+
+
+def normalized_delivery_path(reference: str) -> str:
+    return reference.replace("\\", "/").lstrip("./")
+
+
 def referenced_files(text: str) -> list[str]:
     paths = support_file_paths(text)
-    paths.extend(re.findall(r"\\lstinputlisting(?:\[[^]]*\])?\{([^}]+)\}", text))
+    paths.extend(code_listing_paths(text))
     paths.extend(re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", text))
     return list(dict.fromkeys(paths))
 
@@ -342,6 +364,7 @@ def reference_exists(tex_dir: Path, reference: str) -> bool:
 def inspect_tex(
     text: str,
     tex_path: Path,
+    code_placement: str,
     errors: list[str],
     warnings: list[str],
 ) -> dict[str, object]:
@@ -388,12 +411,27 @@ def inspect_tex(
         if placeholder in clean:
             errors.append(f"检测到未替换的论文模板内容: {placeholder}")
 
-    no_program = compact_text(NO_PROGRAM_DECLARATION) in compact
-    has_code = bool(re.search(r"\\(?:lstinputlisting|begin\{(?:lstlisting|minted)\})", clean))
-    if not has_code and not no_program:
-        errors.append(f"附录缺少完整代码；未使用程序时必须声明“{NO_PROGRAM_DECLARATION}”")
-
     support_refs = support_file_paths(clean)
+    listing_refs = code_listing_paths(clean)
+    has_inline_code = bool(re.search(r"\\begin\{(?:lstlisting|minted)\}", clean))
+    has_appendix_code = bool(listing_refs) or has_inline_code
+    support_code_refs = [reference for reference in support_refs if is_code_path(reference)]
+    no_program = compact_text(NO_PROGRAM_DECLARATION) in compact
+    if not no_program:
+        if code_placement in {"appendix", "both"} and not has_appendix_code:
+            errors.append(
+                f"附录缺少完整代码；未使用程序时必须声明“{NO_PROGRAM_DECLARATION}”"
+            )
+        if code_placement in {"support", "both"} and not support_code_refs:
+            errors.append(
+                f"支撑材料清单缺少源程序；未使用程序时必须声明“{NO_PROGRAM_DECLARATION}”"
+            )
+        if code_placement == "both" and listing_refs:
+            support_paths = {normalized_delivery_path(item) for item in support_code_refs}
+            for reference in listing_refs:
+                if normalized_delivery_path(reference) not in support_paths:
+                    errors.append(f"附录源程序未列入支撑材料清单: {reference}")
+
     no_support = compact_text(NO_SUPPORT_DECLARATION) in compact
     if not support_refs and not no_support:
         errors.append(f"附录缺少支撑材料清单；无支撑材料时必须声明“{NO_SUPPORT_DECLARATION}”")
@@ -436,6 +474,7 @@ def inspect_tex(
         "ai_used": ai_used,
         "no_support": no_support,
         "support_refs": support_refs,
+        "code_placement": code_placement,
     }
 
 
@@ -540,6 +579,15 @@ def main() -> int:
     parser.add_argument("--ai-details-pdf", type=Path)
     parser.add_argument("--ai-details-tex", type=Path)
     parser.add_argument("--support-archive", type=Path)
+    parser.add_argument(
+        "--code-placement",
+        choices=("appendix", "support", "both"),
+        default="both",
+        help=(
+            "Required source-code locations; cumcm-2026 requires both the "
+            "paper appendix and support archive"
+        ),
+    )
     parser.add_argument("--max-main-pages", type=int, default=30)
     args = parser.parse_args()
 
@@ -550,7 +598,7 @@ def main() -> int:
     warnings: list[str] = []
     metrics: list[str] = []
 
-    features = inspect_tex(text, args.tex, errors, warnings)
+    features = inspect_tex(text, args.tex, args.code_placement, errors, warnings)
     inspect_log(args.log, errors, warnings)
     if args.pdf:
         inspect_pdf(

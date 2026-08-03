@@ -21,8 +21,13 @@ def complete_tex(
     ai_used: bool = False,
     with_code: bool = False,
     with_support: bool = False,
+    appendix_code: bool | None = None,
+    support_code: bool | None = None,
     markers: bool = True,
 ) -> str:
+    appendix_code = with_code if appendix_code is None else appendix_code
+    support_code = with_code if support_code is None else support_code
+    uses_program = appendix_code or support_code
     ai_abstract = r"\aimark{1}" if ai_used else ""
     ai_reference = (
         r"\bibitem{ai} Codex, GPT-5, OpenAI, 2026-07-10."
@@ -32,8 +37,15 @@ def complete_tex(
     no_ai = "" if ai_used else "本参赛队未使用任何 AI 工具。"
     body_start = r"\CumcmBodyStart" if markers else r"\newpage"
     main_end = r"\CumcmMainMatterEnd" if markers else ""
-    program = r"\lstinputlisting{code.py}" if with_code else "本论文没有用到程序。"
+    if appendix_code:
+        program = r"\lstinputlisting{code.py}"
+    elif uses_program:
+        program = ""
+    else:
+        program = "本论文没有用到程序。"
     support_entries: list[str] = []
+    if support_code:
+        support_entries.append(r"\supportfile{code.py}{全部问题}{完整源程序}")
     if with_support:
         support_entries.append(r"\supportfile{data/result.csv}{问题一}{问题一结果}")
     if ai_used:
@@ -80,6 +92,7 @@ class FormatAuditTests(unittest.TestCase):
         corrupt_archive: bool = False,
         pdf_metadata: dict[str, str] | None = None,
         stale_pdf: bool = False,
+        code_placement: str | None = None,
     ) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -92,6 +105,8 @@ class FormatAuditTests(unittest.TestCase):
                 "metric,value\nx,1\n", encoding="utf-8"
             )
             arguments = [sys.executable, str(AUDIT_SCRIPT), str(tex_path)]
+            if code_placement is not None:
+                arguments.extend(["--code-placement", code_placement])
 
             if pdf_size:
                 pdf_path = root / "main.pdf"
@@ -277,6 +292,46 @@ class FormatAuditTests(unittest.TestCase):
         result = self.run_audit(tex)
         self.assertEqual(result.returncode, 1)
         self.assertIn("引用的交付文件不存在: missing.py", result.stdout)
+
+    def test_cumcm_2026_default_requires_code_in_appendix_and_support(self) -> None:
+        result = self.run_audit(
+            complete_tex(with_code=True),
+            archive_name="support.zip",
+            archive_members=["code.py"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_default_rejects_appendix_code_missing_from_support_list(self) -> None:
+        result = self.run_audit(
+            complete_tex(appendix_code=True, support_code=False)
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("支撑材料清单缺少源程序", result.stdout)
+
+    def test_support_only_policy_accepts_code_without_appendix_listing(self) -> None:
+        result = self.run_audit(
+            complete_tex(appendix_code=False, support_code=True),
+            archive_name="support.zip",
+            archive_members=["code.py"],
+            code_placement="support",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_appendix_only_policy_accepts_code_without_support_archive(self) -> None:
+        result = self.run_audit(
+            complete_tex(appendix_code=True, support_code=False),
+            code_placement="appendix",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_support_archive_must_contain_listed_source_code(self) -> None:
+        result = self.run_audit(
+            complete_tex(with_code=True),
+            archive_name="support.zip",
+            archive_members=["notes.txt"],
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("压缩包缺少文件: code.py", result.stdout)
 
     def test_main_page_limit_uses_aux_markers(self) -> None:
         aux = "\n".join(

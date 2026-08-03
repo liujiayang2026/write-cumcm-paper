@@ -91,6 +91,12 @@ def main() -> int:
         action="store_true",
         help="Allow a short paper only when the user explicitly requested one",
     )
+    parser.add_argument(
+        "--code-placement",
+        choices=("appendix", "support", "both"),
+        default="both",
+        help="Required source-code locations; cumcm-2026 requires both",
+    )
     args = parser.parse_args()
     if not args.tex.is_file():
         parser.error(f"not a file: {args.tex}")
@@ -150,8 +156,6 @@ def main() -> int:
         "参考文献": r"\begin{thebibliography}",
         "附录": r"\appendix",
         "支撑材料清单": r"支撑材料",
-        "完整源程序代码": r"完整源程序代码",
-        "AI内容标记": r"\aimark{",
     }
     for label, token in required.items():
         if token not in text:
@@ -164,6 +168,10 @@ def main() -> int:
                 errors.append(f"摘要使用结果替代性引用: {pattern}")
         if not re.search(r"\d", abstract):
             warnings.append("摘要未检测到数字；请确认是否已经直接给出必要数值结果")
+        if re.search(r"\\(?:ref|pageref|includegraphics)\b", abstract):
+            errors.append("摘要不得使用图表、页码或文件替代直接答案")
+        if re.search(r"\.(?:py|m|csv|xlsx|pdf|png|jpg)\b", abstract, re.I):
+            errors.append("摘要不得出现交付文件名")
 
     for env, name in (("figure", "图"), ("table", "表")):
         pattern = rf"\\begin\{{{env}\}}.*?\\end\{{{env}\}}"
@@ -173,13 +181,52 @@ def main() -> int:
                 errors.append(f"第{index}个{name}缺少caption")
             elif len(re.sub(r"\\[A-Za-z]+", "", caption.group(1)).strip()) < 4:
                 warnings.append(f"第{index}个{name}标题过短，必须包含具体中文描述")
+            elif re.search(r"(?:正文关键结果表|表格|结果表)\s*\d*$", caption.group(1)):
+                errors.append(f"第{index}个{name}仍使用占位标题: {caption.group(1)}")
             if "\\label{" not in block:
                 warnings.append(f"第{index}个{name}缺少label，无法稳定交叉引用")
+            if env == "figure":
+                graphics = list(re.finditer(r"\\includegraphics", block))
+                captions = list(re.finditer(r"\\caption(?:\[[^]]*\])?\{", block))
+                if graphics and captions and captions[-1].start() < graphics[-1].start():
+                    errors.append(f"第{index}个图的主图题必须位于图片之后")
 
     if r"\tableofcontents" in text:
         errors.append("2026电子版论文不得设置目录")
-    if not re.search(r"\\(?:lstinputlisting|begin\{(?:lstlisting|minted)\})", text):
+    if r"\aimark{" not in text and "本参赛队未使用任何 AI 工具" not in text:
+        errors.append("未检测到AI内容标记或未使用AI声明")
+    no_program = "本论文没有用到程序" in text
+    has_appendix_code = bool(
+        re.search(r"\\(?:lstinputlisting|begin\{(?:lstlisting|minted)\})", text)
+    )
+    listing_refs = re.findall(
+        r"\\lstinputlisting(?:\[[^]]*\])?\{([^}]+)\}", text
+    )
+    support_code_refs = re.findall(
+        r"\\supportfile\{([^}]+\.(?:py|m|mlx|r|ipynb|jl|cpp|c|java))\}",
+        text,
+        re.I,
+    )
+    if (
+        args.code_placement in {"appendix", "both"}
+        and not has_appendix_code
+        and not no_program
+    ):
         errors.append("附录未检测到完整源代码载入或代码环境")
+    if (
+        args.code_placement in {"support", "both"}
+        and not support_code_refs
+        and not no_program
+    ):
+        errors.append("支撑材料清单未检测到源程序文件")
+    if args.code_placement == "both" and listing_refs:
+        normalized_support = {
+            value.replace("\\", "/").lstrip("./") for value in support_code_refs
+        }
+        for reference in listing_refs:
+            normalized = reference.replace("\\", "/").lstrip("./")
+            if normalized not in normalized_support:
+                errors.append(f"附录源程序未列入支撑材料清单: {reference}")
     if re.search(r"(?:TODO|待补充|待确认|交付前必须|占位)", text, re.I):
         warnings.append("检测到未清理的占位或待办文字")
     if re.search(r"(?:C:\\\\Users\\\\[^\\\s]+|/home/[^/\s]+)", text):

@@ -29,7 +29,8 @@ def complete_tex(question_size: int, restatement_size: int = 3000) -> str:
 \section{{模型评价}}{"评" * 1000}
 \begin{{thebibliography}}{{9}}\bibitem{{x}}参考文献\end{{thebibliography}}
 \appendix
-支撑材料 完整源程序代码
+支撑材料 \supportfile{{code.py}}{{全部问题}}{{完整源程序}}
+完整源程序代码
 \lstinputlisting{{code.py}}
 """
 
@@ -69,6 +70,54 @@ class ContentAuditTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("已显式启用短稿模式", result.stdout)
+
+    def test_both_code_placement_requires_listing_in_support_materials(self) -> None:
+        tex = complete_tex(question_size=2500).replace(
+            r"\supportfile{code.py}{全部问题}{完整源程序}",
+            "",
+        )
+        result = self.run_audit(tex)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("支撑材料清单未检测到源程序文件", result.stdout)
+
+    def test_support_only_policy_does_not_require_appendix_listing(self) -> None:
+        tex = complete_tex(question_size=2500).replace(
+            r"\lstinputlisting{code.py}",
+            "",
+        )
+        result = self.run_audit(tex, "--code-placement", "support")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_abstract_must_not_refer_to_files(self) -> None:
+        tex = complete_tex(question_size=2500).replace(
+            "摘要包含结果123。",
+            "摘要结果见results.csv。",
+        )
+        result = self.run_audit(tex)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("摘要不得出现交付文件名", result.stdout)
+
+    def test_placeholder_table_caption_is_rejected(self) -> None:
+        tex = complete_tex(question_size=2500) + r"""
+\begin{table}\caption{结果表1}\label{tab:x}\begin{tabular}{c}1\end{tabular}\end{table}
+"""
+        result = self.run_audit(tex)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("仍使用占位标题", result.stdout)
+
+    def test_figure_caption_must_follow_image(self) -> None:
+        tex = complete_tex(question_size=2500) + r"""
+\begin{figure}\caption{问题一误差分布结果}\includegraphics{x.pdf}\label{fig:x}\end{figure}
+"""
+        result = self.run_audit(tex)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("主图题必须位于图片之后", result.stdout)
+
+    def test_no_ai_declaration_can_replace_ai_markers(self) -> None:
+        tex = complete_tex(question_size=2500).replace(r"\aimark{1}", "")
+        tex += "\n本参赛队未使用任何 AI 工具。\n"
+        result = self.run_audit(tex)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,26 @@ VERIFICATION = (
     / "references"
     / "verification-and-results.md"
 )
+WRITING = (
+    ROOT / "src" / "write-cumcm-paper" / "references" / "writing-rules.md"
+)
+LATEX_OUTPUT = (
+    ROOT / "src" / "write-cumcm-paper" / "references" / "latex-output.md"
+)
+FIGURES_TABLES = (
+    ROOT
+    / "src"
+    / "write-cumcm-paper"
+    / "references"
+    / "formulas-figures-tables.md"
+)
+COMPLETION = (
+    ROOT
+    / "src"
+    / "write-cumcm-paper"
+    / "references"
+    / "completion-contract.md"
+)
 
 
 class SkillContractTests(unittest.TestCase):
@@ -18,6 +38,10 @@ class SkillContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.skill = SKILL.read_text(encoding="utf-8")
         cls.verification = VERIFICATION.read_text(encoding="utf-8")
+        cls.writing = WRITING.read_text(encoding="utf-8")
+        cls.latex_output = LATEX_OUTPUT.read_text(encoding="utf-8")
+        cls.figures_tables = FIGURES_TABLES.read_text(encoding="utf-8")
+        cls.completion = COMPLETION.read_text(encoding="utf-8")
 
     def test_evidence_map_requires_a_validation_artifact_per_result_model(self):
         self.assertIn("one row for each result-bearing model or claim", self.skill)
@@ -34,6 +58,29 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("holdout, back-test, leave-entity-out, paired-proxy", self.skill)
         self.assertIn("代理留出方案", self.verification)
         self.assertIn("完成该代理检验前不得将对应结果视为已解决", self.verification)
+
+    def test_task_modes_preserve_new_analysis_artifacts(self):
+        self.assertIn("`writing`", self.skill)
+        self.assertIn("`analysis-and-paper`", self.skill)
+        self.assertIn("`verification`", self.skill)
+        self.assertIn("reusable entry point", self.skill)
+        self.assertIn("machine-readable results", self.skill)
+
+    def test_completion_audit_is_a_real_delivery_gate(self):
+        self.assertIn("audit_completion.py", self.skill)
+        self.assertIn("不相信手填的“已通过”状态", self.completion)
+        self.assertIn("现场调用 `audit_paper.py` 和 `audit_format.py`", self.completion)
+
+    def test_cumcm_2026_keeps_complete_code_in_both_locations(self):
+        self.assertIn("complete runnable source code in both", self.skill)
+        self.assertIn("`code_placement: \"both\"`", self.completion)
+
+    def test_practice_lessons_are_routed_to_references(self):
+        self.assertIn("每问使用独立段落", self.writing)
+        self.assertIn("最后一句必须给出该问要求的确切答案", self.writing)
+        self.assertIn("不能冒充正式论文 PDF", self.latex_output)
+        self.assertIn("图名作为图片上方的页标题", self.figures_tables)
+        self.assertIn("正文关键结果表1", self.figures_tables)
 
 
 if __name__ == "__main__":
