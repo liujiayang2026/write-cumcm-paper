@@ -12,6 +12,10 @@ has completed training or met its release thresholds. See
 `SESSION_HANDOFF_TRAINING_READY.md` for the exact workflow, current evidence,
 and first training targets.
 
+The next real case will use the frozen human-modeling versus autonomous-modeling
+2x2 design in `EXPERIMENT_2X2_PLAN.md`: official-input no-Skill/with-Skill arms
+and human-model-package no-Skill/with-Skill arms.
+
 ## Isolated test environment
 
 Run the setup script once:

@@ -86,6 +86,12 @@ the same candidate Skill version.
 
 ## End-to-end workflow
 
+The next real case must follow `EXPERIMENT_2X2_PLAN.md`. In addition to the
+existing paired no-Skill/with-Skill autonomous run, preserve a second paired
+writing run that receives the team's frozen human model, code, and results.
+Keep the human package and all grader-only material invisible to both
+autonomous arms, and report `A1-A0`, `W1-W0`, and `W1-A1` separately.
+
 ### 1. Initialize and fill a case
 
 ```powershell
