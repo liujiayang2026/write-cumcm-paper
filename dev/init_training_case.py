@@ -78,8 +78,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--minimum-body-chars",
         type=int,
-        default=15000,
-        help="full-paper Chinese body-character gate (default: 15000)",
+        default=0,
+        help="optional user-specified body-character gate (default: disabled)",
     )
     parser.add_argument(
         "--repo-root",

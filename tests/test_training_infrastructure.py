@@ -190,7 +190,7 @@ class TrainingInfrastructureTests(unittest.TestCase):
             ["optimization-scheduling", "time-series-forecasting"],
         )
         self.assertEqual(manifest["source_group"], "hybrid-case")
-        self.assertEqual(manifest["minimum_body_chinese_characters"], 15000)
+        self.assertEqual(manifest["minimum_body_chinese_characters"], 0)
         self.assertEqual(manifest["competition"], {"year": None, "problem": None})
         self.assertEqual([item["id"] for item in manifest["questions"]], ["q1"])
         self.assertFalse(manifest["distribution"]["copyrighted_material_committed"])
@@ -416,6 +416,10 @@ class TrainingInfrastructureTests(unittest.TestCase):
 
     def test_below_threshold_run_is_valid_only_when_recorded_as_a_failure(self):
         self.initialize()
+        manifest_rel = "evals/benchmarks/case-one/manifest.json"
+        manifest = self.load(manifest_rel)
+        manifest["minimum_body_chinese_characters"] = 6000
+        self.dump(manifest_rel, manifest)
         self.freeze()
         self.score_pair("case-one", "trial-one", (50, 60))
         run_rel = "evals/records/case-one/trial-one/runs/no-skill-r1.json"

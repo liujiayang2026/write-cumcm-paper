@@ -1,6 +1,6 @@
 # 结构化完成协议
 
-完整论文交付或独立核验任务必须生成 `qa/completion.json`，并通过 `scripts/audit_completion.py`。协调器不相信手填的“已通过”状态，而是现场调用 `audit_paper.py` 和 `audit_format.py`，同时核对证据、分析产物与视觉检查记录。
+完整论文交付或独立核验任务必须生成 `qa/completion.json`，并通过 `scripts/audit_completion.py`。协调器不相信手填的“已通过”状态，而是现场调用 `audit_logic.py`、`audit_paper.py` 和 `audit_format.py`，同时核对逻辑链、证据、分析产物与视觉检查记录。
 
 完成清单固定放在任务根目录的 `qa/` 中。所有路径相对 `completion.json` 所在目录书写，不使用绝对个人路径；可以使用 `../` 引用同一任务根目录中的论文、输入和支撑材料，但不得越出任务根目录。
 
@@ -31,6 +31,7 @@
     "ai_details_tex": "../project2_v3/ai-use-details.tex",
     "ai_details_pdf": "../project2_v3/AI 工具使用详情.pdf",
     "support_archive": "../project2_v3/支撑材料.zip",
+    "logic_audit": "logic-audit.json",
     "visual_qa": {
       "status": "passed",
       "report": "visual-qa.json"
@@ -51,6 +52,8 @@
 ```
 
 短稿只有在用户明确要求时才把 `paper.short_draft` 设为 `true`，并添加非空 `paper.short_draft_reason`。协调器只会给内容审计传入 `--allow-short-draft`；证据、格式、视觉和交付门禁仍然有效。
+
+完整论文必须由未参与写作的独立 fresh Agent 按 `references/logic-audit.md` 生成 `qa/logic-audit.json`，并在 `paper.logic_audit` 中引用。报告必须匹配 `assets/logic-audit.schema.json`，完整覆盖 `questions` 中每一问的 11 个节点和 9 个连接，且 `overall_status` 为 `pass`。失败报告可以进入返修流程，但不能通过完成审计；返修后必须由另一个 fresh Agent 重新审计整篇论文。字数不参与逻辑审计判定。
 
 `cumcm-2026` 强制 `code_placement: "both"`，因为完整可运行代码必须同时进入论文附录和支撑材料。其他赛事或更新规则可以选择 `appendix`、`support` 或 `both`，但必须给出相应 `ruleset`，并用 `ruleset_source` 指向任务根目录内真实存在的官方规则文件。
 

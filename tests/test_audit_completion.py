@@ -28,6 +28,40 @@ QA_CHECKS = (
     "no_unintended_blank_pages",
     "no_identity_leakage",
 )
+LOGIC_NODES = (
+    "requirement", "data", "variables", "assumptions", "model", "derivation",
+    "solution", "result", "interpretation", "direct_answer", "validation",
+)
+LOGIC_LINKS = (
+    "requirement_to_model", "data_to_variables", "variables_to_derivation",
+    "assumptions_to_model", "model_to_solution", "solution_to_result",
+    "result_to_interpretation", "interpretation_to_answer", "validation_to_claim",
+)
+
+
+def passing_logic_audit() -> dict[str, object]:
+    def check(item_id: str) -> dict[str, object]:
+        return {
+            "id": item_id,
+            "status": "pass",
+            "locations": ["问题一模型"],
+            "rationale": "测试论文中对应内容明确",
+        }
+
+    return {
+        "schema_version": 1,
+        "overall_status": "pass",
+        "questions": [{
+            "id": "q1",
+            "status": "pass",
+            "nodes": [check(item) for item in LOGIC_NODES],
+            "links": [check(item) for item in LOGIC_LINKS],
+            "defects": [],
+            "summary": "问题一逻辑链闭合",
+        }],
+        "global_defects": [],
+        "summary": "独立逻辑审计通过",
+    }
 
 
 def paper_tex(body_chinese: int) -> str:
@@ -90,6 +124,10 @@ class CompletionAuditTests(unittest.TestCase):
             ),
             encoding="utf-8",
         )
+        (qa / "logic-audit.json").write_text(
+            json.dumps(passing_logic_audit(), ensure_ascii=False),
+            encoding="utf-8",
+        )
         (support_code / "main.py").write_text("print('ok')\n", encoding="utf-8")
         (support_results / "results.json").write_text(
             '{"answer": 1}', encoding="utf-8"
@@ -136,6 +174,7 @@ class CompletionAuditTests(unittest.TestCase):
             "ai_details_tex": None,
             "ai_details_pdf": None,
             "support_archive": None,
+            "logic_audit": "logic-audit.json",
             "visual_qa": {"status": "passed", "report": "visual-qa.json"},
         }
         if short_draft:
@@ -284,16 +323,16 @@ class CompletionAuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("正式论文PDF不存在", result.stdout)
 
-    def test_low_body_count_propagates_from_content_audit(self) -> None:
+    def test_low_body_count_does_not_block_a_passed_logic_audit(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             result = self.run_audit(
                 self.prepare_paper(Path(temporary), body_chinese=6226)
             )
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("低于完整稿门槛15000", result.stdout)
-        self.assertIn("内容审计未通过", result.stdout)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("--- 逻辑审计 ---", result.stdout)
+        self.assertIn("正文中文汉字数=", result.stdout)
 
-    def test_explicit_short_draft_only_bypasses_length_gate(self) -> None:
+    def test_explicit_short_draft_remains_supported(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             result = self.run_audit(
                 self.prepare_paper(
@@ -301,7 +340,33 @@ class CompletionAuditTests(unittest.TestCase):
                 )
             )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("已显式启用短稿模式", result.stdout)
+
+    def test_failed_logic_report_blocks_completion(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = self.prepare_paper(root)
+            audit_path = root / "qa" / "logic-audit.json"
+            audit = json.loads(audit_path.read_text(encoding="utf-8"))
+            audit["questions"][0]["links"][4]["status"] = "fail"
+            audit["questions"][0]["status"] = "fail"
+            audit["questions"][0]["defects"] = [{
+                "id": "L-001",
+                "severity": "major",
+                "question": "q1",
+                "location": "模型与结果之间",
+                "broken_link": "model_to_solution",
+                "problem": "模型直接跳到结果",
+                "required_repair": "补充求解过程",
+                "evidence_needed": ["最终脚本"],
+            }]
+            audit["overall_status"] = "fail"
+            audit_path.write_text(
+                json.dumps(audit, ensure_ascii=False), encoding="utf-8"
+            )
+            result = self.run_audit(manifest)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("logic audit did not pass", result.stdout)
+        self.assertIn("逻辑审计未通过", result.stdout)
 
     def test_partial_status_requires_artifact_and_gap(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

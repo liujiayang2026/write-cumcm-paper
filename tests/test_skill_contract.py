@@ -69,7 +69,19 @@ class SkillContractTests(unittest.TestCase):
     def test_completion_audit_is_a_real_delivery_gate(self):
         self.assertIn("audit_completion.py", self.skill)
         self.assertIn("不相信手填的“已通过”状态", self.completion)
-        self.assertIn("现场调用 `audit_paper.py` 和 `audit_format.py`", self.completion)
+        self.assertIn("现场调用 `audit_logic.py`、`audit_paper.py` 和 `audit_format.py`", self.completion)
+
+    def test_logic_audit_replaces_fixed_character_gate(self):
+        self.assertIn("Do not use a fixed body-character minimum", self.skill)
+        self.assertIn("independent fresh Agent", self.skill)
+        self.assertIn("字数不参与逻辑审计判定", self.completion)
+
+    def test_human_package_has_finalizer_review_and_writer_isolation(self):
+        self.assertIn("human-package.json", self.skill)
+        self.assertIn("`finalize-package`", self.skill)
+        self.assertIn("--require-approved", self.skill)
+        self.assertIn("never read `process/`", self.skill)
+        self.assertIn("cannot approve its own output", self.skill)
 
     def test_cumcm_2026_keeps_complete_code_in_both_locations(self):
         self.assertIn("complete runnable source code in both", self.skill)

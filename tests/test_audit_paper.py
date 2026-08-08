@@ -52,21 +52,32 @@ class ContentAuditTests(unittest.TestCase):
                 env=environment,
             )
 
-    def test_full_four_question_paper_passes_length_gate(self) -> None:
+    def test_full_four_question_paper_reports_length_metric(self) -> None:
         result = self.run_audit(complete_tex(question_size=2500))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("正文中文汉字数=", result.stdout)
 
-    def test_compressed_paper_fails_length_gate(self) -> None:
+    def test_compressed_paper_is_not_rejected_by_default_length(self) -> None:
         result = self.run_audit(complete_tex(question_size=300, restatement_size=300))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("正文中文汉字数=", result.stdout)
+
+    def test_explicit_user_length_gate_can_still_reject_a_short_paper(self) -> None:
+        result = self.run_audit(
+            complete_tex(question_size=300, restatement_size=300),
+            "--min-body-chinese", "15000",
+            "--min-question-chinese", "2000",
+        )
         self.assertEqual(result.returncode, 1)
         self.assertIn("低于完整稿门槛15000", result.stdout)
         self.assertIn("问题一正文中文汉字数", result.stdout)
 
-    def test_explicit_short_draft_can_bypass_only_length_gate(self) -> None:
+    def test_explicit_short_draft_can_bypass_user_length_gate(self) -> None:
         result = self.run_audit(
             complete_tex(question_size=300, restatement_size=300),
             "--allow-short-draft",
+            "--min-body-chinese", "15000",
+            "--min-question-chinese", "2000",
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("已显式启用短稿模式", result.stdout)

@@ -11,7 +11,7 @@
     "year": null,
     "problem": null
   },
-  "minimum_body_chinese_characters": 15000,
+  "minimum_body_chinese_characters": 0,
   "questions": [
     {
       "id": "q1",

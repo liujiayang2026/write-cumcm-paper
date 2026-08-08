@@ -66,12 +66,23 @@ practice/<problem-id>/
   input/
     problem/
     data/
-    notes/
-    code/
-    results/
-    figures/
+    human-model-package/
+      human-process.json
+      PROCESS_GUIDE.md
+      source/
+      process/
     references/
 ```
+
+For a new human solution, initialize the V3 process-only structure described in
+`src/write-cumcm-paper/references/human-package-standard.md`. Humans supply only
+`source/` and route-centered `process/` materials. A Finalizer Agent generates
+`final/` and `human-package.json`; a human reviews the generated package and
+creates a hash-bound approval before a fresh paper-writing Agent may consume it.
+Legacy packages must be normalized in a new directory rather than edited in
+place. Do not add generated `final/` or approval files to a frozen legacy input
+unless the benchmark is explicitly being replaced with a separately frozen V3
+case.
 
 Only `input/` is supplied initially. Generated evidence maps, verification
 workspaces, papers, and review findings must go into separate output

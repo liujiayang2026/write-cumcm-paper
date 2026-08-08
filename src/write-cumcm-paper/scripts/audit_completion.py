@@ -53,6 +53,7 @@ PAPER_KEYS = {
     "ai_details_pdf",
     "support_archive",
     "visual_qa",
+    "logic_audit",
 }
 RUN_KEYS = {
     "entrypoint",
@@ -387,6 +388,7 @@ def audit_paper_delivery(
     paper: Any,
     base: Path,
     script_dir: Path,
+    questions: list[str],
     errors: list[str],
 ) -> None:
     if not isinstance(paper, dict):
@@ -416,6 +418,22 @@ def audit_paper_delivery(
         short_draft = False
     if short_draft:
         nonempty_string(paper, "short_draft_reason", "paper", errors)
+
+    logic_audit = optional_relative_file(
+        base, paper.get("logic_audit"), "独立逻辑审计报告", errors
+    )
+    if not short_draft and logic_audit is None:
+        errors.append("完整论文必须提供通过的独立逻辑审计报告")
+    if logic_audit:
+        logic_command = [
+            sys.executable,
+            str(script_dir / "audit_logic.py"),
+            str(logic_audit),
+            "--questions",
+            *questions,
+            "--require-pass",
+        ]
+        run_child_audit(logic_command, "逻辑审计", errors)
 
     tex = relative_file(base, paper.get("tex"), "论文TeX源文件", errors)
     pdf = relative_file(base, paper.get("pdf"), "正式论文PDF", errors, nonempty=True)
@@ -537,7 +555,9 @@ def main() -> int:
     if mode == "writing":
         if "analysis" in manifest or "verification" in manifest:
             errors.append("writing模式不得包含analysis或verification对象")
-        audit_paper_delivery(manifest.get("paper"), base, script_dir, errors)
+        audit_paper_delivery(
+            manifest.get("paper"), base, script_dir, questions, errors
+        )
     elif mode == "analysis-and-paper":
         if "verification" in manifest:
             errors.append("analysis-and-paper模式不得包含verification对象")
@@ -549,7 +569,9 @@ def main() -> int:
             source_paths,
             errors,
         )
-        audit_paper_delivery(manifest.get("paper"), base, script_dir, errors)
+        audit_paper_delivery(
+            manifest.get("paper"), base, script_dir, questions, errors
+        )
     elif mode == "verification":
         if "paper" in manifest or "analysis" in manifest:
             errors.append("verification模式不得包含paper或analysis对象")

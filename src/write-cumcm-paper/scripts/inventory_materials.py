@@ -48,6 +48,11 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def package_zone(path: Path, root: Path) -> str:
+    parts = path.relative_to(root).parts
+    return parts[0].lower() if parts and parts[0].lower() in {"source", "process", "final"} else "other"
+
+
 def inventory(root: Path, include_hash: bool) -> dict:
     files = []
     for path in sorted(root.rglob("*"), key=lambda p: str(p).lower()):
@@ -56,6 +61,7 @@ def inventory(root: Path, include_hash: bool) -> dict:
         stat = path.stat()
         record = {
             "path": path.relative_to(root).as_posix(),
+            "zone": package_zone(path, root),
             "categories": classify(path),
             "size_bytes": stat.st_size,
             "modified": datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat(),
@@ -85,12 +91,12 @@ def to_markdown(report: dict) -> str:
         f"- 文件数：{report['file_count']}",
         f"- 分类统计：{category_counts}",
         "",
-        "| 相对路径 | 分类 | 大小（字节） | 修改时间（UTC） |",
-        "|---|---:|---:|---|",
+        "| 相对路径 | 区域 | 分类 | 大小（字节） | 修改时间（UTC） |",
+        "|---|---|---:|---:|---|",
     ]
     for item in report["files"]:
         safe_path = item["path"].replace("|", "\\|")
-        lines.append(f"| `{safe_path}` | {', '.join(item['categories'])} | {item['size_bytes']} | {item['modified']} |")
+        lines.append(f"| `{safe_path}` | {item['zone']} | {', '.join(item['categories'])} | {item['size_bytes']} | {item['modified']} |")
     return "\n".join(lines) + "\n"
 
 

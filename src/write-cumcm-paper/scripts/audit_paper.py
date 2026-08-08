@@ -83,9 +83,24 @@ def main() -> int:
     parser.add_argument('--near-threshold-margin', type=int, default=300)
     parser.add_argument("tex", type=Path)
     parser.add_argument("--log", type=Path)
-    parser.add_argument("--min-body-chinese", type=int, default=15000)
-    parser.add_argument("--target-max-body-chinese", type=int, default=18000)
-    parser.add_argument("--min-question-chinese", type=int, default=2000)
+    parser.add_argument(
+        "--min-body-chinese",
+        type=int,
+        default=0,
+        help="Optional user-specified length gate; zero disables it",
+    )
+    parser.add_argument(
+        "--target-max-body-chinese",
+        type=int,
+        default=0,
+        help="Optional diagnostic upper target; zero disables it",
+    )
+    parser.add_argument(
+        "--min-question-chinese",
+        type=int,
+        default=0,
+        help="Optional user-specified per-question gate; zero disables it",
+    )
     parser.add_argument(
         "--allow-short-draft",
         action="store_true",
@@ -98,6 +113,14 @@ def main() -> int:
         help="Required source-code locations; cumcm-2026 requires both",
     )
     args = parser.parse_args()
+    for name in (
+        "near_threshold_margin",
+        "min_body_chinese",
+        "target_max_body_chinese",
+        "min_question_chinese",
+    ):
+        if getattr(args, name) < 0:
+            parser.error(f"--{name.replace('_', '-')} must be non-negative")
     if not args.tex.is_file():
         parser.error(f"not a file: {args.tex}")
 
@@ -109,7 +132,7 @@ def main() -> int:
     warnings: list[str] = []
 
     if body:
-        if body_chinese < args.min_body_chinese:
+        if args.min_body_chinese and body_chinese < args.min_body_chinese:
             message = (
                 f"正文中文汉字数为{body_chinese}，低于完整稿门槛"
                 f"{args.min_body_chinese}"
@@ -118,13 +141,16 @@ def main() -> int:
                 warnings.append(message + "；已显式启用短稿模式")
             else:
                 errors.append(message)
-        elif body_chinese > args.target_max_body_chinese:
+        elif (
+            args.target_max_body_chinese
+            and body_chinese > args.target_max_body_chinese
+        ):
             warnings.append(
                 f"正文中文汉字数为{body_chinese}，超过默认目标上限"
                 f"{args.target_max_body_chinese}；请检查是否存在冗余"
             )
 
-        if not args.allow_short_draft:
+        if not args.allow_short_draft and args.min_question_chinese:
             for label, count in per_question.items():
                 if count < args.min_question_chinese:
                     errors.append(
@@ -135,6 +161,7 @@ def main() -> int:
     if (
         body
         and not args.allow_short_draft
+        and args.min_body_chinese
         and args.min_body_chinese <= body_chinese
         < args.min_body_chinese + args.near_threshold_margin
     ):
