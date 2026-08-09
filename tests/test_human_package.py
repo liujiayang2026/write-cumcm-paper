@@ -160,6 +160,7 @@ class HumanPackageTests(unittest.TestCase):
             package = self.scaffold(Path(temporary))
             required = (
                 "source/problem", "source/attachments", "source/external",
+                "process/_staging",
                 "process/common/notes", "process/common/data", "process/common/code",
                 "process/common/results", "process/common/figures",
                 "process/q1/inbox", "process/q1/routes",
@@ -168,8 +169,13 @@ class HumanPackageTests(unittest.TestCase):
             for relative in required:
                 self.assertTrue((package / relative).is_dir(), relative)
             question_index = (package / "process/q1/README.md").read_text(encoding="utf-8")
+            process_index = (package / "process/README.md").read_text(encoding="utf-8")
+            staging_index = (package / "process/_staging/README.md").read_text(encoding="utf-8")
             guide = (package / "PROCESS_GUIDE.md").read_text(encoding="utf-8")
         self.assertIn("routes/rNN-short-name", question_index)
+        self.assertIn("_staging/", process_index)
+        self.assertIn("process/_staging", staging_index)
+        self.assertIn("process/_staging/", guide)
         self.assertIn("目录放什么", guide)
         self.assertIn("### route.md", guide)
         self.assertIn("### run.md", guide)
@@ -246,6 +252,17 @@ class HumanPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("invalid route directory name", result.stdout)
         self.assertIn("route.md", result.stdout)
+
+    def test_staging_files_must_be_classified_before_final_review(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            package = self.scaffold(Path(temporary))
+            self.finalize(package)
+            (package / "process/_staging/loose-chat-export.md").write_text(
+                "unclassified route notes\n", encoding="utf-8"
+            )
+            result = self.run_script(VALIDATE, str(package))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("unclassified file remains in process/_staging/", result.stdout)
 
     def test_process_file_cannot_be_a_final_artifact(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

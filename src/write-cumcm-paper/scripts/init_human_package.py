@@ -34,6 +34,20 @@ def main() -> int:
         (destination / "source" / role).mkdir(parents=True)
     for role in ("notes", "data", "code", "results", "figures"):
         (destination / "process" / "common" / role).mkdir(parents=True)
+    staging = destination / "process" / "_staging"
+    staging.mkdir(parents=True)
+    (staging / "README.md").write_text(
+        "# Process staging area\n\n"
+        "Path: `process/_staging/`.\n\n"
+        "Drop loose or hard-to-classify process files here when humans cannot keep up "
+        "with the route-centered skeleton during live modeling.\n\n"
+        "Before finalization, an intake-organizer Agent must inspect the file contents, "
+        "move each item into `source/`, `process/common/`, or the relevant "
+        "`process/qN/` directory, and record the original path, destination, and reason "
+        "in `classification-log.md`. Do not treat a staging filename as evidence that "
+        "a route was adopted.\n",
+        encoding="utf-8",
+    )
     for question_id in args.questions:
         for role in ("inbox", "routes", "comparisons", "decisions"):
             (destination / "process" / question_id / role).mkdir(parents=True)
@@ -62,6 +76,7 @@ def main() -> int:
         "This directory is noncanonical. Record the global timeline, question dependencies, "
         "competing routes, failed attempts, and unresolved conflicts here.\n\n"
         "- `common/`: materials reused by two or more questions.\n"
+        "- `_staging/`: temporary loose imports awaiting Agent classification.\n"
         "- `qN/inbox/`: unsorted imports awaiting classification.\n"
         "- `qN/routes/`: one self-contained directory per materially different solution route.\n"
         "- `qN/comparisons/`: explicit cross-route comparisons.\n"

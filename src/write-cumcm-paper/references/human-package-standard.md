@@ -62,6 +62,7 @@ human-model-package/
     external/                   # 明确注明来源的外部资料或参数依据
   process/
     README.md                   # 全局时间线、问题依赖、已知冲突
+    _staging/                   # 暂时无法归属的散落过程材料
     common/                     # 至少被两问共同使用的材料
       README.md
       notes/                    # 公共假设、统一口径、公共符号草稿
@@ -116,25 +117,27 @@ human-model-package/
 - 模型、目标函数、关键约束、数据口径或求解方法发生实质变化时，新建 route；仅修复代码或调整同一模型参数时，在原 route 下新建 run。
 - 人工明确决定放入 `decisions/dNN-short-title.md`，写清决定、理由、影响问题和日期。聊天中的一句话或文件名不算正式决定。
 - 路线之间的统一指标对比放入 `comparisons/`，并注明参与比较的 route 和 run。
+- 直播建模或聊天导出时来不及分类的文件先放入 `process/_staging/`。交给 Finalizer 前，由 intake-organizer Agent 按内容移动到 `source/`、`process/common/`、对应 `qN/inbox/` 或具体 route/run，并在 `process/_staging/classification-log.md` 记录原路径、目标路径和理由。
 - 废案不删除、不搬出原 route；在 `route.md` 记录失败原因。`inbox/` 允许临时杂乱，但交给 Finalizer 前尽量在本问 README 中说明其来源和可能归属。
 - 只有被两问以上复用的材料才能进入 `common/`；本问专属数据、代码和结果必须留在对应 route，防止跨问误用。
 
 ## Finalizer 工作流
 
 1. 读取 `human-process.json`，盘点 `source/` 和完整 `process/`；不得只看文件名中的 `new`、`v2`、日期或“最终”。
-2. 按问题建立候选矩阵，至少记录路线、输入、模型、代码、结果、图表、验证证据、相互依赖和可复现性。
-3. 将每条过程路线或材料分类为：
+2. 若 `process/_staging/` 中仍有 `README.md` 和 `classification-log.md` 之外的文件，先运行暂存区归档：逐个查看内容、判断归属、原样移动并记录理由；无法安全归属的放入对应 `qN/inbox/` 并在该问 README 说明，不得让未分类暂存文件进入 finalization。
+3. 按问题建立候选矩阵，至少记录路线、输入、模型、代码、结果、图表、验证证据、相互依赖和可复现性。
+4. 将每条过程路线或材料分类为：
    - `adopted`：构成最终答案的主路线；
    - `supporting`：与主路线兼容并提供推导、验证或解释；
    - `rejected`：已证伪、不满足题意或证据不足；
    - `superseded`：被后续同一路线版本替代；
    - `unresolved`：材料不足以安全决定。
-4. 比较真实证据：题意匹配、输入口径、公式与代码一致性、机器结果、验证强度、跨问题依赖和复现记录。文件名新旧只能作为线索，不能作为决定依据。
-5. 只融合兼容组件。例如，同一模型的完整推导、最终代码和一致结果可以互补；目标函数不同、约束口径不同、数据版本不同或结果互相冲突的路线不得拼接。
-6. 对每个 final 文件记录至少一个 `process/` 来源。`human-package.json` 中的 provenance 必须覆盖每一个 final 文件，且不能把 process 文件声明为论文证据。
-7. 把所有采用、支持、拒绝、替代和未决路线写入 `final/common/decision-log.md`。拒绝或替代路线的旧模型名、旧口径和危险旧数值，同时写入对应 `solution.md` 的“14 写作禁区”。废案保留在 `process/`，不删除。
-8. 若冲突会改变模型、结果或结论，设置 `finalization_status=needs_decision`，列出 `unresolved_decisions` 和逐问 `unresolved` 路线，停止并请求人工决定；不得猜测，也不得批准。
-9. 无实质冲突时设置 `finalization_status=ready_for_review`，运行结构校验，再用 `review_human_package.py --pending` 生成待审核记录，然后停止。不得继续写论文。
+5. 比较真实证据：题意匹配、输入口径、公式与代码一致性、机器结果、验证强度、跨问题依赖和复现记录。文件名新旧只能作为线索，不能作为决定依据。
+6. 只融合兼容组件。例如，同一模型的完整推导、最终代码和一致结果可以互补；目标函数不同、约束口径不同、数据版本不同或结果互相冲突的路线不得拼接。
+7. 对每个 final 文件记录至少一个 `process/` 来源。`human-package.json` 中的 provenance 必须覆盖每一个 final 文件，且不能把 process 文件声明为论文证据。
+8. 把所有采用、支持、拒绝、替代和未决路线写入 `final/common/decision-log.md`。拒绝或替代路线的旧模型名、旧口径和危险旧数值，同时写入对应 `solution.md` 的“14 写作禁区”。废案保留在 `process/`，不删除。
+9. 若冲突会改变模型、结果或结论，设置 `finalization_status=needs_decision`，列出 `unresolved_decisions` 和逐问 `unresolved` 路线，停止并请求人工决定；不得猜测，也不得批准。
+10. 无实质冲突时设置 `finalization_status=ready_for_review`，运行结构校验，再用 `review_human_package.py --pending` 生成待审核记录，然后停止。不得继续写论文。
 
 ## final 的内容要求
 

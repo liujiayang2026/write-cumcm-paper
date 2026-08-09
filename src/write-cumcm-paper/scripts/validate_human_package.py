@@ -119,12 +119,22 @@ def semantic_errors(root: Path, manifest: dict[str, Any]) -> list[str]:
         resolve_file(root, required, "required package file", errors)
     required_dirs = [
         "source", "source/problem", "source/attachments", "source/external",
-        "process", "process/common", "process/common/notes", "process/common/data",
+        "process", "process/_staging", "process/common", "process/common/notes", "process/common/data",
         "process/common/code", "process/common/results", "process/common/figures", "final",
     ]
     for required_dir in required_dirs:
         if not (root / required_dir).is_dir():
             errors.append(f"missing required directory: {required_dir}/")
+    staging_root = root / "process" / "_staging"
+    if staging_root.is_dir():
+        allowed_staging_files = {"README.md", "classification-log.md"}
+        unclassified = sorted(
+            path.relative_to(root).as_posix()
+            for path in staging_root.rglob("*")
+            if path.is_file() and path.name not in allowed_staging_files
+        )
+        for value in unclassified:
+            errors.append(f"unclassified file remains in process/_staging/: {value}")
     intake_path = root / "human-process.json"
     if intake_path.is_file():
         try:

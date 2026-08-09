@@ -10,6 +10,7 @@
 | `source/attachments/` | 官方附件、原始数据、题目提供的图片 | 清洗后数据、程序生成结果 |
 | `source/external/` | 外部数据、参数依据、参考资料及来源说明 | 无法说明来源的数值 |
 | `process/README.md` | 全局时间线、各问依赖、公共冲突、当前进展 | 某一条路线的详细推导 |
+| `process/_staging/` | 直播建模、聊天导出、临时文件和暂时无法判断归属的过程材料 | 已经能确定路线、问题或来源角色的正式材料 |
 | `process/common/notes/` | 两问以上共用的假设、符号、统一口径 | 单问专属假设 |
 | `process/common/data/` | 多问复用的清洗数据、数据字典、清洗说明 | 官方原始附件 |
 | `process/common/code/` | 多问复用的预处理、共享函数 | 某问某路线的主求解代码 |
@@ -22,6 +23,10 @@
 | `process/qN/decisions/` | 人工明确作出的选择、否定、修改要求及理由 | 仅凭文件名暗示的“最终版” |
 
 空目录可以保留，不要求为了填满目录制造文件。
+
+### 暂存区怎么用
+
+如果做题过程中来不及按骨架放文件，先全部放入 `process/_staging/`。交给 Finalizer 前，由 intake-organizer Agent 逐个查看文件内容，移动到 `source/`、`process/common/`、对应 `process/qN/inbox/` 或具体路线/run 目录，并在 `process/_staging/classification-log.md` 记录原路径、目标路径和判断理由。无法安全判断的问题材料放到对应 `qN/inbox/`，并在该问 README 里说明可能归属；不要把未分类文件留在 `_staging/` 里进入审核。
 
 ## 二、每条路线怎么放
 

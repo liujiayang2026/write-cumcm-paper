@@ -16,6 +16,7 @@ Turn human process materials into a controlled final package, then turn an indep
 - Never grow a draft by appending general framework, discussion, summary, implementation advice, or near-synonymous wording. Return to the evidence map and repair only a missing question-specific reasoning link supported by supplied evidence; if the reasoning chain is already complete, compress rather than expand.
 - Treat the problem statement, solution ideas, code, data, outputs, and figures as source material. Do not silently replace the model or optimize a different problem.
 - Humans supply only `source/` and `process/`; never require them to curate `final/`. In `finalize-package`, generate `final/`, `human-package.json`, and a pending hash-bound review record from the process materials, then stop for human review.
+- During live modeling, humans may drop loose or uncertain process files into `process/_staging/`. Before finalization or paper writing, an intake-organizer Agent must classify every staging item by content, move it into `source/`, `process/common/`, or the appropriate `process/qN/` location, and record the original path, destination, and reason in `process/_staging/classification-log.md`. A finalized package must not leave unclassified files in `process/_staging/`.
 - In `writing`, require a current human approval, treat declared `final/` files as the only canonical entry point, and never read `process/`. The Finalizer Agent cannot continue as the paper-writing Agent and cannot approve its own output.
 - Do not invent data, numerical results, derivations, tests, citations, parameter sources, or claims of superiority.
 - Complete harmless exposition gaps—definitions, transitions, notation, and derivation steps—when they follow uniquely from the supplied route.
@@ -46,12 +47,13 @@ Turn human process materials into a controlled final package, then turn an indep
 Use this section only in `finalize-package`. Read the complete workflow in `references/human-package-standard.md` before acting.
 
 1. Require `human-process.json`, `source/`, and `process/`. If normalizing a frozen legacy package, create a separate intake workspace; never modify the original.
-2. Inventory every source and process artifact. Build a per-question candidate matrix covering routes, inputs, models, code, results, figures, validation, dependencies, and reproducibility.
-3. Classify each route as `adopted`, `supporting`, `rejected`, `superseded`, or `unresolved`. Compare content and evidence; do not infer authority from filenames or timestamps.
-4. Fuse only mutually compatible components. Never combine different objectives, constraints, data versions, or conflicting numerical results into one route.
-5. Generate standardized `final/` and `human-package.json`. Preserve provenance from every final artifact to process sources. Record all decisions in `final/common/decision-log.md`; copy rejected/superseded routes and dangerous old values into each affected `solution.md` section `14 写作禁区`.
-6. If a material conflict cannot be safely resolved, set `needs_decision`, state the exact alternatives and consequences, and stop for human choice. Do not guess.
-7. Otherwise set `ready_for_review`, run `scripts/validate_human_package.py <package-root>`, then run `scripts/review_human_package.py <package-root> --pending`. Stop for human review; do not write the paper in this Agent.
+2. If `process/_staging/` contains files other than `README.md` and `classification-log.md`, first run a staging classification pass: inspect file contents, identify the likely question, route, run, source role, or shared-common role, move the file without editing its contents, and log the reason. Keep unresolved items in the relevant `qN/inbox/` with a note in that question README; do not let raw staging files remain.
+3. Inventory every source and process artifact. Build a per-question candidate matrix covering routes, inputs, models, code, results, figures, validation, dependencies, and reproducibility.
+4. Classify each route as `adopted`, `supporting`, `rejected`, `superseded`, or `unresolved`. Compare content and evidence; do not infer authority from filenames or timestamps.
+5. Fuse only mutually compatible components. Never combine different objectives, constraints, data versions, or conflicting numerical results into one route.
+6. Generate standardized `final/` and `human-package.json`. Preserve provenance from every final artifact to process sources. Record all decisions in `final/common/decision-log.md`; copy rejected/superseded routes and dangerous old values into each affected `solution.md` section `14 写作禁区`.
+7. If a material conflict cannot be safely resolved, set `needs_decision`, state the exact alternatives and consequences, and stop for human choice. Do not guess.
+8. Otherwise set `ready_for_review`, run `scripts/validate_human_package.py <package-root>`, then run `scripts/review_human_package.py <package-root> --pending`. Stop for human review; do not write the paper in this Agent.
 
 ### 1. Map The Evidence
 
