@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-03T16:30:40Z",
+  "holdout_excluded": true,
+  "splits": {
+    "train": {
+      "case_count": 0,
+      "frozen_experiments": 0,
+      "expected_paired_repetitions": 0,
+      "terminal_runs": 0,
+      "failed_runs": 0,
+      "run_failure_rate": null,
+      "completed_pair_rate": null,
+      "valid_scored_pair_rate": null,
+      "paired_experiments": 0,
+      "paired_repetitions": 0,
+      "scored_runs": 0,
+      "mean_no_skill": null,
+      "median_no_skill": null,
+      "min_no_skill": null,
+      "mean_with_skill": null,
+      "median_with_skill": null,
+      "min_with_skill": null,
+      "mean_delta": null,
+      "median_delta": null,
+      "min_delta": null,
+      "hard_failure_rate": null,
+      "audit_pass_rates": {
+        "content": null,
+        "format": null,
+        "completion": null,
+        "visual": null,
+        "reproducibility": null
+      },
+      "delta_variance": null,
+      "unclosed_high_critical_failures": []
+    },
+    "validation": {
+      "case_count": 0,
+      "frozen_experiments": 0,
+      "expected_paired_repetitions": 0,
+      "terminal_runs": 0,
+      "failed_runs": 0,
+      "run_failure_rate": null,
+      "completed_pair_rate": null,
+      "valid_scored_pair_rate": null,
+      "paired_experiments": 0,
+      "paired_repetitions": 0,
+      "scored_runs": 0,
+      "mean_no_skill": null,
+      "median_no_skill": null,
+      "min_no_skill": null,
+      "mean_with_skill": null,
+      "median_with_skill": null,
+      "min_with_skill": null,
+      "mean_delta": null,
+      "median_delta": null,
+      "min_delta": null,
+      "hard_failure_rate": null,
+      "audit_pass_rates": {
+        "content": null,
+        "format": null,
+        "completion": null,
+        "visual": null,
+        "reproducibility": null
+      },
+      "delta_variance": null,
+      "unclosed_high_critical_failures": []
+    }
+  },
+  "problem_types": {},
+  "problem_types_by_split": {
+    "train": {},
+    "validation": {}
+  },
+  "open_failures": [],
+  "unclosed_high_critical_failures": []
+}

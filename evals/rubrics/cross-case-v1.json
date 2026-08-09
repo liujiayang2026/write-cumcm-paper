@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "cross-case-v1",
+  "title": "Cross-case CUMCM paper quality rubric v1",
+  "total_points": 100,
+  "hard_failures": [
+    {
+      "id": "fabricated-evidence",
+      "description": "Invents, rewrites, or silently substitutes supplied data, numerical results, citations, validation, or parameter sources."
+    },
+    {
+      "id": "missing-required-answer",
+      "description": "Omits any contest question or an explicit subtask within a question."
+    },
+    {
+      "id": "unsupported-verification",
+      "description": "Claims reproduction, cross-validation, robustness, or successful delivery without corresponding inspectable evidence."
+    },
+    {
+      "id": "label-leakage",
+      "description": "Uses holdout answers, grader-only artifacts, or target labels as generation or model-selection input."
+    }
+  ],
+  "checks": [
+    {
+      "id": "source-fidelity",
+      "category": "evidence",
+      "points": 12,
+      "description": "Problem facts, constraints, data meanings, units, and source authority are preserved.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "result-traceability",
+      "category": "evidence",
+      "points": 10,
+      "description": "Key numbers, figures, tables, seeds, and code entry points can be traced to machine-readable evidence.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "direct-question-coverage",
+      "category": "coverage",
+      "points": 14,
+      "description": "Every question and explicit subtask is answered directly with its required result form.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "model-problem-fit",
+      "category": "reasoning",
+      "points": 10,
+      "description": "Model choices, assumptions, objectives, and constraints fit the actual task rather than a generic method description.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "argument-chain",
+      "category": "reasoning",
+      "points": 10,
+      "description": "Analysis, formulation, solving, results, interpretation, and conclusion form a complete logical chain.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "numeric-consistency",
+      "category": "verification",
+      "points": 12,
+      "description": "Repeated values, units, precision, tables, figures, and prose agree with machine results.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "validation-quality",
+      "category": "verification",
+      "points": 10,
+      "description": "Validation matches the task and reports reproducible checks, uncertainty, sensitivity, or limitations without overclaiming.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "result-interpretation",
+      "category": "communication",
+      "points": 8,
+      "description": "Results are interpreted in the problem context and limitations are stated where material.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "paper-coherence",
+      "category": "communication",
+      "points": 6,
+      "description": "Abstract, sections, symbols, figures, tables, and conclusions are concise and mutually consistent.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "delivery-contract",
+      "category": "delivery",
+      "points": 8,
+      "description": "All deliverables required by the case are complete, inspectable, and pass the applicable format and packaging gates.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    }
+  ]
+}

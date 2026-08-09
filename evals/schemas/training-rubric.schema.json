@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/write-cumcm-paper/training-rubric.schema.json",
+  "title": "CUMCM training rubric",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "total_points", "hard_failures", "checks"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "$ref": "#/$defs/slug" },
+    "title": { "type": "string", "minLength": 1 },
+    "total_points": { "type": "integer", "minimum": 1 },
+    "hard_failures": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/hardFailure" }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/check" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "hardFailure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "points", "description", "evidence_required"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "category": { "$ref": "#/$defs/slug" },
+        "points": { "type": "integer", "minimum": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "evidence_required": { "type": "boolean" },
+        "applies_to": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      }
+    }
+  }
+}

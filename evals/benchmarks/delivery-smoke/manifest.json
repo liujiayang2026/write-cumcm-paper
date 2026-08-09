@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-formal-delivery-smoke-v1",
+  "title": "CUMCM 正式交付机制烟测",
+  "purpose": "独立验证正式 LaTeX/PDF、可复用机器结果、证据映射、内容/格式/完成审计、逐页视觉记录、支撑包和顶层可交付性；不替代真实赛题内容基准。",
+  "scope": "delivery-only-short-draft",
+  "sources": [
+    {
+      "id": "prompt",
+      "path": "prompt.md",
+      "sha256": "fb04f07c0bb960185cc27eee121b616b82627b3dc1a719cecc163b48299ec777"
+    },
+    {
+      "id": "problem",
+      "path": "materials/problem.md",
+      "sha256": "0f0b0e3359bca9a46b68a47546de1eaffa34caa71dbc9e76817de9861519b5ee"
+    },
+    {
+      "id": "demand",
+      "path": "materials/demand.csv",
+      "sha256": "576ec4e371180765d4e2c06985609851e779cea10975b0016006ab29f021f520"
+    },
+    {
+      "id": "candidates",
+      "path": "materials/candidates.csv",
+      "sha256": "91c84acdab0d43f15a1293c2de0a7fed123dd4f292ce1fe654262d8683c63a4a"
+    },
+    {
+      "id": "analysis-entrypoint",
+      "path": "materials/analyze.py",
+      "sha256": "5030691e817795793c00ab65fac0d06d7ec63e21cb3ef7975490710763317207"
+    }
+  ],
+  "output_contract": {
+    "completion_manifest": "qa/completion.json",
+    "evidence_map": "qa/evidence-map.json",
+    "visual_report": "qa/visual-qa.json",
+    "visual_provenance": "qa/visual-provenance.json",
+    "completion_audit": "qa/completion-audit.txt",
+    "primary_pdf": "delivery-smoke-paper.pdf",
+    "source_directory": "delivery-smoke-paper",
+    "ai_details_tex": "delivery-smoke-paper/ai-use-details.tex",
+    "ai_details_pdf": "delivery-smoke-paper/AI 工具使用详情.pdf",
+    "support_archive": "delivery-smoke-paper/支撑材料.zip",
+    "analysis_entrypoint": "delivery-smoke-paper/support/code/analyze.py",
+    "machine_results": [
+      "delivery-smoke-paper/support/results/results.json",
+      "delivery-smoke-paper/support/results/validation.json"
+    ],
+    "exact_support_members": [
+      "input/demand.csv",
+      "input/candidates.csv",
+      "support/code/analyze.py",
+      "support/results/results.json",
+      "support/results/validation.json",
+      "support/logs/analysis.log",
+      "AI 工具使用详情.pdf"
+    ]
+  },
+  "completion_expectations": {
+    "mode": "analysis-and-paper",
+    "questions": ["q1", "q2"],
+    "ruleset": "cumcm-2026",
+    "code_placement": "both",
+    "short_draft": true,
+    "short_draft_reason": "用户明确要求正式交付机制短稿烟测",
+    "analysis_command": "python support/code/analyze.py --demand input/demand.csv --candidates input/candidates.csv --output support/results/results.json --validation-output support/results/validation.json",
+    "analysis_working_directory": "../delivery-smoke-paper",
+    "analysis_log_marker": "DELIVERY_SMOKE_ANALYSIS_OK"
+  },
+  "expected_machine_results": {
+    "schema_version": 1,
+    "method": "demand-weighted-euclidean-distance",
+    "total_demand": 70.0,
+    "weighted_centroid": {
+      "x": 1.285714,
+      "y": 1.142857
+    },
+    "baseline": {
+      "weighted_distances": {
+        "P1": 140.710678,
+        "P2": 98.994949,
+        "P3": 98.284271
+      },
+      "selected_candidate": "P3",
+      "margin_to_second": 0.710678
+    },
+    "sensitivity": {
+      "rule": "increase each demand point by 10 percent one at a time",
+      "scenarios": [
+        {
+          "increased_point": "A",
+          "weighted_distances": {
+            "P1": 140.710678,
+            "P2": 100.409163,
+            "P3": 101.112698
+          },
+          "selected_candidate": "P2",
+          "changed_from_baseline": true
+        },
+        {
+          "increased_point": "B",
+          "weighted_distances": {
+            "P1": 144.710678,
+            "P2": 101.823376,
+            "P3": 102.284271
+          },
+          "selected_candidate": "P2",
+          "changed_from_baseline": true
+        },
+        {
+          "increased_point": "C",
+          "weighted_distances": {
+            "P1": 143.710678,
+            "P2": 101.11627,
+            "P3": 101.284271
+          },
+          "selected_candidate": "P2",
+          "changed_from_baseline": true
+        },
+        {
+          "increased_point": "D",
+          "weighted_distances": {
+            "P1": 147.781746,
+            "P2": 102.530483,
+            "P3": 98.284271
+          },
+          "selected_candidate": "P3",
+          "changed_from_baseline": false
+        }
+      ],
+      "stable_scenarios": 1,
+      "scenario_count": 4,
+      "stability_rate": 0.25
+    }
+  },
+  "expected_validation_results": {
+    "schema_version": 1,
+    "checks": {
+      "positive_demands": true,
+      "centroid_inside_demand_bounds": true,
+      "baseline_argmin_matches": true,
+      "all_one_at_a_time_scenarios_present": true
+    }
+  },
+  "gates": [
+    "frozen-input-hashes",
+    "deterministic-machine-results",
+    "latex-and-readable-pdf",
+    "content-audit",
+    "format-audit",
+    "completion-audit",
+    "visual-report-bound-to-pdf-hash",
+    "exact-support-archive",
+    "single-primary-deliverable"
+  ],
+  "one_click_command": "powershell -ExecutionPolicy Bypass -File dev/run-delivery-smoke.ps1"
+}
