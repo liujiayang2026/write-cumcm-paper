@@ -160,6 +160,7 @@ class HumanPackageTests(unittest.TestCase):
             package = self.scaffold(Path(temporary))
             required = (
                 "source/problem", "source/attachments", "source/external",
+                "process/_staging",
                 "process/common/notes", "process/common/data", "process/common/code",
                 "process/common/results", "process/common/figures",
                 "process/q1/inbox", "process/q1/routes",
@@ -168,12 +169,41 @@ class HumanPackageTests(unittest.TestCase):
             for relative in required:
                 self.assertTrue((package / relative).is_dir(), relative)
             question_index = (package / "process/q1/README.md").read_text(encoding="utf-8")
+            staging_index = (package / "process/_staging/README.md").read_text(encoding="utf-8")
+            staging_log_exists = (package / "process/_staging/classification-log.md").is_file()
             guide = (package / "PROCESS_GUIDE.md").read_text(encoding="utf-8")
         self.assertIn("routes/rNN-short-name", question_index)
+        self.assertIn("classification-log.md", staging_index)
+        self.assertTrue(staging_log_exists)
         self.assertIn("目录放什么", guide)
         self.assertIn("### route.md", guide)
         self.assertIn("### run.md", guide)
         self.assertIn("移交前最低检查", guide)
+
+    def test_clean_intake_reaches_finalizer_receiving_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            package = self.scaffold(Path(temporary))
+            result = self.run_script(VALIDATE, str(package))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("INTAKE", result.stdout)
+
+    def test_unclassified_staging_file_blocks_finalization(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            package = self.scaffold(Path(temporary))
+            loose = package / "process/_staging/loose-chat-export.md"
+            loose.write_text("unclassified route notes\n", encoding="utf-8")
+            result = self.run_script(VALIDATE, str(package))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("unclassified file remains in process/_staging/", result.stdout)
+        self.assertIn("not ready for finalization", result.stdout)
+
+    def test_missing_staging_control_file_blocks_finalization(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            package = self.scaffold(Path(temporary))
+            (package / "process/_staging/classification-log.md").unlink()
+            result = self.run_script(VALIDATE, str(package))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("missing required staging control file", result.stdout)
 
     def test_generated_final_is_valid_but_pending_cannot_be_written(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

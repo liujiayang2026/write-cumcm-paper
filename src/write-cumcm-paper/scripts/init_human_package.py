@@ -34,6 +34,22 @@ def main() -> int:
         (destination / "source" / role).mkdir(parents=True)
     for role in ("notes", "data", "code", "results", "figures"):
         (destination / "process" / "common" / role).mkdir(parents=True)
+    staging = destination / "process" / "_staging"
+    staging.mkdir(parents=True)
+    (staging / "README.md").write_text(
+        "# Process staging area\n\n"
+        "Numbered training packages should be created by the `train` repository. For a "
+        "standalone intake, place only temporarily unclassified files here. Before "
+        "finalization, classify them upstream and leave only this README and "
+        "`classification-log.md`.\n",
+        encoding="utf-8",
+    )
+    (staging / "classification-log.md").write_text(
+        "# Staging classification log\n\n"
+        "| Date | Original path | Destination path | Classification reason | Organizer |\n"
+        "|---|---|---|---|---|\n",
+        encoding="utf-8",
+    )
     for question_id in args.questions:
         for role in ("inbox", "routes", "comparisons", "decisions"):
             (destination / "process" / question_id / role).mkdir(parents=True)
@@ -61,6 +77,7 @@ def main() -> int:
         "# Process index\n\n"
         "This directory is noncanonical. Record the global timeline, question dependencies, "
         "competing routes, failed attempts, and unresolved conflicts here.\n\n"
+        "- `_staging/`: upstream-only holding area; it must be classified and logged before finalization.\n"
         "- `common/`: materials reused by two or more questions.\n"
         "- `qN/inbox/`: unsorted imports awaiting classification.\n"
         "- `qN/routes/`: one self-contained directory per materially different solution route.\n"

@@ -113,6 +113,22 @@ def check_provenance(root: Path, entries: list[dict[str, Any]], expected: set[st
         errors.append(f"{label} provenance names undeclared final artifact: {value}")
 
 
+def staging_errors(root: Path) -> list[str]:
+    errors: list[str] = []
+    staging = root / "process" / "_staging"
+    if not staging.is_dir():
+        return ["missing required directory: process/_staging/"]
+    allowed = {"README.md", "classification-log.md"}
+    for name in sorted(allowed):
+        if not (staging / name).is_file():
+            errors.append(f"missing required staging control file: process/_staging/{name}")
+    for path in sorted(candidate for candidate in staging.rglob("*") if candidate.is_file()):
+        relative = path.relative_to(staging).as_posix()
+        if relative not in allowed:
+            errors.append(f"unclassified file remains in process/_staging/: process/_staging/{relative}")
+    return errors
+
+
 def semantic_errors(root: Path, manifest: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     for required in ("README.md", "PROCESS_GUIDE.md", "process/README.md", "process/common/README.md", "human-process.json"):
@@ -125,6 +141,7 @@ def semantic_errors(root: Path, manifest: dict[str, Any]) -> list[str]:
     for required_dir in required_dirs:
         if not (root / required_dir).is_dir():
             errors.append(f"missing required directory: {required_dir}/")
+    errors.extend(staging_errors(root))
     intake_path = root / "human-process.json"
     if intake_path.is_file():
         try:
@@ -296,6 +313,12 @@ def main() -> int:
     manifest_path = root / "human-package.json"
     if not manifest_path.is_file():
         if (root / "human-process.json").is_file():
+            errors = staging_errors(root)
+            for error in errors:
+                print(f"ERROR: {error}")
+            if errors:
+                print(f"Intake package not ready for finalization: {len(errors)} error(s)")
+                return 1
             print("INTAKE: process materials have not been finalized by the Skill")
         else:
             print("LEGACY: missing human-process.json and human-package.json")

@@ -62,6 +62,7 @@ human-model-package/
     external/                   # 明确注明来源的外部资料或参数依据
   process/
     README.md                   # 全局时间线、问题依赖、已知冲突
+    _staging/                   # 上游临时暂存；移交时必须只剩控制文件
     common/                     # 至少被两问共同使用的材料
       README.md
       notes/                    # 公共假设、统一口径、公共符号草稿
@@ -121,20 +122,21 @@ human-model-package/
 
 ## Finalizer 工作流
 
-1. 读取 `human-process.json`，盘点 `source/` 和完整 `process/`；不得只看文件名中的 `new`、`v2`、日期或“最终”。
-2. 按问题建立候选矩阵，至少记录路线、输入、模型、代码、结果、图表、验证证据、相互依赖和可复现性。
-3. 将每条过程路线或材料分类为：
+1. 先运行 `scripts/validate_human_package.py <package-root>`。只有收到干净的 `INTAKE` 状态才能继续；缺少 `_staging` 控制文件或仍有未分类文件时，退回 `train` 整理，写作端不得代为分类。
+2. 读取 `human-process.json`，盘点 `source/` 和已经分类的完整 `process/`；不得只看文件名中的 `new`、`v2`、日期或“最终”。
+3. 按问题建立候选矩阵，至少记录路线、输入、模型、代码、结果、图表、验证证据、相互依赖和可复现性。
+4. 将每条过程路线或材料分类为：
    - `adopted`：构成最终答案的主路线；
    - `supporting`：与主路线兼容并提供推导、验证或解释；
    - `rejected`：已证伪、不满足题意或证据不足；
    - `superseded`：被后续同一路线版本替代；
    - `unresolved`：材料不足以安全决定。
-4. 比较真实证据：题意匹配、输入口径、公式与代码一致性、机器结果、验证强度、跨问题依赖和复现记录。文件名新旧只能作为线索，不能作为决定依据。
-5. 只融合兼容组件。例如，同一模型的完整推导、最终代码和一致结果可以互补；目标函数不同、约束口径不同、数据版本不同或结果互相冲突的路线不得拼接。
-6. 对每个 final 文件记录至少一个 `process/` 来源。`human-package.json` 中的 provenance 必须覆盖每一个 final 文件，且不能把 process 文件声明为论文证据。
-7. 把所有采用、支持、拒绝、替代和未决路线写入 `final/common/decision-log.md`。拒绝或替代路线的旧模型名、旧口径和危险旧数值，同时写入对应 `solution.md` 的“14 写作禁区”。废案保留在 `process/`，不删除。
-8. 若冲突会改变模型、结果或结论，设置 `finalization_status=needs_decision`，列出 `unresolved_decisions` 和逐问 `unresolved` 路线，停止并请求人工决定；不得猜测，也不得批准。
-9. 无实质冲突时设置 `finalization_status=ready_for_review`，运行结构校验，再用 `review_human_package.py --pending` 生成待审核记录，然后停止。不得继续写论文。
+5. 比较真实证据：题意匹配、输入口径、公式与代码一致性、机器结果、验证强度、跨问题依赖和复现记录。文件名新旧只能作为线索，不能作为决定依据。
+6. 只融合兼容组件。例如，同一模型的完整推导、最终代码和一致结果可以互补；目标函数不同、约束口径不同、数据版本不同或结果互相冲突的路线不得拼接。
+7. 对每个 final 文件记录至少一个 `process/` 来源。`human-package.json` 中的 provenance 必须覆盖每一个 final 文件，且不能把 process 文件声明为论文证据。
+8. 把所有采用、支持、拒绝、替代和未决路线写入 `final/common/decision-log.md`。拒绝或替代路线的旧模型名、旧口径和危险旧数值，同时写入对应 `solution.md` 的“14 写作禁区”。废案保留在 `process/`，不删除。
+9. 若冲突会改变模型、结果或结论，设置 `finalization_status=needs_decision`，列出 `unresolved_decisions` 和逐问 `unresolved` 路线，停止并请求人工决定；不得猜测，也不得批准。
+10. 无实质冲突时设置 `finalization_status=ready_for_review`，运行结构校验，再用 `review_human_package.py --pending` 生成待审核记录，然后停止。不得继续写论文。
 
 ## final 的内容要求
 

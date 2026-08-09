@@ -10,6 +10,7 @@
 | `source/attachments/` | 官方附件、原始数据、题目提供的图片 | 清洗后数据、程序生成结果 |
 | `source/external/` | 外部数据、参数依据、参考资料及来源说明 | 无法说明来源的数值 |
 | `process/README.md` | 全局时间线、各问依赖、公共冲突、当前进展 | 某一条路线的详细推导 |
+| `process/_staging/` | 上游建模阶段暂时无法判断问题、路线或来源角色的散落材料 | 已经能够确定正式归属的材料 |
 | `process/common/notes/` | 两问以上共用的假设、符号、统一口径 | 单问专属假设 |
 | `process/common/data/` | 多问复用的清洗数据、数据字典、清洗说明 | 官方原始附件 |
 | `process/common/code/` | 多问复用的预处理、共享函数 | 某问某路线的主求解代码 |
@@ -22,6 +23,10 @@
 | `process/qN/decisions/` | 人工明确作出的选择、否定、修改要求及理由 | 仅凭文件名暗示的“最终版” |
 
 空目录可以保留，不要求为了填满目录制造文件。
+
+### 暂存区交接规则
+
+编号训练包应由 `train` 仓库生成和整理。写作端只作为防御性接收方：交给 Finalizer 前，`process/_staging/` 中只能保留 `README.md` 和 `classification-log.md`。任何其他文件都表示上游分类尚未完成，写作端必须拒绝接收，不能自行猜测并整理。
 
 ## 二、每条路线怎么放
 
@@ -141,4 +146,5 @@ process/q1/routes/r01-baseline/
 - 废方案和失败运行没有删除，失败原因有记录。
 - 重要人工选择已经写入 `decisions/`，而不是只存在于聊天中。
 - 题目原始材料仍在 `source/`，没有被清洗结果覆盖。
+- `_staging/` 中只剩 `README.md` 和 `classification-log.md`。
 - 没有人工创建 `final/`；把完整包交给 Finalizer Skill 即可。
