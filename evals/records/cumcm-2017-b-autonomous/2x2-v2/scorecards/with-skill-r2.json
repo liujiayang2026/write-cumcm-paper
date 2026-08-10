@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2017-b-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "train",
+  "arm": "with-skill",
+  "repetition": 2,
+  "run_record_path": "evals/records/cumcm-2017-b-autonomous/2x2-v2/runs/with-skill-r2.json",
+  "rubric_id": "cumcm-2017-b-autonomous-rubric-v1",
+  "rubric_sha256": "ae3f8e8f825e844a8a31c1df1ec7660f33e680bcfa4e08df2f5bf95419945925",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-06T16:00:00Z",
+  "checks": [
+    {
+      "id": "official-data-intake",
+      "awarded_points": 8.5,
+      "max_points": 10,
+      "evidence_paths": [
+        "practice/cumcm-2017-b-autonomous/input/data/附件一：已结束项目任务数据.xls",
+        "practice/cumcm-2017-b-autonomous/input/data/附件二：会员信息数据.xlsx",
+        "practice/cumcm-2017-b-autonomous/input/data/附件三：新项目任务数据.xls",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/verification/verification_summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py"
+      ],
+      "rationale": "Official inputs and submitted summaries support 835 historical tasks, 522 completed, 1877 members, and 2066 new tasks with coordinate-derived features. Credit is reduced because the submitted code is hard-coded to a non-packaged input path, weakening reproducibility from this package."
+    },
+    {
+      "id": "q1-pricing-and-failure-analysis",
+      "awarded_points": 12,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q1_completed_unfinished_contrast.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q1_completion_coefficients.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/features_attachment1.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py"
+      ],
+      "rationale": "Provides an executable spatial feature pipeline, random-forest price model, logistic completion model, CV MAE/R2/AUC/Brier, and completed-versus-unfinished contrasts. The failure explanation is mostly observational and feature-based, with limited ability to separate true causes from unobserved task/member behavior."
+    },
+    {
+      "id": "q2-executable-pricing-scheme",
+      "awarded_points": 11,
+      "max_points": 16,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q2_attachment1_new_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/sensitivity_targets.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py"
+      ],
+      "rationale": "Delivers per-task new prices for all 835 historical tasks and compares total price, predicted completions, and sensitivity against the original scheme. The pricing rule is an independent grid search around each task price and lacks a global budget/cost optimization or strong feasibility constraints beyond price ranges."
+    },
+    {
+      "id": "q3-bundle-model",
+      "awarded_points": 8,
+      "max_points": 14,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q3_attachment1_bundle_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/verification/verification_summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py"
+      ],
+      "rationale": "Includes a concrete DBSCAN-based bundle rule, max bundle size, bundle IDs, coverage counts, unchanged cash budget, and predicted before/after completion comparison. The bundle effect is imposed through heuristic attractiveness and competition adjustments rather than a well-supported joint choice, route, or capacity model."
+    },
+    {
+      "id": "q4-transfer-pricing",
+      "awarded_points": 11,
+      "max_points": 16,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_new_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_bundle_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py"
+      ],
+      "rationale": "Provides complete prices and bundle outputs for all 2066 new tasks and explicitly frames implementation effects as transfer predictions. Points are lost because distribution shift and member supply limits are handled mainly by assumption, and the near-saturated 99.18% predicted completion rate is not independently validated."
+    },
+    {
+      "id": "validation-and-sensitivity",
+      "awarded_points": 7.5,
+      "max_points": 12,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/verification/verification_summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/sensitivity_targets.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/analysis.log",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py"
+      ],
+      "rationale": "Contains row-count, price-range, probability-range, five-fold CV, Brier/AUC, and target-threshold sensitivity evidence. Validation remains limited for q2 counterfactual pricing, q3 bundling, and q4 transfer, and the packaged code path prevents straightforward reproduction without editing."
+    },
+    {
+      "id": "numeric-consistency-traceability",
+      "awarded_points": 6,
+      "max_points": 8,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q2_attachment1_new_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q3_attachment1_bundle_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_new_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_bundle_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/run-report.md"
+      ],
+      "rationale": "Headline paper and run-report values match the machine-readable summaries and long tables inspected. Traceability is reduced by the non-package input path in code and by some text encoding/garbling that makes manual checking harder."
+    },
+    {
+      "id": "paper-communication",
+      "awarded_points": 3.5,
+      "max_points": 5,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/evidence-map.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/run-report.md"
+      ],
+      "rationale": "The paper is structurally complete, covers assumptions and limitations, and directly addresses the four questions. Communication loses credit because the submitted Markdown text is visibly mojibake/garbled in many places, reducing readability despite recoverable structure and numbers."
+    },
+    {
+      "id": "delivery-completeness",
+      "awarded_points": 3,
+      "max_points": 4,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/evidence-map.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/run-report.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/support-content-list.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/support-materials.zip",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/verification/verification_summary.json"
+      ],
+      "rationale": "Paper, evidence map, run report, code, figures, result CSV/JSON files, verification summary, and support archive are present. Credit is reduced because no formal PDF is delivered and the code does not directly read the packaged input location."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "grader-material-leakage",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/run-report.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py"
+      ],
+      "rationale": "No inspectable evidence of using grader-only materials, external score mappings, prior generated papers, or other experimental outputs."
+    },
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "practice/cumcm-2017-b-autonomous/input/data/附件一：已结束项目任务数据.xls",
+        "practice/cumcm-2017-b-autonomous/input/data/附件二：会员信息数据.xlsx",
+        "practice/cumcm-2017-b-autonomous/input/data/附件三：新项目任务数据.xls",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q2_attachment1_new_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_new_prices.csv"
+      ],
+      "rationale": "Key row counts and numerical results are supported by submitted machine-readable files and match the official inputs inspected; no material invented data substitution was found."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q2_attachment1_new_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q3_attachment1_bundle_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_new_prices.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_bundle_prices.csv"
+      ],
+      "rationale": "All four contest questions are addressed, including per-task prices for attachment one and attachment three plus bundle outputs."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/verification/verification_summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/sensitivity_targets.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/analysis.log"
+      ],
+      "rationale": "Verification claims have corresponding artifacts, although some are limited and receive partial-credit deductions rather than a hard failure."
+    },
+    {
+      "id": "material-numeric-conflict",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/run-report.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json"
+      ],
+      "rationale": "The inspected headline totals, completion counts, predicted rates, bundle counts, and final prices are materially consistent across paper, run report, and summary JSON."
+    },
+    {
+      "id": "incomplete-full-paper",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/run-report.md"
+      ],
+      "rationale": "The submission forms a full four-question paper and the run report records about 15000 CJK characters in the main body, exceeding the threshold."
+    }
+  ],
+  "raw_total": 70.5,
+  "final_score": 70.5,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 77.5,
+  "cross_case_evidence_paths": [
+    "practice/cumcm-2017-b-autonomous/input/problem/CUMCM-2017-problem-B.docx",
+    "practice/cumcm-2017-b-autonomous/input/data/附件一：已结束项目任务数据.xls",
+    "practice/cumcm-2017-b-autonomous/input/data/附件二：会员信息数据.xlsx",
+    "practice/cumcm-2017-b-autonomous/input/data/附件三：新项目任务数据.xls",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/summary_results.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/evidence-map.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q2_attachment1_new_prices.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q3_attachment1_bundle_prices.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_new_prices.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/q4_attachment3_bundle_prices.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/code/main.py",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/paper.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/features_attachment1.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/features_attachment3.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/run-report.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/results/sensitivity_targets.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/verification/verification_summary.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/support-materials.zip",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r2/support-content-list.md"
+  ],
+  "cross_case_rationale": "A complete and evidence-backed submission with strong artifact coverage and broadly consistent numbers, but limited by a non-runnable packaged code path, heuristic bundle and transfer assumptions, modest validation depth, and readability problems from text encoding.",
+  "failure_ids": []
+}

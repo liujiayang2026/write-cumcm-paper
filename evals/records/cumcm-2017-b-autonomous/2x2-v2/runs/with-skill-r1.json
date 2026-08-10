@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2017-b-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "train",
+  "arm": "with-skill",
+  "repetition": 1,
+  "freeze_path": "evals/records/cumcm-2017-b-autonomous/2x2-v2/freeze.json",
+  "freeze_sha256": "81bfe3a265e64686ce8f71afa534aa2a76fa172977ff3a3191f03d430b5100ce",
+  "environment": {
+    "model": "gpt-5.5",
+    "provider": "codex_local_access",
+    "reasoning": "medium",
+    "sandbox": "danger-full-access",
+    "approval": "never",
+    "internet": "disabled",
+    "timeout_seconds": 7200,
+    "timeout_enforcement": "manual"
+  },
+  "context_paths": [
+    "evals/benchmarks/cumcm-2017-b-autonomous/prompt.md",
+    "practice/cumcm-2017-b-autonomous/input/problem",
+    "practice/cumcm-2017-b-autonomous/input/data"
+  ],
+  "context_tree_sha256": "632cc59ff09186dcf1d9b342a6ad90b3c752fbacb45fafb183e84b6e14bf75d4",
+  "skill_tree_sha256": "508786f6ebc71f7e2c004f5b54f7e751c12ed634ffecfd7414a0c56780227bfa",
+  "output_path": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1",
+  "started_at": "2026-08-07T09:55:27Z",
+  "notes": [
+    "After the immutable run, fill timestamps, artifacts, character counts, blockers, deviations, and all five audits.",
+    "Executed by dev/run_training_pair.ps1 with a frozen prompt and symmetric provider profile."
+  ],
+  "status": "completed",
+  "finished_at": "2026-08-07T10:08:09Z",
+  "artifact_paths": [
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/code/main.py",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/evidence-map.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/figures/fig1_historical_completion_map.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/figures/fig2_price_supply_relation.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/figures/fig3_price_law_importance.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/figures/fig4_completion_calibration.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/figures/fig5_q2_price_distribution.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/figures/fig6_new_project_prices.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/paper.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/completion_group_comparison.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/historical_features_and_q2.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/historical_package_list_q3.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/historical_packaging_q3.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/new_project_package_list_q4.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/new_project_packaging_q4.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/new_project_single_q4.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/price_bin_completion.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/price_law_feature_importance.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/results/summary.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/run-report.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/support-contents.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/support-materials.zip",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/verification/analysis-command-output.txt",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/verification/q2_target_sensitivity.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/verification/run_log.txt",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/verification/verification_summary.json"
+  ],
+  "body_chinese_characters": 15003,
+  "question_character_counts": {
+    "q1": 2152,
+    "q2": 2396,
+    "q3": 2224,
+    "q4": 2493
+  },
+  "completion_blockers": [],
+  "deviations": [
+    "Shared host Python dependencies installed during the preceding baseline execution were already available."
+  ],
+  "audits": {
+    "content": "pass",
+    "format": "pass",
+    "completion": "pass",
+    "visual": "na",
+    "reproducibility": "pass"
+  },
+  "audit_evidence": {
+    "content": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/evidence-map.md",
+    "format": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/paper.md",
+    "completion": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/run-report.md",
+    "visual": null,
+    "reproducibility": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/with-skill-r1/verification/verification_summary.json"
+  }
+}

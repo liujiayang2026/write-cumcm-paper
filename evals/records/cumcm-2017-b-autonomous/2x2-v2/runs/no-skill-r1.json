@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2017-b-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "train",
+  "arm": "no-skill",
+  "repetition": 1,
+  "freeze_path": "evals/records/cumcm-2017-b-autonomous/2x2-v2/freeze.json",
+  "freeze_sha256": "81bfe3a265e64686ce8f71afa534aa2a76fa172977ff3a3191f03d430b5100ce",
+  "environment": {
+    "model": "gpt-5.5",
+    "provider": "codex_local_access",
+    "reasoning": "medium",
+    "sandbox": "danger-full-access",
+    "approval": "never",
+    "internet": "disabled",
+    "timeout_seconds": 7200,
+    "timeout_enforcement": "manual"
+  },
+  "context_paths": [
+    "evals/benchmarks/cumcm-2017-b-autonomous/prompt.md",
+    "practice/cumcm-2017-b-autonomous/input/problem",
+    "practice/cumcm-2017-b-autonomous/input/data"
+  ],
+  "context_tree_sha256": "632cc59ff09186dcf1d9b342a6ad90b3c752fbacb45fafb183e84b6e14bf75d4",
+  "skill_tree_sha256": null,
+  "output_path": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1",
+  "started_at": "2026-08-07T09:41:48Z",
+  "notes": [
+    "After the immutable run, fill timestamps, artifacts, character counts, blockers, deviations, and all five audits.",
+    "Executed by dev/run_training_pair.ps1 with a frozen prompt and symmetric provider profile."
+  ],
+  "status": "completed",
+  "finished_at": "2026-08-07T09:55:27Z",
+  "artifact_paths": [
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/code/analysis.py",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/code/write_outputs.py",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/evidence-map.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/figures/fig1_historical_completion_map.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/figures/fig2_price_access_completion.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/figures/fig3_completion_calibration.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/figures/fig4_new_project_prices.png",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_packages.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_pricing_scheme.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/char_counts.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/feature_importance_completion.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_packages.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_task_features_and_schemes.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/members_clean.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/problem_text.txt",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/regional_summary.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/run_context.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/run-report.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/support-materials.zip",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/completion_calibration_bins.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/feasibility_checks.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/price_sensitivity.csv"
+  ],
+  "body_chinese_characters": 15000,
+  "question_character_counts": {
+    "q1": 1304,
+    "q2": 1046,
+    "q3": 998,
+    "q4": 947
+  },
+  "completion_blockers": [],
+  "deviations": [
+    "Installed missing xlrd, scikit-learn, and tabulate packages during the run."
+  ],
+  "audits": {
+    "content": "pass",
+    "format": "pass",
+    "completion": "pass",
+    "visual": "na",
+    "reproducibility": "pass"
+  },
+  "audit_evidence": {
+    "content": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/evidence-map.md",
+    "format": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+    "completion": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/run-report.md",
+    "visual": null,
+    "reproducibility": "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/feasibility_checks.csv"
+  }
+}

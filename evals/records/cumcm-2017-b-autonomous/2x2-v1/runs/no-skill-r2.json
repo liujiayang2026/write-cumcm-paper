@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2017-b-autonomous",
+  "experiment_id": "2x2-v1",
+  "split": "train",
+  "arm": "no-skill",
+  "repetition": 2,
+  "status": "pending",
+  "freeze_path": "evals/records/cumcm-2017-b-autonomous/2x2-v1/freeze.json",
+  "freeze_sha256": "d62dadc1618e1b672f39f2b60034b8fab514eac88529dc2f2f56b32273195aeb",
+  "environment": {
+    "model": "gpt-5.5",
+    "provider": "codex_local_access",
+    "reasoning": "medium",
+    "sandbox": "workspace-write",
+    "approval": "never",
+    "internet": "disabled",
+    "timeout_seconds": 7200,
+    "timeout_enforcement": "manual"
+  },
+  "context_paths": [
+    "evals/benchmarks/cumcm-2017-b-autonomous/prompt.md",
+    "practice/cumcm-2017-b-autonomous/input/problem",
+    "practice/cumcm-2017-b-autonomous/input/data"
+  ],
+  "context_tree_sha256": "632cc59ff09186dcf1d9b342a6ad90b3c752fbacb45fafb183e84b6e14bf75d4",
+  "skill_tree_sha256": null,
+  "output_path": "outputs/training/cumcm-2017-b-autonomous/2x2-v1/no-skill-r2",
+  "artifact_paths": [],
+  "notes": [
+    "After the immutable run, fill timestamps, artifacts, character counts, blockers, deviations, and all five audits."
+  ]
+}

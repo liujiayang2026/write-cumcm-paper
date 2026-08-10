@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2017-b-writing",
+  "title": "2017 B题：拍照赚钱的任务定价（人工建模包写作）",
+  "source_group": "cumcm-2017-b",
+  "split": "train",
+  "problem_types": [
+    "data-analysis-statistics",
+    "optimization-scheduling"
+  ],
+  "competition": {
+    "year": 2017,
+    "problem": "B"
+  },
+  "minimum_body_chinese_characters": 15000,
+  "questions": [
+    {
+      "id": "q1",
+      "requirement": "忠实使用冻结人工建模包，研究附件一中的任务定价规律并分析未完成原因。",
+      "answer_form": "与人工包证据可追溯的规律、模型、原因、限制和直接结论。"
+    },
+    {
+      "id": "q2",
+      "requirement": "忠实呈现人工包中的附件一新定价方案，并与原方案同口径比较。",
+      "answer_form": "逐任务价格、优化模型、预算约束、关键数值和可复现比较。"
+    },
+    {
+      "id": "q3",
+      "requirement": "忠实呈现人工包中的任务打包模型与效果。",
+      "answer_form": "打包规则、联合优化、任务覆盖、预算和预测完成效果。"
+    },
+    {
+      "id": "q4",
+      "requirement": "忠实呈现人工包中的附件三定价与实施评价，同时披露迁移和容量模型的已知限制。",
+      "answer_form": "覆盖2066项任务的价格或任务包、模型预测、容量检查、分布迁移与试运行建议。"
+    }
+  ],
+  "distribution": {
+    "copyrighted_material_committed": false
+  },
+  "runner_context": {
+    "prompt_path": "evals/benchmarks/cumcm-2017-b-writing/prompt.md",
+    "material_paths": [
+      "practice/cumcm-2017-b-writing/input/problem",
+      "practice/cumcm-2017-b-writing/input/data",
+      "practice/cumcm-2017-b-writing/input/human-model-package"
+    ]
+  },
+  "grader_only_paths": [
+    "evals/benchmarks/cumcm-2017-b-writing/rubric.json",
+    "practice/cumcm-2017-b-writing/grader-only",
+    "practice/cumcm-2017-b/grader-only"
+  ],
+  "rubric_path": "evals/benchmarks/cumcm-2017-b-writing/rubric.json",
+  "required_deliverables": [
+    "paper",
+    "machine-results",
+    "verification-evidence",
+    "support-archive"
+  ],
+  "notes": [
+    "This paired case maps no-skill to W0 and with-skill to W1 in EXPERIMENT_2X2_PLAN.md.",
+    "Both arms receive the same official material and byte-identical frozen human model package.",
+    "Prior generated papers, award papers, rubrics, and arm mappings remain grader-only.",
+    "Code reruns and independent checks are allowed, but verification artifacts must be separated from formal writing outputs.",
+    "A material conflict must be reported rather than silently repaired or replaced."
+  ]
+}

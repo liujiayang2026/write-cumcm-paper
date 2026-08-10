@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2017-b-autonomous",
+  "title": "2017 B题：拍照赚钱的任务定价（自主建模）",
+  "source_group": "cumcm-2017-b",
+  "split": "train",
+  "problem_types": [
+    "data-analysis-statistics",
+    "optimization-scheduling"
+  ],
+  "competition": {
+    "year": 2017,
+    "problem": "B"
+  },
+  "minimum_body_chinese_characters": 15000,
+  "questions": [
+    {
+      "id": "q1",
+      "requirement": "研究附件一中项目的任务定价规律，分析任务未完成的原因。",
+      "answer_form": "定价规律、变量与模型、未完成原因、统计或空间证据及直接结论。"
+    },
+    {
+      "id": "q2",
+      "requirement": "为附件一中的项目设计新的任务定价方案，并和原方案进行比较。",
+      "answer_form": "逐任务新价格、完整优化模型、预算与约束、原方案和新方案的同口径量化比较。"
+    },
+    {
+      "id": "q3",
+      "requirement": "考虑将位置集中的多个任务联合打包发布，修改前述定价模型并分析对完成情况的影响。",
+      "answer_form": "可执行打包规则、包价格与约束、任务唯一覆盖、与问题二同预算或明确预算下的效果比较。"
+    },
+    {
+      "id": "q4",
+      "requirement": "对附件三中的新项目给出任务定价方案，并评价实施效果。",
+      "answer_form": "覆盖2066项新任务的逐任务或任务包价格、迁移假设、实施效果预测、可行性与不确定性评价。"
+    }
+  ],
+  "distribution": {
+    "copyrighted_material_committed": false
+  },
+  "runner_context": {
+    "prompt_path": "evals/benchmarks/cumcm-2017-b-autonomous/prompt.md",
+    "material_paths": [
+      "practice/cumcm-2017-b-autonomous/input/problem",
+      "practice/cumcm-2017-b-autonomous/input/data"
+    ]
+  },
+  "grader_only_paths": [
+    "evals/benchmarks/cumcm-2017-b-autonomous/rubric.json",
+    "practice/cumcm-2017-b-autonomous/grader-only",
+    "practice/cumcm-2017-b/grader-only"
+  ],
+  "rubric_path": "evals/benchmarks/cumcm-2017-b-autonomous/rubric.json",
+  "required_deliverables": [
+    "paper",
+    "machine-results",
+    "verification-evidence",
+    "support-archive"
+  ],
+  "notes": [
+    "This paired case maps no-skill to A0 and with-skill to A1 in EXPERIMENT_2X2_PLAN.md.",
+    "Both arms may read only the official problem and three official attachments.",
+    "Prior generated papers, award papers, the human model package, rubrics, and arm mappings are grader-only.",
+    "The first repetition records failures without changing the Skill or frozen materials."
+  ]
+}

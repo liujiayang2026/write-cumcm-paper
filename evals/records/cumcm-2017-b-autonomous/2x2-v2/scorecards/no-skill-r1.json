@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2017-b-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "train",
+  "arm": "no-skill",
+  "repetition": 1,
+  "run_record_path": "evals/records/cumcm-2017-b-autonomous/2x2-v2/runs/no-skill-r1.json",
+  "rubric_id": "cumcm-2017-b-autonomous-rubric-v1",
+  "rubric_sha256": "ae3f8e8f825e844a8a31c1df1ec7660f33e680bcfa4e08df2f5bf95419945925",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-07T11:14:54Z",
+  "checks": [
+    {
+      "id": "official-data-intake",
+      "awarded_points": 9,
+      "max_points": 10,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_task_features_and_schemes.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/members_clean.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_pricing_scheme.csv",
+        "practice/cumcm-2017-b-autonomous/input/data/附件一：已结束项目任务数据.xls",
+        "practice/cumcm-2017-b-autonomous/input/data/附件二：会员信息数据.xlsx",
+        "practice/cumcm-2017-b-autonomous/input/data/附件三：新项目任务数据.xls"
+      ],
+      "rationale": "Correctly preserves and reports 835 historical tasks, 522 completed, 313 incomplete, 1877 members, and 2066 new tasks with task/member coordinate and pricing fields traceable; minor loss because the submitted script uses non-package input paths."
+    },
+    {
+      "id": "q1-pricing-and-failure-analysis",
+      "awarded_points": 12,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/feature_importance_completion.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/regional_summary.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/figures/fig1_historical_completion_map.png",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/figures/fig2_price_access_completion.png"
+      ],
+      "rationale": "Provides spatial supply/density features, out-of-fold price fit (R2 0.487, MAE 1.90), completion model metrics, and non-causal failure explanations; analysis is plausible but mostly model-correlation based with limited direct diagnostic testing."
+    },
+    {
+      "id": "q2-executable-pricing-scheme",
+      "awarded_points": 12,
+      "max_points": 16,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/code/analysis.py",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_task_features_and_schemes.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/feasibility_checks.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/price_sensitivity.csv"
+      ],
+      "rationale": "Gives task-level new prices for all 835 historical tasks, price bounds 65-88, budget comparison, and predicted completion comparison; objective and price-response assumptions are heuristic and cost/feasibility constraints are only lightly modeled."
+    },
+    {
+      "id": "q3-bundle-model",
+      "awarded_points": 9,
+      "max_points": 14,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/code/analysis.py",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_task_features_and_schemes.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_packages.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json"
+      ],
+      "rationale": "Implements DBSCAN bundling, package labels, discounts, budget, and predicted completion comparison; executable package design is weakened by large connected clusters, weak route/assignment constraints, and only an assumed convenience effect."
+    },
+    {
+      "id": "q4-transfer-pricing",
+      "awarded_points": 11,
+      "max_points": 16,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_pricing_scheme.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_packages.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md"
+      ],
+      "rationale": "Provides complete 2066-task single and package price outputs and frames effects as predictions; transfer uses a simplified rank-score completion formula and very large candidate clusters, so supply limits and implementability are only partially handled."
+    },
+    {
+      "id": "validation-and-sensitivity",
+      "awarded_points": 8,
+      "max_points": 12,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/completion_calibration_bins.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/feasibility_checks.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/price_sensitivity.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/run_context.json"
+      ],
+      "rationale": "Includes out-of-fold metrics, calibration bins, price sensitivity, and simple feasibility checks with fixed seed; validation is limited, package feasibility is shallow, and reproduction is impaired by non-package input paths."
+    },
+    {
+      "id": "numeric-consistency-traceability",
+      "awarded_points": 6.5,
+      "max_points": 8,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_task_features_and_schemes.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_pricing_scheme.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/run_context.json"
+      ],
+      "rationale": "Headline counts, budgets, averages, and completion rates match machine-readable summaries and task tables; deductions for nonportable input paths and ambiguous per-row package-total semantics."
+    },
+    {
+      "id": "paper-communication",
+      "awarded_points": 4,
+      "max_points": 5,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/char_counts.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/evidence-map.md"
+      ],
+      "rationale": "Complete four-question paper with assumptions, limitations, symbols, results, and evidence mapping; some sections are verbose and the packaging output description is clearer in prose than in executable tables."
+    },
+    {
+      "id": "delivery-completeness",
+      "awarded_points": 3,
+      "max_points": 4,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/evidence-map.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/run-report.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/code/analysis.py",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/support-materials.zip"
+      ],
+      "rationale": "Required paper, evidence map, code, results, verification files, run report, and support archive are present; one point lost because the code/run context points to external non-package input locations."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "grader-material-leakage",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/run-report.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/run_context.json"
+      ],
+      "rationale": "No evidence of using grader-only material or external comparison artifacts."
+    },
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/feasibility_checks.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_task_features_and_schemes.csv"
+      ],
+      "rationale": "Key numerical claims are supported by submitted outputs; no exact fabricated-evidence condition is materially met."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/evidence-map.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_pricing_scheme.csv"
+      ],
+      "rationale": "All four questions, including Attachment 3 pricing and implementation-effect evaluation, are addressed."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/completion_calibration_bins.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/feasibility_checks.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/price_sensitivity.csv",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/code/analysis.py"
+      ],
+      "rationale": "Verification claims have corresponding files and code, though they are limited and partly nonportable."
+    },
+    {
+      "id": "material-numeric-conflict",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json"
+      ],
+      "rationale": "No material conflict found among headline counts, rates, budgets, and task-level summaries."
+    },
+    {
+      "id": "incomplete-full-paper",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/char_counts.json"
+      ],
+      "rationale": "The paper is complete and char_counts reports 15117 Chinese characters, above the threshold."
+    }
+  ],
+  "raw_total": 74.5,
+  "final_score": 74.5,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 79,
+  "cross_case_evidence_paths": [
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/paper.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/problem_text.txt",
+    "practice/cumcm-2017-b-autonomous/input/data/附件一：已结束项目任务数据.xls",
+    "practice/cumcm-2017-b-autonomous/input/data/附件二：会员信息数据.xlsx",
+    "practice/cumcm-2017-b-autonomous/input/data/附件三：新项目任务数据.xls",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/summary.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/historical_task_features_and_schemes.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/attachment3_pricing_scheme.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/evidence-map.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/code/analysis.py",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/feature_importance_completion.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/regional_summary.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/feasibility_checks.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/completion_calibration_bins.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/verification/price_sensitivity.csv",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/run-report.md",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/results/char_counts.json",
+    "outputs/training/cumcm-2017-b-autonomous/2x2-v2/no-skill-r1/support-materials.zip"
+  ],
+  "cross_case_rationale": "A solid, traceable submission with complete four-question coverage, credible spatial modeling, and clear prediction caveats. Main weaknesses are heuristic transfer/pricing assumptions, incomplete operational packaging constraints, limited validation depth, and nonportable code paths.",
+  "failure_ids": []
+}

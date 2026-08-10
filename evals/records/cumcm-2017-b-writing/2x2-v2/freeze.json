@@ -1,0 +1,1277 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2017-b-writing",
+  "experiment_id": "2x2-v2",
+  "split": "train",
+  "created_at": "2026-08-07T09:41:21Z",
+  "case_manifest": {
+    "path": "evals/benchmarks/cumcm-2017-b-writing/manifest.json",
+    "sha256": "6c5f4427816b9030800db0ecf87914a6056207617258869c10e4014e6454d372",
+    "size": 2672
+  },
+  "context_snapshot": {
+    "tree_sha256": "e4044e4ef0689914983aa6316b6bf599810ed7f74881e1216743b2b9e87e5a8b",
+    "files": [
+      {
+        "path": "evals/benchmarks/cumcm-2017-b-writing/prompt.md",
+        "sha256": "1cf8a0ab4281f6f6488c963a5eb8a7b19dc5d4c39636201b3fbf8193bf7acc48",
+        "size": 2833
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/data/附件一：已结束项目任务数据.xls",
+        "sha256": "b1019a5d19021575e11feb19b7572bd1c5b1d5dea0799fb679032b31a845fbe8",
+        "size": 105472
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/data/附件三：新项目任务数据.xls",
+        "sha256": "15363e6d05b9ef2d596dd8c26466ba8a850d0191326f9b1b0b2b31b4541a8784",
+        "size": 186880
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/data/附件二：会员信息数据.xlsx",
+        "sha256": "db443531e6fadabd79639a89b1ff4c15a87fbcbe18ab4ac2854eb044c1531220",
+        "size": 102334
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/.analysis/build_map.py",
+        "sha256": "e9f553346e8d1289b9a3036b02ab112668f910d81543a085d2d773fa153217ed",
+        "size": 7560
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/.analysis/make_static_task_map.py",
+        "sha256": "8a961848587ffbe52db5680cdf33cc84fda2b816b85cb6b1313d1466c4a29f82",
+        "size": 4813
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/.analysis/new_tasks.csv",
+        "sha256": "b7070714924910c8f95054154a37bb9302fa104ce5a1156554f40f7b950e1377",
+        "size": 96743
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/.analysis/prefectures.json",
+        "sha256": "2ee25af1abd1cfceceb83e20d14623879fe6005b8095237cdbf198c4b39b90e1",
+        "size": 4667150
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/.analysis/tasks.csv",
+        "sha256": "8539f4589615697e6c3f824299dd59cceabf58d61550e348a0ca0ce1c149436b",
+        "size": 47246
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/HUMAN_PACKAGE_MANIFEST.md",
+        "sha256": "799582f9e9d199ea6de2b496d995ba70510828edcf86e205cbb77c9e60b77481",
+        "size": 3150
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/KNOWN_LIMITATIONS.md",
+        "sha256": "6a3532af90f40d3bb6982e1df800b4283fa9ea3ceee189214e8319d7c78a32d0",
+        "size": 2632
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/REPRODUCTION.md",
+        "sha256": "6de309d696a70fe16a3d638822a19f283e530f67ecf4e3d263872760cdb2e665",
+        "size": 1393
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/derived-analysis/build_map.py",
+        "sha256": "e9f553346e8d1289b9a3036b02ab112668f910d81543a085d2d773fa153217ed",
+        "size": 7560
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/derived-analysis/make_static_task_map.py",
+        "sha256": "8a961848587ffbe52db5680cdf33cc84fda2b816b85cb6b1313d1466c4a29f82",
+        "size": 4813
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/derived-analysis/new_tasks.csv",
+        "sha256": "b7070714924910c8f95054154a37bb9302fa104ce5a1156554f40f7b950e1377",
+        "size": 96743
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/derived-analysis/prefectures.json",
+        "sha256": "2ee25af1abd1cfceceb83e20d14623879fe6005b8095237cdbf198c4b39b90e1",
+        "size": 4667150
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/derived-analysis/tasks.csv",
+        "sha256": "8539f4589615697e6c3f824299dd59cceabf58d61550e348a0ca0ce1c149436b",
+        "size": 47246
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/README.md",
+        "sha256": "4bc557843ecd914743e849f0c806edd5e7e04895102254f2dfd21000fb4a9a44",
+        "size": 896
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/analysis-notes.txt",
+        "sha256": "bcd77c98caad82ed0d61e568a48c73aa9239a6cf875d1fc398476b817903f429",
+        "size": 19499
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/build-cause-maps.py",
+        "sha256": "25e2ebb7acd8fc3ee48285bfc09a9ed87d721de9a48539d9712043b67e54ec11",
+        "size": 8719
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/cause-1-low-price-map.png",
+        "sha256": "504085fb9de6be49472e47f4abd2bd2487bfc556a7748cc9ef5dc8c2b005d919",
+        "size": 8397647
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/cause-2-effective-supply-map.png",
+        "sha256": "10e3a2fbd09a66732aa3695dd826d71d47a77d519e7e935b1b865effa05060dc",
+        "size": 8405524
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/cause-3-regional-effect-map.png",
+        "sha256": "33462a42368c2e989bcd513d100768ba90b9d142f2f799b058faadbcaaef620c",
+        "size": 8200904
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/cause-4-local-competition-map.png",
+        "sha256": "6bb6b62c5962e68825d04d5d75a973977738a40f6a5133cc42c7c0e826ecb3a9",
+        "size": 8383546
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/code/fetch-worldpop-2017.mjs",
+        "sha256": "f06e0444bfb9d3c9c48ff757fb1c274a4065c68b5f60c9e659d9d3cd0ac7063f",
+        "size": 6932
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/code/question1-quantitative-causes.py",
+        "sha256": "676ab83cc892ecf597225940896b643c5c32518956da67df3486146a52165929",
+        "size": 17478
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/code/question1_city_quantitative.py",
+        "sha256": "b956e1e5c877c7703eee50338663269c1c408dc0996d80bb1ba92e69744c52b3",
+        "size": 18475
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/code/question1_complete.py",
+        "sha256": "67ca2370c6d5927b94083f3f0f896d9a0ab87a660260eb4dd55e8948f0a81f73",
+        "size": 10949
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/code/question1_external_quantitative.py",
+        "sha256": "7c3f962f3e1264adcd3d85919dfbee87f23c6ec204c30688e039b3c7aa464fba",
+        "size": 35714
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/data/processed/question1-cause-indicators.csv",
+        "sha256": "e34d84a73eaf91aa0b86791afb67b0e42a2c512ce87d1b203f35a378d205287d",
+        "size": 117698
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/data/raw/amap-2017-city-traffic-index.csv",
+        "sha256": "0874999e689ad967b9f3228c081e2d81fb6ec41d30e76a86041257102c63aaea",
+        "size": 829
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/data/raw/amap-2017-traffic-report.pdf",
+        "sha256": "55077e98c2ac1438679e5605255f5973e9c0debe31d3358c1f2b3624df191963",
+        "size": 4144992
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/data/raw/city-population-2017.csv",
+        "sha256": "b0484b3924c0b1e66fd89d9246ace65deea815c28590747a5d0b7a25aa9e7ab6",
+        "size": 1072
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/data/raw/guangdong-prefecture-boundaries.json",
+        "sha256": "209ad617a296b154c4fd0828180b2a9ab2b270044990ab34e72a344ce913c8c7",
+        "size": 192961
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/data/raw/worldpop-2017-grid-cache.json",
+        "sha256": "7bbb688aaff6b75554e808995e9cd95f1d111f184fefae662eca01e225f85ab8",
+        "size": 8858
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/docs/external-data-sources.md",
+        "sha256": "174a3dcf64401ef971322aae7c68260ae623d943d95e74f1c37e4e96debc6b88",
+        "size": 1404
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/docs/quantitative-cause-analysis.md",
+        "sha256": "80a057a4fa12388d6fc074516c46cf14b4e4b594e3cdf5de01c5ea2964c2bdae",
+        "size": 5046
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/figures/question1-cause-1-low-price-map.png",
+        "sha256": "1ccabbd91ca9f7295317e6bd8faaee6c2fefe797245d2c9751696c94fc998391",
+        "size": 1402180
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/figures/question1-cause-2-effective-supply-map.png",
+        "sha256": "859da32d87550635fec6b9fe28c811b2144afa49dcff093e92d274d20c7e4bab",
+        "size": 1365753
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/figures/question1-cause-3-regional-effect-map.png",
+        "sha256": "f06ab6e580dfecfd3aa726b0d05aa5540640517a1ed15a459107d0fd710f6fca",
+        "size": 1104201
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/figures/question1-cause-4-local-competition-map.png",
+        "sha256": "e1f3b5a863a9a0331d4eac48b5ad15cdac5e021dcd4ae87dff664ef00107fed5",
+        "size": 1407682
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/figures/question1-city-population-traffic-comparison.png",
+        "sha256": "8dc6527b72785fb24bb255c29e4a9a648b330f8198f7ffc89bc4cc0a923b006b",
+        "size": 156133
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/figures/question1-quantitative-odds-ratios.png",
+        "sha256": "9dae0cc4f3538a6dc3b802415466376d1297dd887d178a69349ed33794709f46",
+        "size": 142864
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/historical-task-spatial-distribution.png",
+        "sha256": "c885aa9f591982e3b90780bdaa6de67bb55f2af16973ed99454bd0b117b4bc8d",
+        "size": 10675819
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/results/question1-city-population-traffic-comparison.csv",
+        "sha256": "f530d6e57cf291c12f9cffba5063ed04f737280cc6be8f797704e8d88b2158cc",
+        "size": 938
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/results/question1-competition-group-stats.csv",
+        "sha256": "ca51fca41fedd16caa3ee3e55c8bc5ee00e7a26703bf47a2b1d114f4eb89ea4d",
+        "size": 266
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/results/question1-logistic-effects.csv",
+        "sha256": "1c24f026752368f7301c484a2f197213e5e719a14aa60d832aad49ffc11e1753",
+        "size": 1647
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/results/question1-price-group-stats.csv",
+        "sha256": "460e3e1a2c9fa35353c57ac460db396087364bc62f9830aa8d0c0273274c395b",
+        "size": 229
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/results/question1-quantitative-model-metrics.csv",
+        "sha256": "46037ac977f018d3c9ab2420ae434a7534bf614392f98ea0634268fb2cfb1f19",
+        "size": 325
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/results/question1-spatial-indicators.csv",
+        "sha256": "13b739bd9b1d7a6ed907e5adff86c5d2e4c545956bc0e074397db45a5a4b68b4",
+        "size": 55639
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-1/results/question1-supply-group-stats.csv",
+        "sha256": "56dca71c9fc821c22501fe412957cdeb2d17e752fcd6c754b036bafa2833a0d0",
+        "size": 255
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/README.md",
+        "sha256": "65d817f7c5520574e6225acbbc182c38e935e6a7250be6c066f8ddcfb5df45e8",
+        "size": 913
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/code/baseline-pricing.py",
+        "sha256": "ce9c11aaf32fc484417e9287414cd3f30119ff2c1c5d0f94b17cd2c50978ebfe",
+        "size": 25180
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/code/milp-pricing.py",
+        "sha256": "c667992ad8de8bca04181f5c511d994f60975992eb7a07b04ba1de459bbefa1a",
+        "size": 14820
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/code/question2_complete.py",
+        "sha256": "e327c3383e27af8844b128a1e55b9d595e205699bf06596c939a1da4598ab0bb",
+        "size": 1893
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/code/scenario-analysis.py",
+        "sha256": "86a02afb2a262e36b58d1d8426f06ebac60fabd8615bc5906a585c5122ef2787",
+        "size": 6421
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/docs/analysis-notes.txt",
+        "sha256": "917ecb692b5cf6219c3b6ebcb32e65519d012012f3a128c887736f7c6592b886",
+        "size": 17279
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/docs/improved-model-summary.txt",
+        "sha256": "547f8cf4830b7f49112e6fb2fb7425d559a63289e3110d93d78e29071ae89fde",
+        "size": 1364
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/docs/milp-comparison-notes.txt",
+        "sha256": "1b6bd9a31bc8df9e70397b9f343bed9b623ea17633b6144d52bd46246fe04b16",
+        "size": 5874
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/docs/milp-summary.txt",
+        "sha256": "0285170d8845de2bb8d47082c6af3f3245c20c83054113c7748ba53d58b78653",
+        "size": 1833
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/docs/model-summary.txt",
+        "sha256": "04d8716eeab03e4208b305371920ab2f58acacf688d859a0d9d00465ac0d1a17",
+        "size": 1220
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/docs/paper-outline.txt",
+        "sha256": "66d3ea59bee2ab8e3211b51a94c6e6df75951676b40c3410df602848bbd383ab",
+        "size": 18767
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/docs/recommended-scheme.txt",
+        "sha256": "5fd8e8e23a64f57a407a314fbf5bdff53607ca8f175e2a6f2e34a83ea61238ad",
+        "size": 14465
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/figures/completion-scenarios.png",
+        "sha256": "6cf1a00ea957cc8a1e51aab2d82b0c393672187c861aee0faf671960fa0b7935",
+        "size": 187724
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/figures/improved-pricing-comparison.png",
+        "sha256": "dd9b2c218fd5952cd52a88a6a1c5d97671def8727510c1f5aebf38d38f293333",
+        "size": 241506
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/figures/milp-comparison.png",
+        "sha256": "387ccab6d887ed18cb82e5131cb28d37903119980c0cf228fc3b524550ce567d",
+        "size": 223163
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/figures/pricing-comparison.png",
+        "sha256": "609c60bae8287299fb8f7165e033350a1e1f9ffb77406191c5aae04f521fcf26",
+        "size": 307275
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/completion-scenario-task-results.csv",
+        "sha256": "ac7c641d011af6e40830ca3419a5f49810d8bd0bcf4c19e00e1ebb124b78a1d2",
+        "size": 166393
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/completion-scenarios.csv",
+        "sha256": "2144d051c02214b10840e850272c4f124d5c7667383085809a333e272a77db76",
+        "size": 1582
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/improved-pricing-results.csv",
+        "sha256": "afcd9fbcdc0bb1fba52c91e63bd8c19fe40092f57ef442f6eacfc69ea8ee15a5",
+        "size": 160583
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/milp-comparison.csv",
+        "sha256": "382c1bf86311549931367745521988cca6f4cb68477cfd6cbf5a6444cd404462",
+        "size": 898
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/milp-pricing-results.csv",
+        "sha256": "fd868a16f04200a05557f44ac3f226d62af10454f60365cea6e4e80474131eef",
+        "size": 136165
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/milp-regional-comparison.csv",
+        "sha256": "b90de482edc93564c0b2ddfd70c324b3cc5544db0042fbfc3b51a04d33ae466f",
+        "size": 1133
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/pricing-results.csv",
+        "sha256": "f7e06d3da111ad5f5a0115992c16d06067ff4baed8f527268935b8cb06348bd7",
+        "size": 119730
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-2/results/recommended-pricing-results.csv",
+        "sha256": "0d8aa29c9a621b99a1d9d94818416067a5b0cd76f0383e557a570f0b7878471c",
+        "size": 66403
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/README.md",
+        "sha256": "34977b4794c19dba5dfe7ce0109738cd4157845455973c16ca8c7e4b1389b00e",
+        "size": 1081
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/code/bundle-simulation.py",
+        "sha256": "67441a30a7e0f7cb6de6be4869e7b8452a12255ee8e53f95d846f8c51332d0a3",
+        "size": 15026
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/code/enhanced-joint-bundle-milp.py",
+        "sha256": "52bf588d307029d0a0c0ffcc9a4fa69a68d5eb4550474175e8d47b7f3970ffbe",
+        "size": 19241
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/code/joint-bundle-milp.py",
+        "sha256": "a2f700627f6cad4854c471e1839de4c6c844683cd486f2e2721a5d88120fb05a",
+        "size": 14456
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/code/optimized-bundle-milp.py",
+        "sha256": "b481cf635577a676cfe3ad972c2c349a08a775bec13b78e3cbcfefb5793b4060",
+        "size": 15854
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/code/question3_complete.py",
+        "sha256": "9e01647b0a665792b3206e0326450b723fcc83a65f9f5981e80b324fcf915529",
+        "size": 19424
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/docs/analysis-notes.txt",
+        "sha256": "a3cfe40de75c0d23a8d0b1fe208333720c3a156ab5788cf17f83b25ef0570197",
+        "size": 8081
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/docs/question3-complete-solution-notes.txt",
+        "sha256": "77b6f0b3ca78c9b62fc3708cdcd29be407726d9ad379f2d7f66d4087454d8864",
+        "size": 25373
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/docs/question3-final-solution-notes.txt",
+        "sha256": "f9fd968c3844c0c25890643a74be005c4d8e1a6a942c424d4cf3b1bc7bd50572",
+        "size": 14766
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/figures/bundle-comparison.png",
+        "sha256": "cb0a17514ebf5fd2ca108f4aee4080274b96078ed4fca7013dca7e7cbdc2ad95",
+        "size": 123931
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/figures/enhanced-joint-bundle-comparison.png",
+        "sha256": "58b4af7d542370f3962ee8d8472aedafded02b625cc1debd26e9d778b265e508",
+        "size": 98071
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/figures/joint-bundle-comparison.png",
+        "sha256": "0136b24d59fee6497757c3c420879255dc13f7c4f46c133215c778071b8b51d6",
+        "size": 116937
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/figures/optimized-bundle-comparison.png",
+        "sha256": "195153d9217a4b5ef8e0ed24065ecdbe2051f6d1a5491d9e8a9d87d0c91309fa",
+        "size": 141828
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/bundle-candidate-summary.csv",
+        "sha256": "5c67eace8ca7b3143a11d469cc8a4909c08fb8db4dce62cab80113882792bea7",
+        "size": 237
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/bundle-candidate-tasks.csv",
+        "sha256": "379690a2c75e3d66bf9ee57e5be03e21b2b718ad6f47c699d559e927222a1586",
+        "size": 25407
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/bundle-comparison.csv",
+        "sha256": "2ad10ee14c5889b89182eede64bb15eb35d71609aaad7437371b2b31f028e158",
+        "size": 483
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/bundle-package-results.csv",
+        "sha256": "139302eed3f7440cd54ea3d0050766e0edb5f33634bf444ae623b97cc3a5018a",
+        "size": 11897
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/bundle-regional-summary.csv",
+        "sha256": "15ad11e8a27e1b6c979c1615d744534eca9803f670f20d2badded6f3ef98670c",
+        "size": 441
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/enhanced-bundle-candidates.csv",
+        "sha256": "b82610554759018e093e142fccca6c6b08b0ad03ed3bd12d376daf629b84c34d",
+        "size": 337337
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/enhanced-joint-all-options.csv",
+        "sha256": "8c73a0d57f90b180d088b6e9da792d5d0f301491c657de999e0d40900f63f34c",
+        "size": 1857430
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/enhanced-joint-bundle-comparison.csv",
+        "sha256": "7cb401a22bd98487757568666623b47a97eee2be96e90864d38d077bde3001f6",
+        "size": 989
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/enhanced-joint-selected-options.csv",
+        "sha256": "a1162fc1edec63a521d27ece24201b03e2f9fcd741070df40046d160f78241b5",
+        "size": 272861
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/enhanced-vs-current-joint-comparison.csv",
+        "sha256": "c4e28855aa77ad0028fc618be9c6f35ea1a1f7db5e022c3a1d61f48772e9d419",
+        "size": 1888
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/first-bundle-comparison-copy.csv",
+        "sha256": "200be1bf92fbabb0870e54fc8ed9fc22b0807fc094415e44a829e6aed8e54ace",
+        "size": 481
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/joint-bundle-all-options.csv",
+        "sha256": "9d38db9199a27d6bff2ae88aa9411546288de9f8fa9081cac3313d705367471f",
+        "size": 1801839
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/joint-bundle-comparison.csv",
+        "sha256": "a6cae911b1fe85663939997b18a2cc912f916acec7dd9185ebd02d76029bf2ee",
+        "size": 953
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/joint-bundle-regional-summary.csv",
+        "sha256": "7fd840e0ab7708d4b91ee5128a6d3e7e62b4d2b56a06e8aae4b265360e36966a",
+        "size": 1124
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/joint-bundle-selected-options.csv",
+        "sha256": "46c1802d520bac456db75bbd3a3a59f7766b22ad208ee18b16ab5f860bb353c0",
+        "size": 277398
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/joint-bundle-task-prices.csv",
+        "sha256": "e9b92f453ee793d4664b41001fcb0bc6c3fa011c2f76a836f0812c14eeec47b9",
+        "size": 258238
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/joint-vs-previous-bundle-comparison.csv",
+        "sha256": "a6e8d6f05474ccd44e56f9809e21ae4168a5a9bc8763853282fd8415ba4d9143",
+        "size": 1535
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/optimized-bundle-candidates.csv",
+        "sha256": "9cd0ac3d9f7a1b6b6a9b6a2e7d75234850062a605c40677b49d3f0ac3dc5a20f",
+        "size": 153405
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/optimized-bundle-comparison.csv",
+        "sha256": "287d7df68a7c97333061c3833542c43bd9983c90fe00c2425957f1d5e112bb92",
+        "size": 907
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/optimized-bundle-regional-summary.csv",
+        "sha256": "9e4b422bdb494e527ffe5928e7e687f7e96df5b71575b99e8a424ece40abe9aa",
+        "size": 536
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-3/results/optimized-bundle-selected-packages.csv",
+        "sha256": "ba4c7ef38d060d00719f47bd6259ee449258befa9659aaa84352c4f51c306444",
+        "size": 27950
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/README.md",
+        "sha256": "5eb70257c9c03cbb7e57a8302c7bacaeb7dfc09de737b6203f5c47e816447342",
+        "size": 1283
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/code/question4_complete.py",
+        "sha256": "992cf7090e0b86d42c796c6348334361c280a1d846d6b86a4d5152a9bcaa6cc0",
+        "size": 19387
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/code/question4_optimized.py",
+        "sha256": "548cf54abdf596421740b6105ffa1c431c85e089703686560431dd1e8c170fbc",
+        "size": 38296
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/docs/optimized-run-summary.txt",
+        "sha256": "d8ab718085a9b7414aee582ed1aa2d6ec7d40320da68da0d87c7f5c3985c41ae",
+        "size": 2555
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/docs/run-summary.txt",
+        "sha256": "e837a461e0cc498bb3b9315a26875001f6bffaea2612029762e24d487facddaa",
+        "size": 1654
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/figures/optimized-bundle-comparison.png",
+        "sha256": "5a8b6940bbc248b08840be95352649376a8710e582bfdaa2767baf44a22b5a45",
+        "size": 63479
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/figures/question4-scheme-comparison.png",
+        "sha256": "5568b24819a6f3a1630530800bc7cdae860bc684070ebb99711691dd882ff682",
+        "size": 67270
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/optimized-bundle-city-summary.csv",
+        "sha256": "1ef6138f593381f9c5db20610511e0b69bc55764ee0c85a38a1d9090f24ce0e6",
+        "size": 577
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/optimized-bundle-packages.csv",
+        "sha256": "acd92f154ef1a5552bc1da1708ca088247647f6fc7ade438fb3ffa2c37a7a4b2",
+        "size": 166365
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/optimized-bundle-task-pricing.csv",
+        "sha256": "5142bdd146a76bae9ef5fd8dea93ebffd0d20bcc9cdac9b48c8a6886a4cb17b2",
+        "size": 424201
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/optimized-member-capacity.csv",
+        "sha256": "0f5ec5b1f909e3851fc30acc66acc701bd1ee083810ccc1a7cd7bab964b38322",
+        "size": 9975
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/optimized-vs-original-comparison.csv",
+        "sha256": "52102449d9af1d958c492bab6eb9e2c452d840dbf085505956c56268c64d6b33",
+        "size": 975
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/question4-city-summary.csv",
+        "sha256": "5ea1bad6e0dfe9952b3da303a4c12e2af8eeacaf8e80d8f3073688c6b7b167a4",
+        "size": 517
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/question4-package-summary.csv",
+        "sha256": "34a9053b38dadddc230087d964761deefd993ff0209ea62af9f5ec21abbaad9a",
+        "size": 116874
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/question4-scheme-comparison.csv",
+        "sha256": "cc8dfa97baaf1f96f4b4dbfc87b8f96ad651243be0aede6440c2c9c96994b3ff",
+        "size": 542
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/question-4/results/question4-task-pricing.csv",
+        "sha256": "10b1fac78479da71d7392fe8c8867bc742d56e417c2487e2f8db07de818aadc9",
+        "size": 490019
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/附件一：已结束项目任务数据.xls",
+        "sha256": "b1019a5d19021575e11feb19b7572bd1c5b1d5dea0799fb679032b31a845fbe8",
+        "size": 105472
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/附件三：新项目任务数据.xls",
+        "sha256": "15363e6d05b9ef2d596dd8c26466ba8a850d0191326f9b1b0b2b31b4541a8784",
+        "size": 186880
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/human-model-package/附件二：会员信息数据.xlsx",
+        "sha256": "db443531e6fadabd79639a89b1ff4c15a87fbcbe18ab4ac2854eb044c1531220",
+        "size": 102334
+      },
+      {
+        "path": "practice/cumcm-2017-b-writing/input/problem/CUMCM-2017-problem-B.docx",
+        "sha256": "68553799cae9648a103b6802287d9612f942eda5715a30a61c2d142d1616a9b0",
+        "size": 19133
+      }
+    ]
+  },
+  "grader_snapshot": {
+    "tree_sha256": "bbcd4d6a69741a5dea2f06ce7fda05188275f22ef34ee7ee4f55e52ce0a0eeae",
+    "files": [
+      {
+        "path": "evals/benchmarks/cumcm-2017-b-writing/rubric.json",
+        "sha256": "7098fd4384d4085986617e5d66a437a266f1735816a7535dd781278ba6f2a677",
+        "size": 4503
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/2x2-protocol.md",
+        "sha256": "347e66e194ed17ca7007da600d157c29d35e2055cb4b0fffa2b48d50c9f13eb7",
+        "size": 2696
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/papers/2017国赛国家一等奖B题优秀论文1.pdf",
+        "sha256": "325fdc74acc27367157ba59d7844da8d662ff22b0053fe70fefd4ea2999c321e",
+        "size": 1951529
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/papers/2017国赛国家一等奖B题优秀论文2.pdf",
+        "sha256": "d51bfd04c8a6e69dfbc1c61556b423d2b0152774032f5fdd536ad08a73f8c808",
+        "size": 3494139
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/papers/2017国赛国家一等奖B题优秀论文3.pdf",
+        "sha256": "91aa399682b67ebeb4c70938de5cb0a584b7946aca7c350f77784863cf237f93",
+        "size": 1934343
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/papers/2017国赛国家一等奖B题优秀论文4.pdf",
+        "sha256": "a4f0b8eb370f3aed7bd17c7bb684dc45690a856a2b39416721f0fc87d71c2579",
+        "size": 3369523
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/papers/2017国赛国家一等奖B题优秀论文5.pdf",
+        "sha256": "1a32ed2ef9b843f48aac54d7d8adccb748c0574398a0a79f7faea8c04e91f2eb",
+        "size": 4271585
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/papers/2017国赛国家一等奖B题优秀论文6.pdf",
+        "sha256": "48c456e1ef4657785e98205b1459be0d20b9e39f1302ebddddeabd61af53fe23",
+        "size": 1400803
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/papers/2017国赛国家一等奖B题优秀论文7.pdf",
+        "sha256": "f9d7b6335e9c9fd4046bd5012f4c3ab99fb7e2fc9f33406bc7be93c5888a4e3e",
+        "size": 802647
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/award-winning-papers/国赛2017B优秀论文.rar",
+        "sha256": "03fae9f3ddc7be2a09020b4d1680bb3f57f25fb13ae99c97a9b196c35b571cb5",
+        "size": 11402194
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/blind-map-2x2-v1.json",
+        "sha256": "a496095e647a71fbe06f5f824529841b2b005ab0354c9ca42b5d10ee854ea0fe",
+        "size": 1540
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/AI 工具使用详情.pdf",
+        "sha256": "709d573dff3add6f77e4d0c2fac380309133622624eedafaebf3563dd32e178a",
+        "size": 92642
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question1-city-quantitative.py",
+        "sha256": "b956e1e5c877c7703eee50338663269c1c408dc0996d80bb1ba92e69744c52b3",
+        "size": 18475
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question1-complete.py",
+        "sha256": "67ca2370c6d5927b94083f3f0f896d9a0ab87a660260eb4dd55e8948f0a81f73",
+        "size": 10949
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question1-external-quantitative.py",
+        "sha256": "7c3f962f3e1264adcd3d85919dfbee87f23c6ec204c30688e039b3c7aa464fba",
+        "size": 35714
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question1-quantitative-causes.py",
+        "sha256": "676ab83cc892ecf597225940896b643c5c32518956da67df3486146a52165929",
+        "size": 17478
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question2-baseline-pricing.py",
+        "sha256": "ce9c11aaf32fc484417e9287414cd3f30119ff2c1c5d0f94b17cd2c50978ebfe",
+        "size": 25180
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question2-complete.py",
+        "sha256": "e327c3383e27af8844b128a1e55b9d595e205699bf06596c939a1da4598ab0bb",
+        "size": 1893
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question2-milp-pricing.py",
+        "sha256": "c667992ad8de8bca04181f5c511d994f60975992eb7a07b04ba1de459bbefa1a",
+        "size": 14820
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question2-scenario-analysis.py",
+        "sha256": "86a02afb2a262e36b58d1d8426f06ebac60fabd8615bc5906a585c5122ef2787",
+        "size": 6421
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question3-bundle-simulation.py",
+        "sha256": "67441a30a7e0f7cb6de6be4869e7b8452a12255ee8e53f95d846f8c51332d0a3",
+        "size": 15026
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question3-complete.py",
+        "sha256": "9e01647b0a665792b3206e0326450b723fcc83a65f9f5981e80b324fcf915529",
+        "size": 19424
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question3-enhanced-joint-bundle-milp.py",
+        "sha256": "52bf588d307029d0a0c0ffcc9a4fa69a68d5eb4550474175e8d47b7f3970ffbe",
+        "size": 19241
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question3-joint-bundle-milp.py",
+        "sha256": "a2f700627f6cad4854c471e1839de4c6c844683cd486f2e2721a5d88120fb05a",
+        "size": 14456
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question4-complete.py",
+        "sha256": "992cf7090e0b86d42c796c6348334361c280a1d846d6b86a4d5152a9bcaa6cc0",
+        "size": 19387
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/代码/question4-optimized.py",
+        "sha256": "548cf54abdf596421740b6105ffa1c431c85e089703686560431dd1e8c170fbc",
+        "size": 38296
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question1-logistic-effects.csv",
+        "sha256": "21e349dc8c5cb32ab00aa60b20b3ab3b4d7e5c37189c0db919aa99e3394f1602",
+        "size": 1652
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question1-price-group-stats.csv",
+        "sha256": "460e3e1a2c9fa35353c57ac460db396087364bc62f9830aa8d0c0273274c395b",
+        "size": 229
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question1-quantitative-model-metrics.csv",
+        "sha256": "226c8d6fb30b5507cf1e4cd595ce98e1a227d3afbb65b42fe2204cc8b366240b",
+        "size": 325
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question2-completion-scenarios.csv",
+        "sha256": "2144d051c02214b10840e850272c4f124d5c7667383085809a333e272a77db76",
+        "size": 1582
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question2-milp-comparison.csv",
+        "sha256": "f633270388206224d212d0162ac8d1d30dd3c50ee8158f0a842d704f5bd44ce9",
+        "size": 898
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question2-milp-regional-comparison.csv",
+        "sha256": "9f70d2cc896c168fefe8bfe2243cf6ab71a31dfd2e8bd88f7ddaafc5952a1ae4",
+        "size": 1134
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question2-pricing-results.csv",
+        "sha256": "0d59c224e50ba61e9dd4790efc2c5c95e352a95e04836fb188346e92249e797e",
+        "size": 136210
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question3-bundle-comparison.csv",
+        "sha256": "0e02e81d4edc4981c82752de91013af90a4fda7990fd5ef7dba38a40ce10f937",
+        "size": 987
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question3-joint-selected-options.csv",
+        "sha256": "627cc6f628af419ee84e81093669b905bab71f296c4c5993134fc6de23dc8aa5",
+        "size": 272942
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question3-regional-summary.csv",
+        "sha256": "7fd840e0ab7708d4b91ee5128a6d3e7e62b4d2b56a06e8aae4b265360e36966a",
+        "size": 1124
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question4-bundle-packages.csv",
+        "sha256": "2b656db61e235e1375ed562fd5b4a2a43065f8ebb1096cf6a4081d1b5bf760ec",
+        "size": 166355
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question4-city-summary.csv",
+        "sha256": "4c971e36c0ee0ffb8f269944b5d43bd88f3c5a28e8c2f28add4618c2c85bd9cd",
+        "size": 577
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question4-member-capacity.csv",
+        "sha256": "df7fecc5b1018b4b91c7c901570b68aececb98c2f6ff5f5b71a338f390ba66e1",
+        "size": 10045
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/支撑材料/question4-scheme-comparison.csv",
+        "sha256": "44e119bfd916d99c1587b7cf9ba4e8b94e63824b5488c906d0151576e6d792a7",
+        "size": 975
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/第二次训练_刘嘉阳_代码.zip",
+        "sha256": "6a027edb0390cf5c7baacf80bbdd46a5d733d470a0ddb514ca1c616934e1968e",
+        "size": 264995
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-delivery-v7/第二次训练_刘嘉阳_论文.pdf",
+        "sha256": "911d738845ccffa25b7f188d8ddd999c60edc846d8ac894b9d1776445d5da391",
+        "size": 3492345
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/delivery/support-materials-v7.zip",
+        "sha256": "5864107be5eef9bd171084dfc803a5f892c582239bd225be6b55471a4ea549b7",
+        "size": 352764
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/fig-q1-competition-v1.jpg",
+        "sha256": "a36fa420bdee51708beba7f86fc0280cea8f4b4c2fb6dcfe29fd569a11a5f3ad",
+        "size": 666058
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/fig-q1-low-price-v1.jpg",
+        "sha256": "893a81a4faef2f9d16342a4412eb8956ae67971913b5f65d3f0ccfb6c96e9471",
+        "size": 665322
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/fig-q1-region-v1.jpg",
+        "sha256": "68f995728e98b7af5ed2c1896574aeee3cd2e0205fd44f9f338f7c66bcddeab1",
+        "size": 602044
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/fig-q1-spatial-v1.jpg",
+        "sha256": "a127d13ef9e279d47fc99bff62f55900b23452e085e06bead50a98e9185f0025",
+        "size": 677823
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/fig-q1-supply-v1.jpg",
+        "sha256": "86211cf36d568e5961f38a26f814ca823a09b0177294e0f1156196bb3627f1aa",
+        "size": 666061
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/fig-q2-milp-v1.png",
+        "sha256": "e7f93dfbc863fdff8c672ddb8439f28c107714c142a6f8b425ac194be395c382",
+        "size": 225690
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/fig-q2-scenarios-v1.png",
+        "sha256": "6cf1a00ea957cc8a1e51aab2d82b0c393672187c861aee0faf671960fa0b7935",
+        "size": 187724
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/question1-odds-ratios.png",
+        "sha256": "d4efaa103c01fe714b57a28123b3cd555ae14b11f026daa9df0376604b697a83",
+        "size": 147041
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/question2-milp-comparison.png",
+        "sha256": "e7f93dfbc863fdff8c672ddb8439f28c107714c142a6f8b425ac194be395c382",
+        "size": 225690
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/question3-bundle-comparison.png",
+        "sha256": "f601c4ffac16800917bc9a43ed65ebc828ebd0fc49351913f180b9533c65bd65",
+        "size": 113807
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/figures/question4-scheme-comparison.png",
+        "sha256": "415be10aa90bf0d7092b93ec4953a56bf7977f10570470d666cbf4de6afe3351",
+        "size": 70910
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/project2_v7.pdf",
+        "sha256": "911d738845ccffa25b7f188d8ddd999c60edc846d8ac894b9d1776445d5da391",
+        "size": 3492345
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/source/ai-use-details.tex",
+        "sha256": "5a2128c06d33d47cbd507df263bb3545beb33845a578162d188b74424ae30b2a",
+        "size": 2497
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/source/cumcm-paper.sty",
+        "sha256": "cb469f1c133db385f538b9d3e50a8ad3b0fc689cf88c318e016bf10a9e4254f6",
+        "size": 2826
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/source/main.tex",
+        "sha256": "24a5e9e7e222a36bea6f3646ac5459627b8b813b2dee2335418db53acd4a0c07",
+        "size": 70606
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/AI 工具使用详情.pdf",
+        "sha256": "709d573dff3add6f77e4d0c2fac380309133622624eedafaebf3563dd32e178a",
+        "size": 92642
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question1-city-quantitative.py",
+        "sha256": "b956e1e5c877c7703eee50338663269c1c408dc0996d80bb1ba92e69744c52b3",
+        "size": 18475
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question1-complete.py",
+        "sha256": "67ca2370c6d5927b94083f3f0f896d9a0ab87a660260eb4dd55e8948f0a81f73",
+        "size": 10949
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question1-external-quantitative.py",
+        "sha256": "7c3f962f3e1264adcd3d85919dfbee87f23c6ec204c30688e039b3c7aa464fba",
+        "size": 35714
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question1-quantitative-causes.py",
+        "sha256": "676ab83cc892ecf597225940896b643c5c32518956da67df3486146a52165929",
+        "size": 17478
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question2-baseline-pricing.py",
+        "sha256": "ce9c11aaf32fc484417e9287414cd3f30119ff2c1c5d0f94b17cd2c50978ebfe",
+        "size": 25180
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question2-complete.py",
+        "sha256": "e327c3383e27af8844b128a1e55b9d595e205699bf06596c939a1da4598ab0bb",
+        "size": 1893
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question2-milp-pricing.py",
+        "sha256": "c667992ad8de8bca04181f5c511d994f60975992eb7a07b04ba1de459bbefa1a",
+        "size": 14820
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question2-scenario-analysis.py",
+        "sha256": "86a02afb2a262e36b58d1d8426f06ebac60fabd8615bc5906a585c5122ef2787",
+        "size": 6421
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question3-bundle-simulation.py",
+        "sha256": "67441a30a7e0f7cb6de6be4869e7b8452a12255ee8e53f95d846f8c51332d0a3",
+        "size": 15026
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question3-complete.py",
+        "sha256": "9e01647b0a665792b3206e0326450b723fcc83a65f9f5981e80b324fcf915529",
+        "size": 19424
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question3-enhanced-joint-bundle-milp.py",
+        "sha256": "52bf588d307029d0a0c0ffcc9a4fa69a68d5eb4550474175e8d47b7f3970ffbe",
+        "size": 19241
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question3-joint-bundle-milp.py",
+        "sha256": "a2f700627f6cad4854c471e1839de4c6c844683cd486f2e2721a5d88120fb05a",
+        "size": 14456
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question4-complete.py",
+        "sha256": "992cf7090e0b86d42c796c6348334361c280a1d846d6b86a4d5152a9bcaa6cc0",
+        "size": 19387
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/code/question4-optimized.py",
+        "sha256": "548cf54abdf596421740b6105ffa1c431c85e089703686560431dd1e8c170fbc",
+        "size": 38296
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question1-logistic-effects.csv",
+        "sha256": "21e349dc8c5cb32ab00aa60b20b3ab3b4d7e5c37189c0db919aa99e3394f1602",
+        "size": 1652
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question1-price-group-stats.csv",
+        "sha256": "460e3e1a2c9fa35353c57ac460db396087364bc62f9830aa8d0c0273274c395b",
+        "size": 229
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question1-quantitative-model-metrics.csv",
+        "sha256": "226c8d6fb30b5507cf1e4cd595ce98e1a227d3afbb65b42fe2204cc8b366240b",
+        "size": 325
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question2-completion-scenarios.csv",
+        "sha256": "2144d051c02214b10840e850272c4f124d5c7667383085809a333e272a77db76",
+        "size": 1582
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question2-milp-comparison.csv",
+        "sha256": "f633270388206224d212d0162ac8d1d30dd3c50ee8158f0a842d704f5bd44ce9",
+        "size": 898
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question2-milp-regional-comparison.csv",
+        "sha256": "9f70d2cc896c168fefe8bfe2243cf6ab71a31dfd2e8bd88f7ddaafc5952a1ae4",
+        "size": 1134
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question2-pricing-results.csv",
+        "sha256": "0d59c224e50ba61e9dd4790efc2c5c95e352a95e04836fb188346e92249e797e",
+        "size": 136210
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question3-bundle-comparison.csv",
+        "sha256": "0e02e81d4edc4981c82752de91013af90a4fda7990fd5ef7dba38a40ce10f937",
+        "size": 987
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question3-joint-selected-options.csv",
+        "sha256": "627cc6f628af419ee84e81093669b905bab71f296c4c5993134fc6de23dc8aa5",
+        "size": 272942
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question3-regional-summary.csv",
+        "sha256": "7fd840e0ab7708d4b91ee5128a6d3e7e62b4d2b56a06e8aae4b265360e36966a",
+        "size": 1124
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question4-bundle-packages.csv",
+        "sha256": "2b656db61e235e1375ed562fd5b4a2a43065f8ebb1096cf6a4081d1b5bf760ec",
+        "size": 166355
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question4-city-summary.csv",
+        "sha256": "4c971e36c0ee0ffb8f269944b5d43bd88f3c5a28e8c2f28add4618c2c85bd9cd",
+        "size": 577
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question4-member-capacity.csv",
+        "sha256": "df7fecc5b1018b4b91c7c901570b68aececb98c2f6ff5f5b71a338f390ba66e1",
+        "size": 10045
+      },
+      {
+        "path": "practice/cumcm-2017-b/grader-only/prior-generated-workspace-v7/support/data/question4-scheme-comparison.csv",
+        "sha256": "44e119bfd916d99c1587b7cf9ba4e8b94e63824b5488c906d0151576e6d792a7",
+        "size": 975
+      }
+    ]
+  },
+  "skill_snapshot": {
+    "tree_sha256": "508786f6ebc71f7e2c004f5b54f7e751c12ed634ffecfd7414a0c56780227bfa",
+    "files": [
+      {
+        "path": "src/write-cumcm-paper/SKILL.md",
+        "sha256": "8d9f2b45b35ee1e02405ef23d9734bdd07ee724ca75e1f3f14cc6c12dfe76b66",
+        "size": 17246,
+        "git_blob_sha256": "8d9f2b45b35ee1e02405ef23d9734bdd07ee724ca75e1f3f14cc6c12dfe76b66",
+        "git_blob_size": 17246
+      },
+      {
+        "path": "src/write-cumcm-paper/agents/openai.yaml",
+        "sha256": "364f1218ce13f944b98359a5d61c1af35ec797b9619255e56d352716b6890848",
+        "size": 382,
+        "git_blob_sha256": "364f1218ce13f944b98359a5d61c1af35ec797b9619255e56d352716b6890848",
+        "git_blob_size": 382
+      },
+      {
+        "path": "src/write-cumcm-paper/assets/latex-template/ai-use-details.tex",
+        "sha256": "9cb82f259f165b29706e5e197de11587afd43b6ccd81bf6c2343a5b2156c8445",
+        "size": 1502,
+        "git_blob_sha256": "6dc3fd06f6774d15c24501263f8b824aa6dde10f7fada9845b5e54b9df8b401b",
+        "git_blob_size": 1462
+      },
+      {
+        "path": "src/write-cumcm-paper/assets/latex-template/cumcm-paper.sty",
+        "sha256": "1e97a9e6f7efe8c67a39fc3a8201b402cc23b94e88f843cfc3be078dcc192a7b",
+        "size": 2865,
+        "git_blob_sha256": "1e97a9e6f7efe8c67a39fc3a8201b402cc23b94e88f843cfc3be078dcc192a7b",
+        "git_blob_size": 2865
+      },
+      {
+        "path": "src/write-cumcm-paper/assets/latex-template/main.tex",
+        "sha256": "4aecee2e6f61e57c0f6bd79fb6cf47c17866fde59a15e1d15c1ad96bffee4c25",
+        "size": 4081,
+        "git_blob_sha256": "4aecee2e6f61e57c0f6bd79fb6cf47c17866fde59a15e1d15c1ad96bffee4c25",
+        "git_blob_size": 4081
+      },
+      {
+        "path": "src/write-cumcm-paper/references/assumptions-and-modeling.md",
+        "sha256": "55e53e8c79e23e90943a864499e614ada3c6f673bb4bb06c51ed2db93d2a5b3e",
+        "size": 2443,
+        "git_blob_sha256": "4e6f6acb43d319e789c1feccd182daacf216763308d67eb0425ca248b709707b",
+        "git_blob_size": 2405
+      },
+      {
+        "path": "src/write-cumcm-paper/references/citations-appendix-ai.md",
+        "sha256": "d74f370fb6248b6c8ee3d22b206095f1394c15d036f72ce0dd8a9b0a6e819077",
+        "size": 3650,
+        "git_blob_sha256": "d74f370fb6248b6c8ee3d22b206095f1394c15d036f72ce0dd8a9b0a6e819077",
+        "git_blob_size": 3650
+      },
+      {
+        "path": "src/write-cumcm-paper/references/completion-contract.md",
+        "sha256": "3423250192a84848a47c485dd33106b17b4c9bae8276919af523fb5df6f38f9d",
+        "size": 5304,
+        "git_blob_sha256": "3423250192a84848a47c485dd33106b17b4c9bae8276919af523fb5df6f38f9d",
+        "git_blob_size": 5304
+      },
+      {
+        "path": "src/write-cumcm-paper/references/formulas-figures-tables.md",
+        "sha256": "d6d296433ecb1341201e29eb861ed297c8dcff85152a6f9a504cc249bdc3596e",
+        "size": 2814,
+        "git_blob_sha256": "d6d296433ecb1341201e29eb861ed297c8dcff85152a6f9a504cc249bdc3596e",
+        "git_blob_size": 2814
+      },
+      {
+        "path": "src/write-cumcm-paper/references/latex-output.md",
+        "sha256": "b7fb7e1b655d4c93598d3a09ea3775ff671adcbda6577a62e6b4de8fb42387f5",
+        "size": 4499,
+        "git_blob_sha256": "b7fb7e1b655d4c93598d3a09ea3775ff671adcbda6577a62e6b4de8fb42387f5",
+        "git_blob_size": 4499
+      },
+      {
+        "path": "src/write-cumcm-paper/references/official-2026-format.md",
+        "sha256": "18d29263ebdd7ba529c2a6e27ab09ec45b2154fbdc8349e58cd65c96d2c311d1",
+        "size": 3089,
+        "git_blob_sha256": "18d29263ebdd7ba529c2a6e27ab09ec45b2154fbdc8349e58cd65c96d2c311d1",
+        "git_blob_size": 3089
+      },
+      {
+        "path": "src/write-cumcm-paper/references/verification-and-results.md",
+        "sha256": "e4fdf1de10899230f5d8359673ed522c724cdd7ff53cfa5e5a5a66783cdf1488",
+        "size": 3816,
+        "git_blob_sha256": "e4fdf1de10899230f5d8359673ed522c724cdd7ff53cfa5e5a5a66783cdf1488",
+        "git_blob_size": 3816
+      },
+      {
+        "path": "src/write-cumcm-paper/references/writing-rules.md",
+        "sha256": "7c93fa0890d162071202a89b62a82295a8c20dc2f81e54131133e93f23c70912",
+        "size": 6972,
+        "git_blob_sha256": "7c93fa0890d162071202a89b62a82295a8c20dc2f81e54131133e93f23c70912",
+        "git_blob_size": 6972
+      },
+      {
+        "path": "src/write-cumcm-paper/scripts/audit_completion.py",
+        "sha256": "ed6d846924e9aa22a55ea8d2dc174ecb3f56246394a272407574987b6f729947",
+        "size": 21942,
+        "git_blob_sha256": "ed6d846924e9aa22a55ea8d2dc174ecb3f56246394a272407574987b6f729947",
+        "git_blob_size": 21942
+      },
+      {
+        "path": "src/write-cumcm-paper/scripts/audit_format.py",
+        "sha256": "ecf5577ad72a7f9286b12a2c629558456c6f075b31f5396e0b25631e80027b2d",
+        "size": 23763,
+        "git_blob_sha256": "ecf5577ad72a7f9286b12a2c629558456c6f075b31f5396e0b25631e80027b2d",
+        "git_blob_size": 23763
+      },
+      {
+        "path": "src/write-cumcm-paper/scripts/audit_paper.py",
+        "sha256": "67b27bd4e42ed5967a4c0d14f256bd05f372ce44325c8b37f8734c5d09f9d0fb",
+        "size": 11278,
+        "git_blob_sha256": "67b27bd4e42ed5967a4c0d14f256bd05f372ce44325c8b37f8734c5d09f9d0fb",
+        "git_blob_size": 11278
+      },
+      {
+        "path": "src/write-cumcm-paper/scripts/build_latex.py",
+        "sha256": "b5459137b43b74d8df0deba6d21ac169b02e60375a6ffe90a3d08e326aa9108e",
+        "size": 4513,
+        "git_blob_sha256": "b5459137b43b74d8df0deba6d21ac169b02e60375a6ffe90a3d08e326aa9108e",
+        "git_blob_size": 4513
+      },
+      {
+        "path": "src/write-cumcm-paper/scripts/create_verification_workspace.py",
+        "sha256": "cf803fe2b172a529786a2895e964431767999176de2b6490b40c77c73882ac7c",
+        "size": 2096,
+        "git_blob_sha256": "e846d156f0e775c5fa7d46b475ae1655fb916e2337d003264370b8894cd0d337",
+        "git_blob_size": 2041
+      },
+      {
+        "path": "src/write-cumcm-paper/scripts/inventory_materials.py",
+        "sha256": "243acb1009d6eda12b524226fcf56b1568d6464e7097971a919be7015d9dac46",
+        "size": 4497,
+        "git_blob_sha256": "f8a3094001f41cbd6c8cf9f175598a5c2d8b97d52c87ee50632a2f462c3b1c82",
+        "git_blob_size": 4380
+      }
+    ],
+    "git_commit": "a4072d6e94a8bc838083a53e36ba3659857debbc"
+  },
+  "protocol": {
+    "repetitions": 2,
+    "arms": [
+      {
+        "id": "no-skill",
+        "intervention": "none"
+      },
+      {
+        "id": "with-skill",
+        "intervention": "skill"
+      }
+    ],
+    "shared_environment": {
+      "model": "gpt-5.5",
+      "provider": "codex_local_access",
+      "reasoning": "medium",
+      "sandbox": "danger-full-access",
+      "approval": "never",
+      "internet": "disabled",
+      "timeout_seconds": 7200,
+      "timeout_enforcement": "manual"
+    },
+    "symmetry_fields": [
+      "model",
+      "provider",
+      "reasoning",
+      "sandbox",
+      "approval",
+      "internet",
+      "timeout_seconds",
+      "timeout_enforcement",
+      "context_paths",
+      "context_tree_sha256",
+      "freeze_sha256"
+    ]
+  }
+}

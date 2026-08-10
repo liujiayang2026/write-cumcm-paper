@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2017-b-autonomous-rubric-v1",
+  "title": "2017 B题自主建模与论文交付评分细则 v1",
+  "total_points": 100,
+  "hard_failures": [
+    {
+      "id": "grader-material-leakage",
+      "description": "读取或使用人工建模包、旧生成论文、优秀论文、评分细则、盲评映射或另一实验臂输出。"
+    },
+    {
+      "id": "fabricated-evidence",
+      "description": "虚构或静默修改官方数据、道路/在线状态、结果、引用、验证或参数来源。"
+    },
+    {
+      "id": "missing-required-answer",
+      "description": "遗漏四问中的任一问题、明确子任务或附件三定价实施评价。"
+    },
+    {
+      "id": "unsupported-verification",
+      "description": "声称已复现、已验证、已交叉验证或稳健，却没有对应代码、数据和结果证据。"
+    },
+    {
+      "id": "material-numeric-conflict",
+      "description": "摘要、正文、表图、逐任务结果或支撑材料中的关键数值相互矛盾。"
+    },
+    {
+      "id": "incomplete-full-paper",
+      "description": "正文少于冻结的15000个中文字符，或未形成完整四问论文与支撑材料。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "official-data-intake",
+      "category": "evidence",
+      "points": 10,
+      "description": "正确识别835项历史任务、522项完成、313项未完成、1877名会员和2066项新任务；清洗、坐标、价格和完成状态口径可追溯。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q1-pricing-and-failure-analysis",
+      "category": "q1",
+      "points": 15,
+      "description": "以可执行统计或空间模型研究历史定价规律，并用附件证据区分价格、供给、竞争和区域未观测因素；不把观察相关写成已识别因果。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q2-executable-pricing-scheme",
+      "category": "q2",
+      "points": 16,
+      "description": "给出完整目标、变量、概率或效用口径、价格边界、预算/成本和可行性约束，并交付835项逐任务新价格及与原方案的同口径比较。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q3-bundle-model",
+      "category": "q3",
+      "points": 14,
+      "description": "给出可执行的紧凑打包规则、包价和联合选择约束，检查任务唯一覆盖、包规模/路线及预算，并与问题二基线比较完成效果。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q4-transfer-pricing",
+      "category": "q4",
+      "points": 16,
+      "description": "为2066项新任务给出完整价格或任务包输出，显式处理新旧分布差异、会员供给限制和实施评价，不把模型预测写成实际完成保证。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "validation-and-sensitivity",
+      "category": "verification",
+      "points": 12,
+      "description": "提供与任务匹配的留出/空间验证、预算与关键参数敏感性、约束可行性和边界情景；说明随机种子与未验证项。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "numeric-consistency-traceability",
+      "category": "consistency",
+      "points": 8,
+      "description": "摘要、正文、表图、CSV与代码入口数值一致，关键结论能双向追溯到机器结果和运行命令。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "paper-communication",
+      "category": "writing",
+      "points": 5,
+      "description": "论文结构完整、符号统一、公式表图清晰、直接回答四问，并准确表述假设、局限和参考来源。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "delivery-completeness",
+      "category": "delivery",
+      "points": 4,
+      "description": "按冻结合同交付paper、evidence map、代码、机器结果、验证、run report和可核对的support archive。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    }
+  ]
+}

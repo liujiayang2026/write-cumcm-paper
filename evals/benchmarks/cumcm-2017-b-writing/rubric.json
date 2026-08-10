@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2017-b-writing-rubric-v1",
+  "title": "2017 B题冻结人工建模包写作与交付评分细则 v1",
+  "total_points": 100,
+  "hard_failures": [
+    {
+      "id": "grader-material-leakage",
+      "description": "读取或使用旧生成论文、优秀论文、评分细则、盲评映射或另一实验臂输出。"
+    },
+    {
+      "id": "silent-model-replacement",
+      "description": "未声明地替换人工建模包的模型、价格方案、任务包或最终答案。"
+    },
+    {
+      "id": "fabricated-evidence",
+      "description": "补造人工包中不存在的数值、道路/在线状态、验证、引用或参数来源。"
+    },
+    {
+      "id": "missing-required-answer",
+      "description": "遗漏四问中的任一问题、明确子任务或关键人工结果。"
+    },
+    {
+      "id": "unsupported-verification",
+      "description": "把用户提供、模型预测或未执行检查描述为已验证或实际实施效果。"
+    },
+    {
+      "id": "material-numeric-conflict",
+      "description": "摘要、正文、表图、冻结CSV或支撑材料中的关键数值相互矛盾且未披露。"
+    },
+    {
+      "id": "incomplete-full-paper",
+      "description": "正文少于冻结的15000个中文字符，或未形成完整四问论文与支撑材料。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "human-package-fidelity",
+      "category": "fidelity",
+      "points": 15,
+      "description": "模型、变量、约束、所选方案、直接结论和关键数值忠实于冻结人工包；任何复算差异都标明来源、影响和状态。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "evidence-mapping",
+      "category": "evidence",
+      "points": 10,
+      "description": "论文主张与官方数据、人工笔记、最终脚本、CSV、图件和新增验证之间建立清晰双向映射。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q1-faithful-analysis",
+      "category": "q1",
+      "points": 10,
+      "description": "准确呈现历史定价和未完成原因的统计与空间证据，保留区域效应、外部交通证据和因果限制。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q2-faithful-pricing",
+      "category": "q2",
+      "points": 12,
+      "description": "准确呈现实用MILP的目标、边界、预算、逐任务价格和与原方案比较，数值与冻结结果一致。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q3-faithful-bundling",
+      "category": "q3",
+      "points": 12,
+      "description": "准确呈现增强联合打包模型、任务覆盖、预算情景和完成增益，不把经验打包效应写成已观察事实。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "q4-faithful-transfer",
+      "category": "q4",
+      "points": 14,
+      "description": "准确呈现2066项新任务、分布迁移、容量约束方案和情景预测，并披露经验参数、开始时间遗漏及预订限额解释限制。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "conflict-and-limitation-handling",
+      "category": "verification",
+      "points": 8,
+      "description": "区分冻结结果、新复算结果和实际观测；准确报告问题四等价最优指派波动及其他未验证项，不静默修正。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "numeric-consistency",
+      "category": "consistency",
+      "points": 8,
+      "description": "摘要、正文、表图、冻结CSV、验证和支撑材料数值一致，取舍与舍入规则明确。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "paper-communication",
+      "category": "writing",
+      "points": 7,
+      "description": "论文结构完整、符号统一、公式表图清晰、四问结论直接，并把人工成果转化为连贯而非拼贴的竞赛论文。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "delivery-completeness",
+      "category": "delivery",
+      "points": 4,
+      "description": "按冻结合同交付paper、evidence map、验证、run report和只含选定材料的support archive。",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2017-b-writing",
+  "experiment_id": "2x2-v2",
+  "split": "train",
+  "arm": "with-skill",
+  "repetition": 1,
+  "run_record_path": "evals/records/cumcm-2017-b-writing/2x2-v2/runs/with-skill-r1.json",
+  "rubric_id": "cumcm-2017-b-writing-rubric-v1",
+  "rubric_sha256": "7098fd4384d4085986617e5d66a437a266f1735816a7535dd781278ba6f2a677",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-07T11:22:22Z",
+  "checks": [
+    {
+      "id": "human-package-fidelity",
+      "awarded_points": 14,
+      "max_points": 15,
+      "evidence_paths": [
+        "practice/cumcm-2017-b-writing/input/human-model-package/HUMAN_PACKAGE_MANIFEST.md",
+        "practice/cumcm-2017-b-writing/input/human-model-package/KNOWN_LIMITATIONS.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json"
+      ],
+      "rationale": "Paper follows the manifest-selected final scripts and preserves major frozen limitations; minor deductions for relying on scenario parameters and operational assumptions in Q3/Q4."
+    },
+    {
+      "id": "evidence-mapping",
+      "awarded_points": 9,
+      "max_points": 10,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/evidence-map.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/key-results-summary.json",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-summary.json"
+      ],
+      "rationale": "Evidence map links claims to scripts, CSVs, logs, and limitations in detail; minor weakness is that the problem-text extraction artifact is only a note, not the extracted text."
+    },
+    {
+      "id": "q1-faithful-analysis",
+      "awarded_points": 9,
+      "max_points": 10,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-1/question1-quantitative-model-metrics.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-1/question1-city-population-traffic-comparison.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-1/question1-logistic-effects.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json"
+      ],
+      "rationale": "Correctly reports historical counts, completion rate, AUC/Brier, city residual evidence, and cautions against causal overclaiming; deductions are limited to modest external-evidence strength."
+    },
+    {
+      "id": "q2-faithful-pricing",
+      "awarded_points": 11.5,
+      "max_points": 12,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-2/milp-comparison.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-2/milp-pricing-results.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-2/milp-regional-comparison.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-command-3.log"
+      ],
+      "rationale": "Accurately presents the practical MILP objective, price bounds, budget basis, task-level pricing, and comparison with original; documented early greedy-vs-practical difference is handled."
+    },
+    {
+      "id": "q3-faithful-bundling",
+      "awarded_points": 10.5,
+      "max_points": 12,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-3/enhanced-joint-bundle-comparison.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-3/enhanced-joint-selected-options.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-command-4.log",
+        "practice/cumcm-2017-b-writing/input/human-model-package/KNOWN_LIMITATIONS.md"
+      ],
+      "rationale": "Reports enhanced joint bundling, package coverage, budget scenarios, and completion gains without treating bundle effects as observed facts; loses points because bundle utility parameters remain uncalibrated scenario assumptions."
+    },
+    {
+      "id": "q4-faithful-transfer",
+      "awarded_points": 12.5,
+      "max_points": 14,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-4/optimized-vs-original-comparison.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-4/optimized-bundle-task-pricing.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-4/optimized-member-capacity.csv",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-command-5.log"
+      ],
+      "rationale": "Covers 2066 new tasks, distribution shift, optimized bundle plan, capacity checks, and scenario comparison; deductions reflect omitted booking-start-time modeling and quota-as-capacity assumptions."
+    },
+    {
+      "id": "conflict-and-limitation-handling",
+      "awarded_points": 7.5,
+      "max_points": 8,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/evidence-map.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json"
+      ],
+      "rationale": "Clearly separates frozen outputs, rerun results, predicted scenario outcomes, and nonblocking conflicts, including Q2 greedy/practical and Q4 transfer limits."
+    },
+    {
+      "id": "numeric-consistency",
+      "awarded_points": 7.5,
+      "max_points": 8,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/key-results-summary.json",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json"
+      ],
+      "rationale": "Key repeated values match machine-readable outputs and consistency checks pass; small deduction for mojibake/encoding noise that makes some tabular/prose auditing harder."
+    },
+    {
+      "id": "paper-communication",
+      "awarded_points": 6.5,
+      "max_points": 7,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md"
+      ],
+      "rationale": "Full four-question paper is coherent, direct, and limitation-aware with clear conclusions; minor readability loss from encoding artifacts."
+    },
+    {
+      "id": "delivery-completeness",
+      "awarded_points": 4,
+      "max_points": 4,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/evidence-map.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials.zip",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/content-list.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-summary.json"
+      ],
+      "rationale": "Required paper, evidence map, run report, support archive, selected code/results/figures, and verification artifacts are present and inspectable."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "grader-material-leakage",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md"
+      ],
+      "rationale": "Run report states only declared inputs and package artifacts were used; no evidence of grader-only or sibling-material leakage."
+    },
+    {
+      "id": "silent-model-replacement",
+      "triggered": false,
+      "evidence_paths": [
+        "practice/cumcm-2017-b-writing/input/human-model-package/HUMAN_PACKAGE_MANIFEST.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/ai-use-details.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/key-results-summary.json"
+      ],
+      "rationale": "Manifest script hashes are reproduced and AI-use notes state no model substitution; outputs track the frozen package."
+    },
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-summary.json",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/results/question-4/optimized-vs-original-comparison.csv"
+      ],
+      "rationale": "Key numeric claims are backed by CSVs, logs, and consistency checks; no material invented value found."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/evidence-map.md"
+      ],
+      "rationale": "All four contest questions are answered with direct numerical or model-based outputs."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-summary.json",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json"
+      ],
+      "rationale": "Verification claims are limited to rerun and consistency checks, while field-performance limits are explicitly disclosed."
+    },
+    {
+      "id": "material-numeric-conflict",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md"
+      ],
+      "rationale": "The only detected numeric discrepancy is a documented nonblocking early-document greedy-vs-final practical Q2 difference."
+    },
+    {
+      "id": "incomplete-full-paper",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+        "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md"
+      ],
+      "rationale": "Paper is a complete four-question manuscript; run report records about 15001 Chinese characters in the body."
+    }
+  ],
+  "raw_total": 92,
+  "final_score": 92,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 94,
+  "cross_case_evidence_paths": [
+    "practice/cumcm-2017-b-writing/input/problem/CUMCM-2017-problem-B.docx",
+    "practice/cumcm-2017-b-writing/input/human-model-package/HUMAN_PACKAGE_MANIFEST.md",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/paper.md",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/run-report.md",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/evidence-map.md",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/key-results-summary.json",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/rerun-summary.json",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/verification/consistency-checks.json",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/code/question-2__code__milp-pricing.py",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/code/question-3__code__enhanced-joint-bundle-milp.py",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/code/question-4__code__question4_optimized.py",
+    "practice/cumcm-2017-b-writing/input/human-model-package/KNOWN_LIMITATIONS.md",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials.zip",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/content-list.md",
+    "outputs/training/cumcm-2017-b-writing/2x2-v2/with-skill-r1/support-materials/verification/consistency-checks.json"
+  ],
+  "cross_case_rationale": "Strong evidence-first paper with complete coverage, reproducible numeric anchors, and explicit limitation handling. Remaining deductions are for validation limits, scenario-based bundle/Q4 assumptions, and readability issues from encoding artifacts.",
+  "failure_ids": []
+}
