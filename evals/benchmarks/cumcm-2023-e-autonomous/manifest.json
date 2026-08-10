@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2023-e-autonomous",
+  "title": "2023 E题：黄河水沙监测数据分析（自主建模）",
+  "source_group": "cumcm-2023-e",
+  "split": "validation",
+  "problem_types": [
+    "data-analysis-statistics",
+    "time-series-forecasting",
+    "physics-mechanism",
+    "multi-criteria-decision"
+  ],
+  "competition": {
+    "year": 2023,
+    "problem": "E"
+  },
+  "minimum_body_chinese_characters": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "requirement": "研究含沙量与时间、水位、流量之间的关系，并估算2016—2021年逐年总水流量和总排沙量。",
+      "answer_form": "关系模型、参数与数据口径、逐年水量和排沙量、误差或不确定性说明及直接结论。"
+    },
+    {
+      "id": "q2",
+      "requirement": "分析2016—2021年水沙通量的突变性、季节性和周期性，研究其变化规律。",
+      "answer_form": "突变、季节和周期分析方法，关键时段与量化证据，稳健性或局限说明。"
+    },
+    {
+      "id": "q3",
+      "requirement": "预测未来两年的月度和年度水沙通量，并在动态掌握变化的前提下设计尽量降低监测成本的采样方案。",
+      "answer_form": "两年预测值及区间、时间外验证、明确可执行的采样时刻或规则、成本与监测能力权衡。"
+    },
+    {
+      "id": "q4",
+      "requirement": "分析每年6—7月调水调沙的实际效果，并预测无调水调沙时10年后的河底高程。",
+      "answer_form": "多附件一致的数据口径、局部冲淤效果指标、反事实假设、10年断面或高程预测、不确定性和因果边界。"
+    }
+  ],
+  "distribution": {
+    "copyrighted_material_committed": false
+  },
+  "runner_context": {
+    "prompt_path": "evals/benchmarks/cumcm-2023-e-autonomous/prompt.md",
+    "material_paths": [
+      "practice/cumcm-2023-e-autonomous/input/problem",
+      "practice/cumcm-2023-e-autonomous/input/data"
+    ]
+  },
+  "grader_only_paths": [
+    "evals/benchmarks/cumcm-2023-e-autonomous/rubric.json",
+    "practice/cumcm-2023-e-autonomous/grader-only",
+    "practice/cumcm-2023-e-writing/grader-only"
+  ],
+  "rubric_path": "evals/benchmarks/cumcm-2023-e-autonomous/rubric.json",
+  "required_deliverables": [
+    "paper",
+    "machine-results",
+    "verification-evidence",
+    "support-archive"
+  ],
+  "notes": [
+    "This paired case maps no-skill to A0 and with-skill to A1.",
+    "Both arms may read only the official problem and three official attachments.",
+    "The human process/final package, rubric, grader evidence, and arm mappings are not generation context.",
+    "Freeze the current Skill and case before either arm runs."
+  ]
+}

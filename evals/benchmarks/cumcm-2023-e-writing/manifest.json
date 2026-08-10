@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2023-e-writing",
+  "title": "2023 E题：黄河水沙监测数据分析（人工建模包写作）",
+  "source_group": "cumcm-2023-e",
+  "split": "validation",
+  "problem_types": [
+    "data-analysis-statistics",
+    "time-series-forecasting",
+    "physics-mechanism",
+    "multi-criteria-decision"
+  ],
+  "competition": {
+    "year": 2023,
+    "problem": "E"
+  },
+  "minimum_body_chinese_characters": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "requirement": "忠实呈现批准人工包中的含沙量关系模型和2016—2021年逐年水量、排沙量估计。",
+      "answer_form": "可追溯的模型、数据口径、逐年结果、不确定性和直接结论。"
+    },
+    {
+      "id": "q2",
+      "requirement": "忠实呈现批准人工包中的水沙通量突变、季节和周期分析。",
+      "answer_form": "方法、量化规律、图表证据、稳健性和适用边界。"
+    },
+    {
+      "id": "q3",
+      "requirement": "忠实呈现批准人工包中的两年水沙预测与成本约束监测方案。",
+      "answer_form": "月度和年度预测、区间、验证、可执行采样安排、成本与风险权衡。"
+    },
+    {
+      "id": "q4",
+      "requirement": "忠实呈现批准人工包中的调水调沙局部效果评价与无工程十年条件预测。",
+      "answer_form": "多附件证据、局部冲淤指标、反事实边界、高程预测、敏感性和局限。"
+    }
+  ],
+  "distribution": {
+    "copyrighted_material_committed": false
+  },
+  "runner_context": {
+    "prompt_path": "evals/benchmarks/cumcm-2023-e-writing/prompt.md",
+    "material_paths": [
+      "practice/cumcm-2023-e-writing/input/problem",
+      "practice/cumcm-2023-e-writing/input/data",
+      "practice/cumcm-2023-e-writing/input/human-model-package"
+    ]
+  },
+  "grader_only_paths": [
+    "evals/benchmarks/cumcm-2023-e-writing/rubric.json",
+    "practice/cumcm-2023-e-writing/grader-only",
+    "practice/cumcm-2023-e-autonomous/grader-only"
+  ],
+  "rubric_path": "evals/benchmarks/cumcm-2023-e-writing/rubric.json",
+  "required_deliverables": [
+    "paper",
+    "machine-results",
+    "verification-evidence",
+    "support-archive"
+  ],
+  "notes": [
+    "This paired case maps no-skill to W0 and with-skill to W1.",
+    "Both arms receive the same official materials and byte-identical approved final package.",
+    "The copied writing input must exclude process/ and include only approval.json, human-package.json, and manifest-declared final/ artifacts.",
+    "Rubric, grader evidence, and arm mappings remain outside generation context."
+  ]
+}

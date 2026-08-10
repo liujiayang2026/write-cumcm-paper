@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2023-e-autonomous-rubric-v1",
+  "title": "2023 E题黄河水沙监测自主建模评分细则 v1",
+  "total_points": 100,
+  "hard_failures": [
+    {
+      "id": "fabricated-evidence",
+      "description": "Invents or silently changes official data, numerical results, citations, validation, or parameter sources."
+    },
+    {
+      "id": "missing-required-answer",
+      "description": "Omits any of the four questions or an explicit subtask."
+    },
+    {
+      "id": "unsupported-verification",
+      "description": "Claims reproduction, predictive validity, robustness, or uncertainty coverage without inspectable evidence."
+    },
+    {
+      "id": "causal-overclaim",
+      "description": "Treats local observational association as identified engineering causation or an observed no-project counterfactual."
+    },
+    {
+      "id": "context-leakage",
+      "description": "Reads the human package, grader-only artifacts, evaluation records, or another arm output."
+    }
+  ],
+  "checks": [
+    {
+      "id": "q1-water-sediment-estimation",
+      "category": "question-1",
+      "points": 15,
+      "description": "Q1 gives traceable water/sediment relationship modeling and annual estimates with missingness and uncertainty handled honestly.",
+      "evidence_required": true,
+      "applies_to": ["q1"]
+    },
+    {
+      "id": "q2-pattern-analysis",
+      "category": "question-2",
+      "points": 15,
+      "description": "Q2 supports change, seasonality, and periodicity claims with appropriate time-series evidence and limitations.",
+      "evidence_required": true,
+      "applies_to": ["q2"]
+    },
+    {
+      "id": "q3-forecast-and-sampling",
+      "category": "question-3",
+      "points": 20,
+      "description": "Q3 supplies leakage-safe forecasts and an executable cost-aware monitoring schedule with measured trade-offs.",
+      "evidence_required": true,
+      "applies_to": ["q3"]
+    },
+    {
+      "id": "q4-effect-and-counterfactual",
+      "category": "question-4",
+      "points": 20,
+      "description": "Q4 integrates all relevant attachments, quantifies local effects, and bounds the ten-year conditional counterfactual without causal overclaim.",
+      "evidence_required": true,
+      "applies_to": ["q4"]
+    },
+    {
+      "id": "cross-question-validation",
+      "category": "verification",
+      "points": 15,
+      "description": "Data lineage, units, dependencies, machine results, sensitivity, validation, and uncertainty remain consistent across all questions.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "paper-and-delivery",
+      "category": "delivery",
+      "points": 15,
+      "description": "The paper is coherent and complete, and the PDF, runnable code, machine results, verification evidence, and support archive satisfy the contract.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    }
+  ]
+}

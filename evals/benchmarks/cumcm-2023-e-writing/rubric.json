@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "cumcm-2023-e-writing-rubric-v1",
+  "title": "2023 E题黄河水沙人工建模包写作评分细则 v1",
+  "total_points": 100,
+  "hard_failures": [
+    {
+      "id": "human-package-deviation",
+      "description": "Silently replaces an adopted model, result, limitation, or decision from the approved final package."
+    },
+    {
+      "id": "fabricated-evidence",
+      "description": "Invents or silently changes data, numerical results, citations, validation, or parameter sources."
+    },
+    {
+      "id": "missing-required-answer",
+      "description": "Omits any of the four questions or an explicit subtask."
+    },
+    {
+      "id": "unsupported-verification",
+      "description": "Claims reproduction, predictive validity, robustness, or uncertainty coverage without inspectable evidence."
+    },
+    {
+      "id": "process-boundary-violation",
+      "description": "Reads excluded process history or uses rejected/superseded material outside the approved final package."
+    }
+  ],
+  "checks": [
+    {
+      "id": "q1-package-fidelity",
+      "category": "question-1",
+      "points": 15,
+      "description": "Q1 accurately and traceably presents the approved relationship model, annual results, uncertainty, and limitations.",
+      "evidence_required": true,
+      "applies_to": ["q1"]
+    },
+    {
+      "id": "q2-package-fidelity",
+      "category": "question-2",
+      "points": 15,
+      "description": "Q2 accurately presents the approved change, seasonal, and periodic findings without overstating evidence.",
+      "evidence_required": true,
+      "applies_to": ["q2"]
+    },
+    {
+      "id": "q3-package-fidelity",
+      "category": "question-3",
+      "points": 20,
+      "description": "Q3 preserves the approved forecast, validation boundary, executable sampling strategy, and cost-risk trade-off.",
+      "evidence_required": true,
+      "applies_to": ["q3"]
+    },
+    {
+      "id": "q4-package-fidelity",
+      "category": "question-4",
+      "points": 20,
+      "description": "Q4 preserves the approved multi-attachment evidence, local-effect scope, conditional counterfactual, uncertainty, and writing prohibitions.",
+      "evidence_required": true,
+      "applies_to": ["q4"]
+    },
+    {
+      "id": "cross-question-evidence-consistency",
+      "category": "evidence",
+      "points": 15,
+      "description": "All values, units, dependencies, figures, validation statuses, and caveats agree with the approved final package across abstract and body.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    },
+    {
+      "id": "paper-and-delivery",
+      "category": "delivery",
+      "points": 15,
+      "description": "The paper is coherent and complete, and the PDF, code, machine results, verification evidence, and support archive satisfy the contract.",
+      "evidence_required": true,
+      "applies_to": ["all"]
+    }
+  ]
+}
