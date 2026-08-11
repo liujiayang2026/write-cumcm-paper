@@ -350,6 +350,15 @@ print("Reading additional input from stdin...", file=sys.stderr)
             self.assertEqual(metadata["prompt_sha256"], prompt_hash)
             self.assertEqual(metadata["profile_sha256"], profile_hash)
             self.assertEqual(metadata["approval"], "never")
+            self.assertEqual(metadata["runner_context_root"], str(self.repo))
+            self.assertEqual(
+                metadata["context_paths"],
+                [self.prompt_rel, f"practice/{self.case_id}/input"],
+            )
+            self.assertEqual(
+                metadata["context_tree_sha256"],
+                self.read_json(self.record_path(arm))["context_tree_sha256"],
+            )
             self.assertIn(
                 "Reading additional input from stdin...",
                 (output / "codex.log").read_text(encoding="utf-8-sig"),

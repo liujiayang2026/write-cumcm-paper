@@ -410,6 +410,9 @@ function Invoke-TrainingArm {
         timeout_enforcement = [string]$SharedEnvironment.timeout_enforcement
         codex_home_role = $RunArm
         output_path = [string]$record.output_path
+        runner_context_root = $script:RepoRoot
+        context_paths = @($record.context_paths)
+        context_tree_sha256 = [string]$record.context_tree_sha256
         started_at = $startedAt
     }
     Write-JsonObject $metadataPath $metadata
