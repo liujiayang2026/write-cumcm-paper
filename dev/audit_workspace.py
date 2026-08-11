@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -36,6 +37,7 @@ BUILD_SUFFIXES = {
     ".toc",
     ".xdv",
 }
+OUTPUT_PATH_RE = re.compile(r"outputs/[A-Za-z0-9_./-]+")
 
 
 def parse_args() -> argparse.Namespace:
@@ -61,6 +63,17 @@ def git_status() -> list[str]:
     return [line for line in completed.stdout.splitlines() if line]
 
 
+def recorded_output_paths() -> set[str]:
+    recorded: set[str] = set()
+    evals = ROOT / "evals"
+    if not evals.is_dir():
+        return recorded
+    for path in evals.rglob("*.json"):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        recorded.update(match.group(0).rstrip(".,;:\"") for match in OUTPUT_PATH_RE.finditer(text))
+    return recorded
+
+
 def main() -> int:
     args = parse_args()
     roots = {
@@ -79,6 +92,13 @@ def main() -> int:
         for path in output_files
         if "rendered-pages" in {part.casefold() for part in path.parts}
     ]
+    recorded_paths = recorded_output_paths()
+    referenced_rendered = [
+        path
+        for path in rendered
+        if path.relative_to(ROOT).as_posix() in recorded_paths
+    ]
+    unreferenced_rendered = [path for path in rendered if path not in referenced_rendered]
     build_products = [
         path
         for path in output_files
@@ -100,6 +120,14 @@ def main() -> int:
             "rendered_page_files": len(rendered),
             "rendered_page_mb": round(
                 sum(path.stat().st_size for path in rendered) / 1024 / 1024, 2
+            ),
+            "recorded_rendered_page_files": len(referenced_rendered),
+            "unreferenced_rendered_page_files": len(unreferenced_rendered),
+            "unreferenced_rendered_page_mb": round(
+                sum(path.stat().st_size for path in unreferenced_rendered)
+                / 1024
+                / 1024,
+                2,
             ),
             "build_product_files": len(build_products),
             "build_product_mb": round(
@@ -130,6 +158,11 @@ def main() -> int:
             "rendered pages: "
             f"{report['outputs']['rendered_page_files']} files / "
             f"{report['outputs']['rendered_page_mb']:.2f} MiB"
+        )
+        print(
+            "unreferenced renders: "
+            f"{report['outputs']['unreferenced_rendered_page_files']} files / "
+            f"{report['outputs']['unreferenced_rendered_page_mb']:.2f} MiB"
         )
         print(
             "build products: "
