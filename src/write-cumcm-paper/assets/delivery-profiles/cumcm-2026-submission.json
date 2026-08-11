@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "profile_id": "cumcm-2026-submission",
+  "formal_submission": true,
+  "ruleset": "cumcm-2026",
+  "code_placement": "both",
+  "body_page_limit": 30,
+  "pdf_code_allowed": true,
+  "support_archive_required_when_code_or_ai_used": true,
+  "source": "references/official-2026-format.md",
+  "description": "2026 CUMCM正式提交；完整可运行代码同时进入论文附录和支撑材料。"
+}

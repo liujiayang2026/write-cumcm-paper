@@ -31,6 +31,20 @@ COMPLETION = (
     / "references"
     / "completion-contract.md"
 )
+WORKFLOW = (
+    ROOT
+    / "src"
+    / "write-cumcm-paper"
+    / "references"
+    / "paper-writing-workflow.md"
+)
+DELIVERY_PROFILES = (
+    ROOT
+    / "src"
+    / "write-cumcm-paper"
+    / "references"
+    / "delivery-profiles.md"
+)
 
 
 class SkillContractTests(unittest.TestCase):
@@ -42,6 +56,8 @@ class SkillContractTests(unittest.TestCase):
         cls.latex_output = LATEX_OUTPUT.read_text(encoding="utf-8")
         cls.figures_tables = FIGURES_TABLES.read_text(encoding="utf-8")
         cls.completion = COMPLETION.read_text(encoding="utf-8")
+        cls.workflow = WORKFLOW.read_text(encoding="utf-8")
+        cls.delivery_profiles = DELIVERY_PROFILES.read_text(encoding="utf-8")
 
     def test_evidence_map_requires_a_validation_artifact_per_result_model(self):
         self.assertIn("one row for each result-bearing model or claim", self.skill)
@@ -84,8 +100,18 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("cannot approve its own output", self.skill)
 
     def test_cumcm_2026_keeps_complete_code_in_both_locations(self):
-        self.assertIn("complete runnable source code in both", self.skill)
+        self.assertIn("complete runnable source code in both", self.delivery_profiles)
         self.assertIn("`code_placement: \"both\"`", self.completion)
+
+    def test_review_profile_keeps_executable_code_out_of_pdf(self):
+        self.assertIn("Default to `review-paper`", self.skill)
+        self.assertIn("PDF不附可执行代码", self.delivery_profiles)
+        self.assertIn("--code-placement support", self.delivery_profiles)
+
+    def test_skill_routes_detailed_writing_steps_to_one_workflow(self):
+        self.assertIn("references/paper-writing-workflow.md", self.skill)
+        self.assertIn("先写各问结果承载正文", self.workflow)
+        self.assertIn("逐页视觉 QA", self.workflow)
 
     def test_practice_lessons_are_routed_to_references(self):
         self.assertIn("每问使用独立段落", self.writing)

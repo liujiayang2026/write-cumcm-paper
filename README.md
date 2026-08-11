@@ -1,50 +1,51 @@
 # write-cumcm-paper development repository
 
-The distributable skill lives in `src/write-cumcm-paper`. Evaluation cases,
-fixtures, generated papers, and test infrastructure stay outside that folder.
+The distributable Skill is `src/write-cumcm-paper/`. Repository development, evaluation metadata, local inputs, generated papers, and disposable runtime state have separate ownership and lifecycles.
 
-The active integration of field-tested writing lessons with the existing
-evidence and regression framework is recorded in `FUSION_PLAN.md`.
+## Repository map
 
-The repository is now ready to start controlled multi-problem-type training.
-This means the experiment environment is ready; it does **not** mean the Skill
-has completed training or met its release thresholds. See
-`SESSION_HANDOFF_TRAINING_READY.md` for the exact workflow, current evidence,
-and first training targets.
-
-The next real case will use the frozen human-modeling versus autonomous-modeling
-2x2 design in `EXPERIMENT_2X2_PLAN.md`: official-input no-Skill/with-Skill arms
-and human-model-package no-Skill/with-Skill arms.
-
-## Isolated test environment
-
-Run the setup script once:
-
-```powershell
-.\dev\setup-test-home.ps1
+```text
+src/write-cumcm-paper/   distributable Skill, scripts, references, and assets
+tests/                   deterministic unit and integration tests
+dev/                     repository-only training and evaluation tooling
+evals/                   schemas, manifests, frozen hashes, run records, scorecards
+docs/archive/            historical plans and session handoffs
+practice/                local immutable case inputs; ignored by Git
+artifacts/papers/        new audited paper releases and editable versions; ignored
+var/runs/                training, blind-grading, and verification runs; ignored
+outputs/                 legacy generated artifacts; do not add new layouts here
 ```
 
-Start a new Codex CLI session using only the isolated home:
+`test-home/`, `.tmp/`, and `tmp/` are legacy local runtime locations. New tooling must use a repository-external test home and `var/` or the system temporary directory. Never package credential-bearing test-home state with papers or evaluation artifacts.
+
+## Paper workspace
+
+Initialize a new paper with an explicit delivery profile:
 
 ```powershell
-.\dev\run-codex.ps1
+python src/write-cumcm-paper/scripts/init_paper_workspace.py `
+  <package-id> <approved-final-hash> `
+  --version v1 `
+  --profile review-paper
 ```
 
-Generated papers and evaluation results should go under `outputs` or
-`tests/results`; both are ignored by Git.
+`review-paper` is the normal drafting and review profile and keeps executable code out of the PDF. Use `cumcm-2026-submission` only for an official 2026 submission.
 
-## Training controls
-
-The training harness keeps copyrighted practice inputs and generated papers out
-of Git while committing the manifests, frozen hashes, run records, scorecards,
-failure lifecycle, and leak-safe aggregate summary.
+## Validation
 
 ```powershell
+$env:PYTHONUTF8='1'
+python -m unittest discover -s tests -v
 python dev/validate_training_records.py
-python dev/summarize_training.py
-powershell -ExecutionPolicy Bypass -File dev/run-delivery-smoke.ps1 `
-  -RunRoot outputs/benchmarks/delivery-smoke/with-skill/run-1 -AcceptOnly
+python dev/audit_workspace.py
 ```
 
-The current empty baseline is `evals/training-summary.json`. A zero-case summary
-is the expected pre-training state.
+All three checks should pass before freezing a new experiment or declaring repository cleanup complete. A frozen practice input is immutable: create a new case/hash directory and new freeze record instead of overwriting it.
+
+## Artifact policy
+
+- `artifacts/papers/**/releases/` contains only final submission files.
+- Editable sources, support material, and QA belong to the matching version directory.
+- Build products and page renders are disposable and never belong in a release directory.
+- Training and blind-grading outputs are retained only until their frozen records, scorecards, and summaries validate.
+- Cleanup starts with a read-only inventory and an explicit path list; never delete by broad age, name, or wildcard alone.

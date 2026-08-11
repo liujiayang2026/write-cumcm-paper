@@ -1,10 +1,13 @@
 # Generated paper and evaluation artifacts
 /outputs/
+/artifacts/
+/var/
 /practice/
 /test-home/
 /tests/tmp/
 /tests/results/
 /.tmp/
+/tmp/
 
 # Python caches
 __pycache__/

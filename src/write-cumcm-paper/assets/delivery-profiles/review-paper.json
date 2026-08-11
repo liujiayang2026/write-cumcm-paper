@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "profile_id": "review-paper",
+  "formal_submission": false,
+  "ruleset": "review-paper",
+  "code_placement": "support",
+  "body_page_limit": 30,
+  "pdf_code_allowed": false,
+  "support_archive_required_when_code_or_ai_used": true,
+  "description": "完整审阅论文；PDF不附可执行代码，代码仅进入支撑材料。"
+}

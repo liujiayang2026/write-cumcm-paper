@@ -1,7 +1,7 @@
 interface:
   display_name: "国赛数学建模论文"
-  short_description: "从建模材料生成可核验、可交付的 CUMCM 正式论文。"
-  default_prompt: "使用 $write-cumcm-paper 读取赛题、思路、代码、数据和结果，按任务模式生成完整正式论文并通过证据、内容、格式与视觉完成门禁。"
+  short_description: "整理建模包并生成经过完整审计的 CUMCM 论文。"
+  default_prompt: "使用 $write-cumcm-paper 按 review-paper 配置生成完整论文，并通过证据、内容、格式、视觉和独立逻辑审计。"
 
 policy:
   allow_implicit_invocation: true
