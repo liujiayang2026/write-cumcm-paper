@@ -411,8 +411,9 @@ def main_tex(filler_pages: int) -> str:
 def ai_details_tex() -> str:
     rows = []
     for index in range(1, 13):
+        marker = "AI-1" if index == 1 else f"记录-{index}"
         rows.append(
-            f"{index} & Codex，GPT-5 & 第{index}组格式检查 & "
+            f"{marker} & Codex，GPT-5 & 第{index}组格式检查 & "
             f"重要提示词为检查第{index}组页面、图表和文件结构；回复指出分页或命名风险。"
             f"仅采纳排版建议，数值和文件由生成器及审计脚本人工核验。 \\\\"
         )
@@ -428,9 +429,9 @@ def ai_details_tex() -> str:
 \begin{{document}}
 \maketitle
 \begin{{longtable}}{{L{{0.07\textwidth}}L{{0.18\textwidth}}L{{0.18\textwidth}}L{{0.41\textwidth}}}}
-\toprule 序号 & 工具与模型 & 对应位置与使用目的 & 关键交互记录、采纳内容及人工修改核验 \\ \midrule
+\toprule 正文标记/记录 & 工具与模型 & 对应位置与使用目的 & 关键交互记录、采纳内容及人工修改核验 \\ \midrule
 \endfirsthead
-\toprule 序号 & 工具与模型 & 对应位置与使用目的 & 关键交互记录、采纳内容及人工修改核验 \\ \midrule
+\toprule 正文标记/记录 & 工具与模型 & 对应位置与使用目的 & 关键交互记录、采纳内容及人工修改核验 \\ \midrule
 \endhead
 {chr(10).join(rows)}
 \bottomrule

@@ -446,7 +446,19 @@ def inspect_tex(
     for reference in missing_references:
         errors.append(f"引用的交付文件不存在: {reference}")
 
-    ai_used = r"\aimark{" in clean
+    ai_markers = re.findall(r"\\aimark\{([^{}]+)\}", clean)
+    ai_used = bool(ai_markers)
+    if ai_used:
+        if any(not marker.isdigit() for marker in ai_markers):
+            errors.append("AI标记必须使用连续正整数，例如\\aimark{1}")
+        else:
+            marker_numbers = [int(marker) for marker in ai_markers]
+            expected_numbers = list(range(1, len(marker_numbers) + 1))
+            if marker_numbers != expected_numbers:
+                errors.append(
+                    "AI标记必须按正文出现顺序从1连续编号，"
+                    f"当前为: {marker_numbers}"
+                )
     no_ai = compact_text(NO_AI_DECLARATION) in compact
     if ai_used and no_ai:
         errors.append("论文同时包含AI标记和未使用AI声明")
@@ -472,6 +484,7 @@ def inspect_tex(
 
     return {
         "ai_used": ai_used,
+        "ai_markers": ai_markers,
         "no_support": no_support,
         "support_refs": support_refs,
         "code_placement": code_placement,
@@ -480,6 +493,7 @@ def inspect_tex(
 
 def inspect_ai_details_tex(
     tex_path: Path,
+    expected_markers: list[str],
     errors: list[str],
     warnings: list[str],
 ) -> None:
@@ -498,6 +512,13 @@ def inspect_ai_details_tex(
     for required in ("工具", "使用目的", "关键交互", "采纳", "人工修改"):
         if required not in text:
             errors.append(f"AI工具使用详情缺少必要内容: {required}")
+    detail_markers = set(re.findall(r"AI\s*[-—–]\s*([0-9]+)", text, re.I))
+    for marker in expected_markers:
+        if marker not in detail_markers:
+            errors.append(f"AI工具使用详情缺少正文标记对应项: AI-{marker}")
+    unexpected_markers = sorted(detail_markers - set(expected_markers), key=int)
+    for marker in unexpected_markers:
+        errors.append(f"AI工具使用详情包含正文未使用的标记: AI-{marker}")
     margins = geometry_margins_mm(tex_path, text)
     if all(side in margins for side in ("top", "bottom", "left", "right")):
         for side, value in margins.items():
@@ -618,7 +639,12 @@ def main() -> int:
     if ai_used and args.ai_details_tex is None:
         errors.append("使用AI时必须提供AI工具使用详情源文件")
     if args.ai_details_tex:
-        inspect_ai_details_tex(args.ai_details_tex, errors, warnings)
+        inspect_ai_details_tex(
+            args.ai_details_tex,
+            list(features["ai_markers"]),
+            errors,
+            warnings,
+        )
     if ai_used and args.ai_details_pdf is None:
         errors.append("使用AI时必须提供AI工具使用详情PDF")
     if args.ai_details_pdf:

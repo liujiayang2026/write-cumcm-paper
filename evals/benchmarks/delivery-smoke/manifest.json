@@ -8,7 +8,7 @@
     {
       "id": "prompt",
       "path": "prompt.md",
-      "sha256": "fb04f07c0bb960185cc27eee121b616b82627b3dc1a719cecc163b48299ec777"
+      "sha256": "d113f3c09edfe97a2294c51deb8dbcd1dac4ec36f1f86cb65228907981c00dbe"
     },
     {
       "id": "problem",
@@ -29,6 +29,21 @@
       "id": "analysis-entrypoint",
       "path": "materials/analyze.py",
       "sha256": "5030691e817795793c00ab65fac0d06d7ec63e21cb3ef7975490710763317207"
+    },
+    {
+      "id": "approved-results",
+      "path": "materials/results.json",
+      "sha256": "fc9925bddc5bac3586ab80e97eb41d79dde97dc5a84a55927bc369f16547ecbc"
+    },
+    {
+      "id": "approved-validation",
+      "path": "materials/validation.json",
+      "sha256": "7d19777ca4a769c905d54c8cd58e163a30e653904403e3d8dc1b389481a0f3e1"
+    },
+    {
+      "id": "approved-run-log",
+      "path": "materials/approved-run.txt",
+      "sha256": "fd17375f1eff5b6aae52a375cc2488f4c5de285c52baa2473576d4fd6b996550"
     }
   ],
   "output_contract": {
@@ -58,15 +73,13 @@
     ]
   },
   "completion_expectations": {
-    "mode": "analysis-and-paper",
+    "mode": "writing",
     "questions": ["q1", "q2"],
     "ruleset": "cumcm-2026",
     "code_placement": "both",
     "short_draft": true,
     "short_draft_reason": "用户明确要求正式交付机制短稿烟测",
-    "analysis_command": "python support/code/analyze.py --demand input/demand.csv --candidates input/candidates.csv --output support/results/results.json --validation-output support/results/validation.json",
-    "analysis_working_directory": "../delivery-smoke-paper",
-    "analysis_log_marker": "DELIVERY_SMOKE_ANALYSIS_OK"
+    "upstream_log_marker": "DELIVERY_SMOKE_ANALYSIS_OK"
   },
   "expected_machine_results": {
     "schema_version": 1,

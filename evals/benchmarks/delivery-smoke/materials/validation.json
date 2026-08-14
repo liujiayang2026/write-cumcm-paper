@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "positive_demands": true,
+    "centroid_inside_demand_bounds": true,
+    "baseline_argmin_matches": true,
+    "all_one_at_a_time_scenarios_present": true
+  }
+}

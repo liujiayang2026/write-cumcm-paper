@@ -38,6 +38,9 @@ BUILD_SUFFIXES = {
     ".xdv",
 }
 OUTPUT_PATH_RE = re.compile(r"outputs/[A-Za-z0-9_./-]+")
+PRESERVED_LEGACY_OUTPUTS = (
+    Path("outputs/papers/training-05-yellow-river"),
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -46,7 +49,18 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def inventory(directory: Path) -> dict[str, int | float]:
+def is_junction(path: Path) -> bool:
+    check = getattr(path, "is_junction", None)
+    return bool(check and check())
+
+
+def inventory(directory: Path) -> dict[str, int | float | str]:
+    if is_junction(directory):
+        return {
+            "files": 0,
+            "size_mb": 0.0,
+            "external_path": str(directory.resolve()),
+        }
     files = [path for path in directory.rglob("*") if path.is_file()]
     total = sum(path.stat().st_size for path in files)
     return {"files": len(files), "size_mb": round(total / 1024 / 1024, 2)}
@@ -86,6 +100,14 @@ def main() -> int:
         if (ROOT / "outputs").is_dir()
         else []
     )
+    unexpected_output_files = [
+        path
+        for path in output_files
+        if not any(
+            path.is_relative_to(ROOT / preserved)
+            for preserved in PRESERVED_LEGACY_OUTPUTS
+        )
+    ]
     extensions = Counter(path.suffix.lower() or "(none)" for path in output_files)
     rendered = [
         path
@@ -133,18 +155,19 @@ def main() -> int:
             "build_product_mb": round(
                 sum(path.stat().st_size for path in build_products) / 1024 / 1024, 2
             ),
+            "unexpected_legacy_files": len(unexpected_output_files),
         },
         "skill_source_cache_files": len(pycache),
         "warnings": [],
     }
     warnings = report["warnings"]
-    if (ROOT / "test-home").is_dir():
+    if (ROOT / "test-home").is_dir() and not is_junction(ROOT / "test-home"):
         warnings.append("test-home exists inside the repository tree")
-    if rendered:
+    if unreferenced_rendered:
         warnings.append("disposable rendered pages remain under outputs")
     if pycache:
         warnings.append("Python cache files remain inside the distributable Skill")
-    if (ROOT / "outputs").is_dir():
+    if unexpected_output_files:
         warnings.append("legacy outputs exists; new paper artifacts belong under artifacts/papers")
 
     if args.json:
@@ -152,7 +175,15 @@ def main() -> int:
     else:
         print("Workspace inventory")
         for name, values in roots.items():
-            print(f"{name:12} {values['files']:6} files {values['size_mb']:9.2f} MiB")
+            external = (
+                f" -> {values['external_path']}"
+                if "external_path" in values
+                else ""
+            )
+            print(
+                f"{name:12} {values['files']:6} files "
+                f"{values['size_mb']:9.2f} MiB{external}"
+            )
         print(f"git changes: {len(report['git_status'])}")
         print(
             "rendered pages: "

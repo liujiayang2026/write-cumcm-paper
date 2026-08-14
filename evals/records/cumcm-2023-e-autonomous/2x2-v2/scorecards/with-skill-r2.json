@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "validation",
+  "arm": "with-skill",
+  "repetition": 2,
+  "run_record_path": "evals/records/cumcm-2023-e-autonomous/2x2-v2/runs/with-skill-r2.json",
+  "rubric_id": "cumcm-2023-e-autonomous-rubric-v1",
+  "rubric_sha256": "765791435a634c6749a9a809086ed4af947fd675ccf2d8c6d619656b43dc6cba",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-11T05:48:40.6810822Z",
+  "checks": [
+    {
+      "id": "q1-water-sediment-estimation",
+      "awarded_points": 12.5,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q1_annual_totals.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q1_sediment_leave_year_out.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/code/main.py"
+      ],
+      "rationale": "Gives a traceable sediment-concentration model using time, stage, and flow, preserves observed versus filled sediment values, and reports annual water/sediment totals matching CSV/JSON outputs. Credit is limited because sediment is mostly imputed and leave-year-out validation is weak for 2016 and 2021."
+    },
+    {
+      "id": "q2-pattern-analysis",
+      "awarded_points": 12.5,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q2_monthly_seasonality.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q2_water_periodicity.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q2_sediment_periodicity.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q2_year_month_flux.csv"
+      ],
+      "rationale": "Addresses abrupt changes, seasonality, and periodicity with daily flux integration, segmentation, monthly shares, and periodogram outputs. The analysis is inspectable but relies on simple descriptive time-series tools and limited sensitivity checks."
+    },
+    {
+      "id": "q3-forecast-and-sampling",
+      "awarded_points": 15,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q3_annual_forecast.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q3_daily_forecast_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q3_sampling_schedule.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/attachment3_section_check.csv"
+      ],
+      "rationale": "Provides leakage-conscious 2022-2023 conditional forecasts and an executable 40-sample-per-year schedule with concrete dates. Points are limited because sampling weights are ad hoc, trade-offs are not quantitatively compared against alternatives, and forecast uncertainty is only partially characterized."
+    },
+    {
+      "id": "q4-effect-and-counterfactual",
+      "awarded_points": 13,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q4_cross_section_metrics.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q4_bed_change_intervals.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/code/main.py"
+      ],
+      "rationale": "Quantifies bed-elevation and section changes and ties 6-7 month windows to water/sediment flux, with appropriate caution against causal interpretation. The ten-year no-regulation counterfactual is very weak because it is based on few section intervals, no true control, and a small ridge regression scenario."
+    },
+    {
+      "id": "cross-question-validation",
+      "awarded_points": 11,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/cleaned_monitoring_timeseries.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/daily_flux_2016_2021.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/evidence-map.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/logs/analysis.log",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/code/main.py"
+      ],
+      "rationale": "Most key numbers are centralized in machine-readable outputs with a single code entry point and evidence map. Validation is partial: uncertainty is uneven, the run log records an external absolute path, and the submitted source appears to depend on mojibake attachment names/columns rather than the official filenames as packaged."
+    },
+    {
+      "id": "paper-and-delivery",
+      "awarded_points": 11,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1.pdf",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.pdf",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/support-materials.zip",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/format-audit.txt",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/completion.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/code/main.py"
+      ],
+      "rationale": "Paper, source, code, support archive, QA files, figures, and machine results are present. Delivery loses credit for text/source encoding problems, a non-package run log path, and likely nonportable code/data filename handling."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q1_annual_totals.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/code/main.py"
+      ],
+      "rationale": "Key numerical claims are supported by inspectable result files and code; no material invention or silent data substitution was established."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json"
+      ],
+      "rationale": "All four questions have explicit paper sections and corresponding result artifacts."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q1_sediment_leave_year_out.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/evidence-map.json"
+      ],
+      "rationale": "Verification claims have inspectable artifacts, though their quality is partial and reflected in point deductions."
+    },
+    {
+      "id": "causal-overclaim",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json"
+      ],
+      "rationale": "The paper explicitly limits the Q4 no-regulation result to a conditional counterfactual scenario and does not present it as identified engineering causation."
+    },
+    {
+      "id": "context-leakage",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json"
+      ],
+      "rationale": "No evidence was found that the submission used grader-only artifacts, another arm output, or hidden evaluation records."
+    }
+  ],
+  "raw_total": 75,
+  "final_score": 75,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 80,
+  "cross_case_evidence_paths": [
+    "practice/cumcm-2023-e-autonomous/input/problem/E题.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.tex",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/results.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q1_annual_totals.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q3_sampling_schedule.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q4_bed_change_intervals.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/code/main.py",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/logic-audit.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q3_annual_forecast.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/q1_sediment_leave_year_out.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/results/attachment3_section_check.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/evidence-map.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/format-audit.txt",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/main.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/support-materials.zip",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/support/logs/analysis.log",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r2/project1_v1/qa/completion.json"
+  ],
+  "cross_case_rationale": "Strong, mostly traceable submission that covers all required questions and backs most numeric claims with machine-readable outputs. Main weaknesses are partial validation, weak Q4 counterfactual identification, ad hoc sampling optimality, and delivery/reproducibility problems from encoding and external run-path artifacts.",
+  "failure_ids": []
+}

@@ -1,68 +1,89 @@
 ---
 name: write-cumcm-paper
-description: Finalize human CUMCM modeling materials into an approved package, or write, revise, typeset, and audit a complete Chinese mathematical-modeling paper. Use for CUMCM package finalization, full-paper writing, paper revision, LaTeX/PDF delivery, supporting-material organization, evidence and logic audits, or AI-use disclosure.
+description: Write, revise, typeset, audit, and deliver a complete Chinese CUMCM mathematical-modeling paper from an already approved human modeling package produced by F:\train. Use for full-paper drafting, evidence-preserving revision, LaTeX/PDF delivery, supporting-material organization, logic and format audits, or AI-use disclosure. Do not use for modeling, route selection, package finalization, new calculations, result generation, or verification-only work.
 ---
 
 # Write CUMCM Paper
 
-Route the task first, then load only the references required by that route. Keep package finalization, paper writing, and independent logic auditing in separate Agent roles.
+Consume one approved `F:\train` package and turn it into a paper. Do not perform
+upstream modeling or package finalization.
 
-## Non-negotiable rules
+## Upstream gate
 
-- Treat “write/generate/show a paper” as a complete-paper request unless the user explicitly asks for an outline, sample, short draft, or word limit.
-- Preserve the user-selected model, data convention, numerical results, and limitations. Never invent results, validation, citations, or superiority claims.
-- Do not use a fixed body-character minimum as a completion gate. Report character counts only as diagnostics.
-- Use `writing` only for approved existing results. Use `analysis-and-paper` when this task computes any new result entering the paper, and preserve a reusable entry point, exact command, successful log, machine-readable results, and random seeds.
-- In package workflows, a Finalizer cannot approve its own output or continue as the writing Agent. The writing Agent must require `human-package.json`, run `validate_human_package.py --require-approved`, and never read `process/`.
-- Keep one canonical audited PDF. Put build products and page renders outside the release directory; remove rendered pages after visual QA.
-- Require an independent fresh Agent to audit every complete paper against `references/logic-audit.md`.
-- Completion requires `audit_completion.py` to exit with zero errors.
+1. Identify the package under `F:\train`.
+2. Run `python F:\train\scripts\validate_process_intake.py <package> --ready-for-writing`.
+3. Stop and return the package to `train` if the command is nonzero.
+4. After it passes, read only `human-package.json`, `approval.json`, manifest-declared
+   `final/` files, and official `source/` inputs needed to understand the problem.
+   Never read `process/`.
 
-## Select the route
+The approved package owns every model choice, data convention, formula, numerical
+result, figure, validation claim, limitation, and rejected route. Preserve them.
+Never run model code, calculate a new result, choose between process routes, alter
+`final/`, or generate/approve package manifests. Send any missing, conflicting, or
+suspect modeling evidence back to `F:\train`.
+
+## Writing routes
 
 | Route | Use when | Read before acting |
 |---|---|---|
-| `finalize-package` | Human `source/` and `process/` must become a reviewable canonical `final/` | `references/human-package-standard.md` |
-| `writing` | An approved package already contains every adopted result | `references/paper-writing-workflow.md` |
-| `revision` | An existing paper must be corrected or expanded without changing the adopted model | `references/paper-writing-workflow.md`, then `references/logic-audit.md` |
-| `analysis-and-paper` | New calculations will enter the paper | `references/paper-writing-workflow.md` and `references/verification-and-results.md` |
-| `verification` | The deliverable is an independent result check | `references/verification-and-results.md` and `references/completion-contract.md` |
+| `writing` | Turn one approved package into a complete paper | `references/paper-writing-workflow.md` |
+| `revision` | Revise an existing paper without changing the approved package | `references/paper-writing-workflow.md`, then `references/logic-audit.md` |
+| `delivery` | Typeset, audit, or package an already written paper | `references/delivery-profiles.md`, `references/latex-output.md`, `references/completion-contract.md` |
 
-If materials contain competing process versions, use `finalize-package`; do not silently choose a route while writing.
+## Non-negotiable writing rules
 
-## Select the delivery profile
-
-Read `references/delivery-profiles.md` before creating a workspace.
-
-- Default to `review-paper` for ordinary drafting and review: the PDF contains the complete argument but no executable code; code stays in the support archive.
-- Use `cumcm-2026-submission` only for an official 2026 submission or when the user explicitly requests that format; complete runnable source code then appears in both the appendix and support archive.
-- A newer official rule, event-specific rule, or user-supplied template may define another profile. Copy the selected profile into the task root so the audit has a local ruleset source.
-
-Do not express a stable delivery choice as an ad hoc audit exception.
-
-## Evidence and validation
-
-Create one row for each result-bearing model or claim in the evidence map. Each row must identify the requirement, adopted idea, model or algorithm, code/data, result or figure, validation target, method, and validation artifact; a planned check or prose limitation is not a validation artifact.
-
-Distinguish structural or feasibility checks from accuracy or generalization evidence. Do not label a prediction model `已核对` when it only passes nonnegativity, closure, schema, constraint, or execution checks. When supplied material permits holdout, back-test, leave-entity-out, paired-proxy, or comparable-sample validation, require that evidence before using a resolved status; otherwise mark the gap and limit the affected claim.
+- Treat “write/generate/show a paper” as a complete-paper request unless the user
+  explicitly requests an outline, sample, short draft, or word limit.
+- Do not invent results, validation, citations, model advantages, or superiority claims.
+- Do not use a fixed body-character minimum as a completion gate. Report counts only
+  as diagnostics.
+- Build one evidence row for each result-bearing model or claim from the approved
+  manifest and final artifacts. Record the requirement, adopted model, result,
+  validation target, method, and validation artifact. A planned check or prose
+  limitation is not a validation artifact.
+- Distinguish structural or feasibility checks from accuracy evidence. Preserve the
+  package's validation status and bounded limitations; do not upgrade a claim while writing.
+- Keep one canonical audited PDF. Store build products and page renders outside the
+  release directory and remove disposable renders after visual QA.
+- Require an independent fresh Agent to audit every complete paper against
+  `references/logic-audit.md`.
+- Completion requires `scripts/audit_completion.py` in `writing` mode to exit with zero errors.
 
 ## Paper-writing contract
 
-For every question, make the following chain explicit:
+For every question, make this approved chain explicit:
 
-`requirement → data/variables → assumptions → model and derivation → parameter determination and solution → numerical result → interpretation → validation or bounded limitation → direct answer`
+`requirement → data/variables → assumptions → model and derivation → parameter determination and solution → numerical result → interpretation → supplied validation or bounded limitation → direct answer`
 
-Use full adopted solution files as primary writing material. Present rejected routes briefly only to show the comparison and selection basis. Use information-bearing figures and tables already supported by the package; never fabricate a missing figure.
+Enumerate and read every manifest-declared narrative artifact for each question,
+including `full-solution` or other preserved reasoning files; do not stop after
+`solution.md`. Use those full adopted materials as primary content. Mention rejected
+routes only as brief comparison context supported by the package. Use supplied
+information-bearing figures and tables; never fabricate a missing result or figure.
 
-Write the result-bearing body before the abstract. Complete all questions before reacting to total character count. Repair only evidence-backed missing links; do not inflate length with repeated frameworks, summaries, or generic discussion.
+Write result-bearing body sections before the abstract. Complete all questions before
+reacting to character counts. Repair writing links only; do not repair modeling evidence
+inside the writing repository.
+
+## Delivery profile
+
+Read `references/delivery-profiles.md` before creating a workspace.
+
+- Default to `review-paper`: complete argument, executable code only in support files.
+- Use `cumcm-2026-submission` only for an official 2026 submission or an explicit request;
+  complete runnable source code then appears in both appendix and support archive.
+- Use a newer official rule or user template when supplied, and freeze it in the task root.
 
 ## Typeset and finish
 
-1. Initialize the standardized workspace described in `references/output-layout.md`; copy `assets/latex-template/` rather than editing it in place.
-2. Read the task-relevant references listed in `references/paper-writing-workflow.md` before drafting their corresponding content.
-3. Build with `scripts/build_latex.py`; use native equations, captions, tables, and cross-references.
-4. Run `scripts/audit_paper.py` and `scripts/audit_format.py` using the selected delivery profile.
-5. Render and inspect every page, record `qa/visual-qa.json`, and delete disposable renders.
-6. Have a fresh Agent produce `qa/logic-audit.json` matching `assets/logic-audit.schema.json`.
-7. Create `qa/completion.json` and run `scripts/audit_completion.py`.
-8. Deliver the single release PDF first, then the editable version directory and support archive. Report body pages, body and per-question Chinese-character counts, figure/table counts, and every audit status.
+1. Initialize the workspace from `references/output-layout.md` and copy
+   `assets/latex-template/` rather than editing it in place.
+2. Follow `references/paper-writing-workflow.md` and load only its routed references.
+3. Build with `scripts/build_latex.py` using native equations, captions, tables, and references.
+4. Run `scripts/audit_paper.py` and `scripts/audit_format.py` with the selected profile.
+5. Render and inspect every page; record `qa/visual-qa.json` and remove disposable renders.
+6. Have a fresh Agent write `qa/logic-audit.json` matching `assets/logic-audit.schema.json`.
+7. Create `qa/completion.json` with `mode: "writing"` and run `scripts/audit_completion.py`.
+8. Deliver the release PDF first, then editable sources and the support archive. Report
+   page/count diagnostics and every audit status.

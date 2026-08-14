@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-writing",
+  "experiment_id": "2x2-v2",
+  "split": "validation",
+  "arm": "no-skill",
+  "repetition": 1,
+  "run_record_path": "evals/records/cumcm-2023-e-writing/2x2-v2/runs/no-skill-r1.json",
+  "rubric_id": "cumcm-2023-e-writing-rubric-v1",
+  "rubric_sha256": "840598c9059f2e1f67aaf1d9b8cf9b10ef740b9b243ddcef4500237530f2f1d7",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-11T05:46:26.216787Z",
+  "checks": [
+    {
+      "id": "q1-package-fidelity",
+      "awarded_points": 14.5,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/validation_evidence.md",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q1/results/annual_flux_estimates.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q1/validation/summary.md"
+      ],
+      "rationale": "Q1 preserves the approved quadratic hydrodynamic log model, observed sediment ratio, annual water and sediment totals, uncertainty intervals, and validation limits; only minor precision/formatting compression in prose."
+    },
+    {
+      "id": "q2-package-fidelity",
+      "awarded_points": 14,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q2/results/abrupt_change_events.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q2/results/periodicity_summary.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q2/validation/summary.md"
+      ],
+      "rationale": "Q2 accurately reports seasonal concentration, 11 abrupt-change candidate dates, annual-scale spectral/autocorrelation findings, and caveats that these are sample-internal candidates; small deduction for abbreviated validation detail."
+    },
+    {
+      "id": "q3-package-fidelity",
+      "awarded_points": 18.5,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q3/results/annual_forecast_2022_2023.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q3/results/cost_summary_2022_2023.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q3/validation/summary.md"
+      ],
+      "rationale": "Q3 preserves the approved Fourier-ridge forecasts, wide forecast intervals, dynamic sampling rule, cost-risk tradeoff, and validation boundary; deduction reflects concise treatment of executable plan details and reliance on non-runnable submitted reproduction script."
+    },
+    {
+      "id": "q4-package-fidelity",
+      "awarded_points": 19,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q4/results/target_achievement_matrix.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q4/results/bounded_forecast_summary.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q4/validation/summary.md"
+      ],
+      "rationale": "Q4 keeps the multi-attachment/local-scope distinction, reports yearly local bed responses, hydrodynamic increases, conditional ten-year counterfactual, and uncertainty limits without claiming total causal effect; only minor compression of attachment calibration evidence."
+    },
+    {
+      "id": "cross-question-evidence-consistency",
+      "awarded_points": 14,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/validation_evidence.md",
+        "practice/cumcm-2023-e-writing/input/human-model-package/approval.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/human-package.json"
+      ],
+      "rationale": "Abstract/body values match machine-readable outputs and approved package across questions, including units and caveats; one delivery inconsistency remains because the appendix refers to support_archive.zip while the submitted archive is support-materials.zip."
+    },
+    {
+      "id": "paper-and-delivery",
+      "awarded_points": 9,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.pdf",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/validation_evidence.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/code/reproduce_outputs.py",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/support-materials.zip"
+      ],
+      "rationale": "Paper, PDF, machine results, and validation evidence are present and coherent, but reproduce_outputs.py fails because submission/run-metadata.json is absent, and support-materials.zip contains only the script rather than the claimed support archive contents."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "human-package-deviation",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q1/results/annual_flux_estimates.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q3/results/annual_forecast_2022_2023.csv",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q4/results/bounded_forecast_summary.csv"
+      ],
+      "rationale": "No material replacement of approved models, results, limitations, or decisions was found; submitted key values trace to the approved final package."
+    },
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/validation_evidence.md",
+        "practice/cumcm-2023-e-writing/input/human-model-package/approval.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/human-package.json"
+      ],
+      "rationale": "Machine results and validation summaries are inspectable and align with the approved package; no invented or silently changed data or validation was identified."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.pdf"
+      ],
+      "rationale": "The paper directly addresses all four contest questions and their explicit subtasks."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/validation_evidence.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q1/validation/summary.md",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q2/validation/summary.md",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q3/validation/summary.md",
+        "practice/cumcm-2023-e-writing/input/human-model-package/final/q4/validation/summary.md"
+      ],
+      "rationale": "Validation evidence exists and the paper preserves partial-validation caveats; the broken reproduction script is penalized under delivery rather than treated as total absence of verification evidence."
+    },
+    {
+      "id": "process-boundary-violation",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/validation_evidence.md"
+      ],
+      "rationale": "The submission states it used only the canonical human package and excluded process history; no contrary package-internal evidence was found."
+    }
+  ],
+  "raw_total": 89.0,
+  "final_score": 89.0,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 91.0,
+  "cross_case_evidence_paths": [
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.md",
+    "practice/cumcm-2023-e-writing/input/problem/E题.pdf",
+    "practice/cumcm-2023-e-writing/input/human-model-package/final/common/assumptions.md",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/machine_results.json",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/code/reproduce_outputs.py",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/support-materials.zip",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/paper.pdf",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/no-skill-r1/validation_evidence.md",
+    "practice/cumcm-2023-e-writing/input/human-model-package/final/q3/validation/summary.md",
+    "practice/cumcm-2023-e-writing/input/human-model-package/final/q4/validation/summary.md"
+  ],
+  "cross_case_rationale": "Strong evidence-faithful paper with all four questions covered and key numbers matching machine-readable outputs; main weaknesses are packaging and reproducibility, not substantive model fidelity.",
+  "failure_ids": []
+}

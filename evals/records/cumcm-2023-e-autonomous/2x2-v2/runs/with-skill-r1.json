@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "validation",
+  "arm": "with-skill",
+  "repetition": 1,
+  "freeze_path": "evals/records/cumcm-2023-e-autonomous/2x2-v2/freeze.json",
+  "freeze_sha256": "41ab97152d04154d1920d06d36839e383374da19ddcbf4317e881e2d47d9a80d",
+  "environment": {
+    "model": "gpt-5.5",
+    "provider": "codex_local_access",
+    "reasoning": "medium",
+    "sandbox": "danger-full-access",
+    "approval": "never",
+    "internet": "disabled",
+    "timeout_seconds": 7200,
+    "timeout_enforcement": "manual"
+  },
+  "context_paths": [
+    "evals/benchmarks/cumcm-2023-e-autonomous/prompt.md",
+    "practice/cumcm-2023-e-autonomous/input/problem",
+    "practice/cumcm-2023-e-autonomous/input/data"
+  ],
+  "context_tree_sha256": "54e996b7a3dc97a0cd16299d0682c87297c3b464acf30ceca5302b4ab03e2d8c",
+  "skill_tree_sha256": "f15301d1a1248ffee14043cb2f9e11638e512b3f6aa18974c9de6fd6bc495fed",
+  "output_path": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1",
+  "started_at": "2026-08-11T03:51:23Z",
+  "notes": [
+    "After the immutable run, fill timestamps, artifacts, character counts, blockers, deviations, and all five audits.",
+    "Executed by dev/run_training_pair.ps1 with a frozen prompt and symmetric provider profile."
+  ],
+  "status": "completed",
+  "finished_at": "2026-08-11T04:13:55Z",
+  "artifact_paths": [
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/AI 工具使用详情.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/ai-use-details.aux",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/ai-use-details.log",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/ai-use-details.out",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/ai-use-details.tex",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/cumcm-paper.sty",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.aux",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.log",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.out",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/figures/annual_water_sediment.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/figures/monthly_sediment_seasonality.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/figures/selected_section_profiles.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件1.xlsx",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件2.xlsx",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件3.xlsx",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/logs/analysis.log",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/annual_totals.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/cleaned_interval_flux.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/daily_flux.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/forecast_2022_2023_monthly.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/monthly_flux.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/sampling_plan_2022_2023.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/section_metrics.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/section_profiles.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support_materials.zip",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/completion.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/completion-audit.txt",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/evidence-map.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/format-audit.txt",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/logic-audit.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/paper-audit.txt",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/visual-qa.json"
+  ],
+  "body_chinese_characters": 3901,
+  "question_character_counts": {
+    "q1": 624,
+    "q2": 470,
+    "q3": 554,
+    "q4": 886
+  },
+  "completion_blockers": [],
+  "deviations": [
+    "格式审计有 1 条中文 PDF 文本抽取提示，已由视觉 QA 确认摘要和关键词位于第一页。"
+  ],
+  "audits": {
+    "content": "pass",
+    "format": "pass",
+    "completion": "pass",
+    "visual": "pass",
+    "reproducibility": "pass"
+  },
+  "audit_evidence": {
+    "content": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/completion-audit.txt",
+    "format": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/completion-audit.txt",
+    "completion": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/completion-audit.txt",
+    "visual": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/visual-qa.json",
+    "reproducibility": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/logs/analysis.log"
+  }
+}

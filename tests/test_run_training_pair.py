@@ -471,8 +471,9 @@ print("Reading additional input from stdin...", file=sys.stderr)
     def test_runner_contains_no_process_termination_command(self) -> None:
         source = RUNNER.read_text(encoding="utf-8")
         self.assertNotRegex(source, r"(?i)\b(?:stop-process|taskkill)\b")
-        self.assertIn('"test-home\\training\\no-skill"', source)
-        self.assertIn('"test-home\\training\\with-skill"', source)
+        self.assertIn('"training\\no-skill"', source)
+        self.assertIn('"training\\with-skill"', source)
+        self.assertIn("CUMCM_TEST_HOME", source)
         self.assertIn("must not contain one another", source)
 
 
@@ -495,6 +496,8 @@ class TrainingHomeSetupTests(unittest.TestCase):
                 "Bypass",
                 "-File",
                 str(dev / HOME_SETUP.name),
+                "-TestHome",
+                str(repo / "test-home"),
             ]
             first = subprocess.run(
                 command, cwd=repo, check=False, capture_output=True, text=True

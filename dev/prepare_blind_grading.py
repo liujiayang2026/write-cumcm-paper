@@ -61,7 +61,14 @@ def scrub_text(text: str, source: Path, repo: Path) -> str:
 
 def copy_submission(source: Path, destination: Path, repo: Path) -> None:
     for path in source.rglob("*"):
-        if not path.is_file() or path.name in EXCLUDED_NAMES:
+        lower_name = path.name.casefold()
+        if (
+            not path.is_file()
+            or path.name in EXCLUDED_NAMES
+            or path.suffix.casefold() == ".zip"
+            or "ai-use-details" in lower_name
+            or lower_name.startswith("ai ")
+        ):
             continue
         relative = path.relative_to(source)
         target = destination / relative

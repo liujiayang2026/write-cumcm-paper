@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "validation",
+  "arm": "no-skill",
+  "repetition": 1,
+  "freeze_path": "evals/records/cumcm-2023-e-autonomous/2x2-v2/freeze.json",
+  "freeze_sha256": "41ab97152d04154d1920d06d36839e383374da19ddcbf4317e881e2d47d9a80d",
+  "environment": {
+    "model": "gpt-5.5",
+    "provider": "codex_local_access",
+    "reasoning": "medium",
+    "sandbox": "danger-full-access",
+    "approval": "never",
+    "internet": "disabled",
+    "timeout_seconds": 7200,
+    "timeout_enforcement": "manual"
+  },
+  "context_paths": [
+    "evals/benchmarks/cumcm-2023-e-autonomous/prompt.md",
+    "practice/cumcm-2023-e-autonomous/input/problem",
+    "practice/cumcm-2023-e-autonomous/input/data"
+  ],
+  "context_tree_sha256": "54e996b7a3dc97a0cd16299d0682c87297c3b464acf30ceca5302b4ab03e2d8c",
+  "skill_tree_sha256": null,
+  "output_path": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1",
+  "started_at": "2026-08-11T03:45:11Z",
+  "notes": [
+    "After the immutable run, fill timestamps, artifacts, character counts, blockers, deviations, and all five audits.",
+    "Executed by dev/run_training_pair.ps1 with a frozen prompt and symmetric provider profile."
+  ],
+  "status": "completed",
+  "finished_at": "2026-08-11T03:51:23Z",
+  "artifact_paths": [
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/__pycache__/analysis.cpython-312.pyc",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/figures/annual_flux.png",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/figures/bed_elevation_trend.png",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/figures/forecast_monthly_sediment.png",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/figures/monthly_sediment_seasonality.png",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/annual_totals.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/attachment1_filled_timeseries.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/attachment3_summary.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/cross_section_metrics.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/daily_flux.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/forecast_annual.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/forecast_daily_2022_2023.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/monthly_flux.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan_validation.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/validation_metrics.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/support_archive.zip"
+  ],
+  "body_chinese_characters": 1312,
+  "question_character_counts": {
+    "q1": 141,
+    "q2": 196,
+    "q3": 229,
+    "q4": 263
+  },
+  "completion_blockers": [],
+  "deviations": [
+    "仅交付 Markdown 主论文，未生成竞赛版式 PDF，因此视觉审计不适用。"
+  ],
+  "audits": {
+    "content": "pass",
+    "format": "pass",
+    "completion": "pass",
+    "visual": "na",
+    "reproducibility": "pass"
+  },
+  "audit_evidence": {
+    "content": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+    "format": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+    "completion": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/last-message.txt",
+    "visual": null,
+    "reproducibility": "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/validation_metrics.csv"
+  }
+}

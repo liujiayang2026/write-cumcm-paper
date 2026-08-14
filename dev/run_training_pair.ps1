@@ -31,6 +31,12 @@ $ErrorActionPreference = "Stop"
 $script:Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $script:RepoRoot = [System.IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $script:RepoPrefix = $script:RepoRoot.TrimEnd("\", "/") + [System.IO.Path]::DirectorySeparatorChar
+$script:DefaultTestHome = if ([string]::IsNullOrWhiteSpace($env:CUMCM_TEST_HOME)) {
+    $runtimeRoot = Join-Path (Split-Path -Parent $script:RepoRoot) ((Split-Path -Leaf $script:RepoRoot) + "-runtime")
+    [System.IO.Path]::GetFullPath((Join-Path $runtimeRoot "test-home"))
+} else {
+    [System.IO.Path]::GetFullPath($env:CUMCM_TEST_HOME)
+}
 
 function Get-UtcTimestamp {
     return [DateTime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")
@@ -167,7 +173,7 @@ function Resolve-HomePath {
     )
 
     if ([string]::IsNullOrWhiteSpace($Value)) {
-        $Value = Join-Path $script:RepoRoot $DefaultRelative
+        $Value = Join-Path $script:DefaultTestHome $DefaultRelative
     } elseif (-not [System.IO.Path]::IsPathRooted($Value)) {
         $Value = Join-Path $script:RepoRoot $Value
     }
@@ -512,8 +518,8 @@ function Invoke-TrainingArm {
     }
 }
 
-$NoSkillHome = Resolve-HomePath $NoSkillHome "test-home\training\no-skill"
-$WithSkillHome = Resolve-HomePath $WithSkillHome "test-home\training\with-skill"
+$NoSkillHome = Resolve-HomePath $NoSkillHome "training\no-skill"
+$WithSkillHome = Resolve-HomePath $WithSkillHome "training\with-skill"
 if ($NoSkillHome.Equals($WithSkillHome, [StringComparison]::OrdinalIgnoreCase)) {
     throw "No-skill and with-skill CODEX_HOME paths must be different."
 }

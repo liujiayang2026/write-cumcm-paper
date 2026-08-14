@@ -30,7 +30,7 @@ def complete_tex(
     uses_program = appendix_code or support_code
     ai_abstract = r"\aimark{1}" if ai_used else ""
     ai_reference = (
-        r"\bibitem{ai} Codex, GPT-5, OpenAI, 2026-07-10."
+        r"\item[]\textbf{AI工具使用说明：}Codex, GPT-5, OpenAI, 2026-07-10."
         if ai_used
         else ""
     )
@@ -73,7 +73,7 @@ VALID_AI_TEX = r"""
 \usepackage[a4paper,margin=25mm]{geometry}
 \title{AI 工具使用详情}
 \author{}
-工具与模型；对应位置与使用目的；关键交互记录；采纳内容；人工修改与核验。
+AI-1；工具与模型；对应位置与使用目的；关键交互记录；采纳内容；人工修改与核验。
 """
 
 
@@ -204,7 +204,7 @@ class FormatAuditTests(unittest.TestCase):
 
     def test_ai_tool_must_be_listed_in_references(self) -> None:
         tex = complete_tex(ai_used=True).replace(
-            r"\bibitem{ai} Codex, GPT-5, OpenAI, 2026-07-10.",
+            r"\item[]\textbf{AI工具使用说明：}Codex, GPT-5, OpenAI, 2026-07-10.",
             "",
         )
         result = self.run_audit(
@@ -371,6 +371,31 @@ class FormatAuditTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 1)
         self.assertIn("仍含模板占位内容", result.stdout)
+
+    def test_ai_markers_must_be_continuous(self) -> None:
+        tex = complete_tex(ai_used=True).replace(r"\aimark{1}", r"\aimark{2}")
+        result = self.run_audit(
+            tex,
+            ai_tex_content=VALID_AI_TEX.replace("AI-1", "AI-2"),
+            ai_pdf_name="AI 工具使用详情.pdf",
+            archive_name="support.zip",
+            archive_members=["AI 工具使用详情.pdf"],
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("必须按正文出现顺序从1连续编号", result.stdout)
+
+    def test_ai_details_must_map_every_body_marker(self) -> None:
+        tex = complete_tex(ai_used=True)
+        result = self.run_audit(
+            tex,
+            ai_tex_content=VALID_AI_TEX.replace("AI-1", "AI-2"),
+            ai_pdf_name="AI 工具使用详情.pdf",
+            archive_name="support.zip",
+            archive_members=["AI 工具使用详情.pdf"],
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("缺少正文标记对应项: AI-1", result.stdout)
+        self.assertIn("包含正文未使用的标记: AI-2", result.stdout)
 
     def test_ai_details_official_filename_is_accepted(self) -> None:
         result = self.run_audit(

@@ -1,7 +1,4 @@
 interface:
-  display_name: "国赛数学建模论文"
-  short_description: "整理建模包并生成经过完整审计的 CUMCM 论文。"
-  default_prompt: "使用 $write-cumcm-paper 按 review-paper 配置生成完整论文，并通过证据、内容、格式、视觉和独立逻辑审计。"
-
-policy:
-  allow_implicit_invocation: true
+  display_name: "国赛数学建模论文写作"
+  short_description: "从 Train 已批准人工包写作并审计 CUMCM 论文。"
+  default_prompt: "使用 $write-cumcm-paper 从 F:\\train 的已批准人工包撰写、排版并审计完整论文。"

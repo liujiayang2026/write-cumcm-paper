@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{cumcm-paper}[2026/06/28 CUMCM paper style]
+\ProvidesPackage{cumcm-paper}[2026/08/12 CUMCM paper style]
 
 \RequirePackage[a4paper,top=25mm,bottom=25mm,left=30mm,right=30mm,headheight=14pt]{geometry}
 \RequirePackage{amsmath,amssymb,bm}
@@ -17,6 +17,7 @@
 \RequirePackage{algpseudocode}
 \RequirePackage{enumitem}
 \RequirePackage{fancyhdr}
+\RequirePackage{cite}
 \RequirePackage{hyperref}
 \RequirePackage{caption}
 \RequirePackage{xcolor}
@@ -29,6 +30,8 @@
   pdfsubject={},
   pdfkeywords={}
 }
+\let\cumcmplaincite\cite
+\renewcommand{\cite}[1]{\textsuperscript{\cumcmplaincite{#1}}}
 \captionsetup{font=small,labelsep=quad}
 \captionsetup[figure]{position=bottom,name=图}
 \captionsetup[table]{position=top,name=表}
@@ -105,7 +108,7 @@
   \par\vspace{0.5em}\noindent{\heiti 关键词：}{\songti #1}\par
 }
 
-\newcommand{\aimark}[1]{（#1）}
+\newcommand{\aimark}[1]{\textsuperscript{\mbox{\scriptsize〔AI-#1〕}}}
 \newcommand{\diff}{\mathop{}\!\mathrm{d}}
 \newcommand{\vect}[1]{\bm{#1}}
 \newcommand{\supportfile}[3]{{\expandafter\seqsplit\expandafter{\detokenize{#1}}} & #2 & #3 \\}

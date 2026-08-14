@@ -26,6 +26,11 @@ class DeliverySmokeTests(unittest.TestCase):
         )
         cls.manifest = json.loads(cls.manifest_text)
 
+    def prepare_run(self, run_root: Path) -> Path:
+        """Isolate prepare tests from intentional edits in the live checkout."""
+        with mock.patch.object(RUNNER, "skill_worktree_changes", return_value=[]):
+            return RUNNER.prepare_run(run_root)
+
     def test_bundle_is_self_contained_and_content_addressed(self) -> None:
         self.assertEqual(self.manifest["schema_version"], 1)
         self.assertEqual(self.manifest["id"], "cumcm-formal-delivery-smoke-v1")
@@ -48,6 +53,9 @@ class DeliverySmokeTests(unittest.TestCase):
                 "materials/demand.csv",
                 "materials/candidates.csv",
                 "materials/analyze.py",
+                "materials/results.json",
+                "materials/validation.json",
+                "materials/approved-run.txt",
             },
         )
 
@@ -81,7 +89,7 @@ class DeliverySmokeTests(unittest.TestCase):
     def test_prepare_freezes_inputs_prompt_and_skill_snapshot(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             run_root = Path(temporary) / "run-1"
-            resolved_prompt = RUNNER.prepare_run(run_root)
+            resolved_prompt = self.prepare_run(run_root)
             prompt = resolved_prompt.read_text(encoding="utf-8")
             self.assertNotIn("{{RUN_ROOT}}", prompt)
             self.assertNotIn("{{BENCHMARK_MATERIALS}}", prompt)
@@ -119,7 +127,7 @@ class DeliverySmokeTests(unittest.TestCase):
     def test_resolved_prompt_and_run_config_cannot_drift(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             run_root = Path(temporary) / "run-1"
-            RUNNER.prepare_run(run_root)
+            self.prepare_run(run_root)
             prompt = run_root / "benchmark" / "resolved-prompt.md"
             config_path = run_root / "benchmark" / "run-config.json"
             prompt.write_text(
@@ -136,7 +144,7 @@ class DeliverySmokeTests(unittest.TestCase):
     def test_run_config_field_tampering_is_detected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             run_root = Path(temporary) / "run-1"
-            RUNNER.prepare_run(run_root)
+            self.prepare_run(run_root)
             config_path = run_root / "benchmark" / "run-config.json"
             config = json.loads(config_path.read_text(encoding="utf-8"))
             config["benchmark_id"] = "tampered"
@@ -149,7 +157,7 @@ class DeliverySmokeTests(unittest.TestCase):
     def test_legacy_snapshot_does_not_depend_on_current_benchmark_or_live_skill(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             run_root = Path(temporary) / "run-1"
-            RUNNER.prepare_run(run_root)
+            self.prepare_run(run_root)
             frozen_root = run_root / "benchmark"
             config_path = frozen_root / "run-config.json"
             config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -182,7 +190,7 @@ class DeliverySmokeTests(unittest.TestCase):
     def test_acceptance_compares_audit_record_without_rewriting_it(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             run_root = Path(temporary) / "run-1"
-            RUNNER.prepare_run(run_root)
+            self.prepare_run(run_root)
             qa_root = run_root / "qa"
             qa_root.mkdir()
             (qa_root / "completion.json").write_text("{}\n", encoding="utf-8")
@@ -216,7 +224,7 @@ class DeliverySmokeTests(unittest.TestCase):
     def test_missing_delivery_cannot_pass_acceptance(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             run_root = Path(temporary) / "run-1"
-            RUNNER.prepare_run(run_root)
+            self.prepare_run(run_root)
             errors, audit_output = RUNNER.validate_delivery(run_root)
             self.assertEqual(audit_output, "")
             self.assertTrue(any("missing primary PDF" in error for error in errors))
@@ -227,7 +235,7 @@ class DeliverySmokeTests(unittest.TestCase):
     def test_contract_covers_all_formal_delivery_surfaces(self) -> None:
         self.assertEqual(self.manifest["scope"], "delivery-only-short-draft")
         expected = self.manifest["completion_expectations"]
-        self.assertEqual(expected["mode"], "analysis-and-paper")
+        self.assertEqual(expected["mode"], "writing")
         self.assertEqual(expected["questions"], ["q1", "q2"])
         self.assertTrue(expected["short_draft"])
         self.assertEqual(expected["code_placement"], "both")
@@ -239,6 +247,8 @@ class DeliverySmokeTests(unittest.TestCase):
             output["ai_details_pdf"], "delivery-smoke-paper/AI 工具使用详情.pdf"
         )
         prompt = (BENCHMARK / "prompt.md").read_text(encoding="utf-8")
+        self.assertIn("不得运行模型代码", prompt)
+        self.assertNotIn("analysis-and-paper", prompt)
         self.assertIn("`ai-use-details.tex`", prompt)
         self.assertNotIn("生成并编译 `AI 工具使用详情.tex`", prompt)
         self.assertEqual(

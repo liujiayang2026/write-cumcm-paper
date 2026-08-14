@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "method": "demand-weighted-euclidean-distance",
+  "total_demand": 70.0,
+  "weighted_centroid": {
+    "x": 1.285714,
+    "y": 1.142857
+  },
+  "baseline": {
+    "weighted_distances": {
+      "P1": 140.710678,
+      "P2": 98.994949,
+      "P3": 98.284271
+    },
+    "selected_candidate": "P3",
+    "margin_to_second": 0.710678
+  },
+  "sensitivity": {
+    "rule": "increase each demand point by 10 percent one at a time",
+    "scenarios": [
+      {
+        "increased_point": "A",
+        "weighted_distances": {
+          "P1": 140.710678,
+          "P2": 100.409163,
+          "P3": 101.112698
+        },
+        "selected_candidate": "P2",
+        "changed_from_baseline": true
+      },
+      {
+        "increased_point": "B",
+        "weighted_distances": {
+          "P1": 144.710678,
+          "P2": 101.823376,
+          "P3": 102.284271
+        },
+        "selected_candidate": "P2",
+        "changed_from_baseline": true
+      },
+      {
+        "increased_point": "C",
+        "weighted_distances": {
+          "P1": 143.710678,
+          "P2": 101.11627,
+          "P3": 101.284271
+        },
+        "selected_candidate": "P2",
+        "changed_from_baseline": true
+      },
+      {
+        "increased_point": "D",
+        "weighted_distances": {
+          "P1": 147.781746,
+          "P2": 102.530483,
+          "P3": 98.284271
+        },
+        "selected_candidate": "P3",
+        "changed_from_baseline": false
+      }
+    ],
+    "stable_scenarios": 1,
+    "scenario_count": 4,
+    "stability_rate": 0.25
+  }
+}

@@ -198,7 +198,7 @@ def verify_fixture_results(
             )
             return
         marker = manifest.get("completion_expectations", {}).get(
-            "analysis_log_marker"
+            "upstream_log_marker"
         )
         if not isinstance(marker, str) or marker not in completed.stdout:
             errors.append("fixture analysis did not emit its frozen success marker")
@@ -614,26 +614,8 @@ def validate_completion_shape(
         if visual != {"status": "passed", "report": "visual-qa.json"}:
             errors.append("completion.paper.visual_qa must point to passed visual-qa.json")
 
-    analysis = completion.get("analysis")
-    if not isinstance(analysis, dict):
-        errors.append("completion.analysis must be an object")
-    else:
-        analysis_expectations = {
-            "entrypoint": "../delivery-smoke-paper/support/code/analyze.py",
-            "command": expected["analysis_command"],
-            "working_directory": expected["analysis_working_directory"],
-            "exit_code": 0,
-            "run_log": "../delivery-smoke-paper/support/logs/analysis.log",
-            "machine_results": [
-                "../delivery-smoke-paper/support/results/results.json",
-                "../delivery-smoke-paper/support/results/validation.json",
-            ],
-            "randomness": "deterministic",
-            "random_seeds": [],
-        }
-        for key, value in analysis_expectations.items():
-            if analysis.get(key) != value:
-                errors.append(f"completion.analysis.{key} must equal {value!r}")
+    if "analysis" in completion or "verification" in completion:
+        errors.append("writing completion must not contain analysis or verification")
 
 
 def validate_visual_records(
@@ -834,6 +816,9 @@ def validate_delivery(run_root: Path) -> tuple[list[str], str]:
         source_dir / "input" / "demand.csv": "demand",
         source_dir / "input" / "candidates.csv": "candidates",
         source_dir / "support" / "code" / "analyze.py": "analysis-entrypoint",
+        source_dir / "support" / "results" / "results.json": "approved-results",
+        source_dir / "support" / "results" / "validation.json": "approved-validation",
+        source_dir / "support" / "logs" / "analysis.log": "approved-run-log",
     }
     for path, source_id in source_hash_checks.items():
         if not path.is_file():
@@ -862,7 +847,7 @@ def validate_delivery(run_root: Path) -> tuple[list[str], str]:
         errors.append(f"missing analysis log: {log_path}")
     else:
         log = log_path.read_text(encoding="utf-8", errors="replace")
-        marker = manifest["completion_expectations"]["analysis_log_marker"]
+        marker = manifest["completion_expectations"]["upstream_log_marker"]
         if marker not in log:
             errors.append("analysis log does not contain the frozen success marker")
 

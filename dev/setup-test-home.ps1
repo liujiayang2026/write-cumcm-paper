@@ -1,11 +1,18 @@
 [CmdletBinding()]
-param()
+param([string]$TestHome)
 
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $skillSource = Join-Path $repoRoot "src\write-cumcm-paper"
-$testHome = Join-Path $repoRoot "test-home"
+if ([string]::IsNullOrWhiteSpace($TestHome)) {
+    $TestHome = if ([string]::IsNullOrWhiteSpace($env:CUMCM_TEST_HOME)) {
+        Join-Path (Join-Path (Split-Path -Parent $repoRoot) ((Split-Path -Leaf $repoRoot) + "-runtime")) "test-home"
+    } else {
+        $env:CUMCM_TEST_HOME
+    }
+}
+$testHome = [System.IO.Path]::GetFullPath($TestHome)
 $skillsDirectory = Join-Path $testHome "skills"
 $skillLink = Join-Path $skillsDirectory "write-cumcm-paper"
 
@@ -27,4 +34,3 @@ if (Test-Path -LiteralPath $skillLink) {
 
 New-Item -ItemType Junction -Path $skillLink -Target $skillSource | Out-Null
 Write-Output "Created isolated test skill junction: $skillLink -> $skillSource"
-

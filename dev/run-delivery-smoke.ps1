@@ -5,6 +5,7 @@ param(
     [string]$Profile = "benchmark-provider",
     [ValidateSet("low", "medium", "high", "xhigh")]
     [string]$Reasoning = "medium",
+    [string]$TestHome,
     [switch]$PrepareOnly,
     [switch]$AcceptOnly
 )
@@ -59,8 +60,15 @@ if ($PrepareOnly) {
 }
 
 $setupScript = Join-Path $PSScriptRoot "setup-test-home.ps1"
-& $setupScript
-$testHome = Join-Path $repoRoot "test-home"
+& $setupScript -TestHome $TestHome
+if ([string]::IsNullOrWhiteSpace($TestHome)) {
+    $TestHome = if ([string]::IsNullOrWhiteSpace($env:CUMCM_TEST_HOME)) {
+        Join-Path (Join-Path (Split-Path -Parent $repoRoot) ((Split-Path -Leaf $repoRoot) + "-runtime")) "test-home"
+    } else {
+        $env:CUMCM_TEST_HOME
+    }
+}
+$testHome = [System.IO.Path]::GetFullPath($TestHome)
 $profilePath = Join-Path $testHome "$Profile.config.toml"
 if (-not (Test-Path -LiteralPath $profilePath)) {
     throw "Missing isolated provider profile: $profilePath. Run dev/sync_benchmark_provider.py first."

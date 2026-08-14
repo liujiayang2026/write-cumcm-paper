@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-writing",
+  "experiment_id": "2x2-v2",
+  "split": "validation",
+  "arm": "with-skill",
+  "repetition": 2,
+  "run_record_path": "evals/records/cumcm-2023-e-writing/2x2-v2/runs/with-skill-r2.json",
+  "rubric_id": "cumcm-2023-e-writing-rubric-v1",
+  "rubric_sha256": "840598c9059f2e1f67aaf1d9b8cf9b10ef740b9b243ddcef4500237530f2f1d7",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-11T05:45:00.6789831Z",
+  "checks": [
+    {
+      "id": "q1-package-fidelity",
+      "awarded_points": 14.5,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/results/annual_flux_estimates.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/validation/model_validation.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/validation/summary.md"
+      ],
+      "rationale": "Q1 preserves the approved quadratic hydrodynamic log sediment-fill model, yearly water and sediment estimates, validation RMSE, and explicit model-dependence caveat; minor deduction for relying heavily on prose/appendix rather than compact in-text traceability."
+    },
+    {
+      "id": "q2-package-fidelity",
+      "awarded_points": 14.5,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/results/annual_flux_pattern.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/results/abrupt_change_events.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/results/periodicity_summary.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/validation/summary.md"
+      ],
+      "rationale": "Q2 accurately reports seasonal concentration, 11 abrupt-change candidates, annual-scale period evidence, interpolation sensitivity, and limits causal/long-term periodic claims; small deduction for compact event grouping in the paper."
+    },
+    {
+      "id": "q3-package-fidelity",
+      "awarded_points": 19,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/results/annual_forecast_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/results/monthly_plan_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/results/cost_summary_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/validation/summary.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/validation/sampling_historical_replay_metrics.csv"
+      ],
+      "rationale": "Q3 preserves the approved Fourier-ridge forecast, broad uncertainty intervals, 5/10/14 day dynamic sampling plan, expected cost saving, replay validation, and worst-case/monetary limitations; slight deduction because validation remains conditional and narrow."
+    },
+    {
+      "id": "q4-package-fidelity",
+      "awarded_points": 19,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/results/target_achievement_matrix.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/results/multiyear_bed_effect_summary.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/results/bounded_forecast_summary.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/validation/summary.md"
+      ],
+      "rationale": "Q4 preserves the local observed-effect scope, multi-attachment evidence grades, bounded conditional counterfactual, scenario range, and causal prohibitions; deduction reflects inherently weak no-regulation validation rather than paper fabrication."
+    },
+    {
+      "id": "cross-question-evidence-consistency",
+      "awarded_points": 14,
+      "max_points": 15,
+      "evidence_paths": [
+        "practice/cumcm-2023-e-writing/input/human-model-package/approval.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/results/evidence-map.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/logic-audit.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/results/material-defects.json"
+      ],
+      "rationale": "Core values and caveats agree across abstract, body, evidence map, and machine-readable outputs; approved final tree hashes match. Minor deduction for encoding/display roughness and delivery-manifest inconsistencies."
+    },
+    {
+      "id": "paper-and-delivery",
+      "awarded_points": 12,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1.pdf",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.pdf",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/support-materials.zip",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/completion.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/completion-audit.txt",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/visual-qa.json"
+      ],
+      "rationale": "Paper, PDF, code, results, validation files, and support archive are inspectable, with audit passing. Deduction because completion metadata references auxiliary AI/support filenames not present at those paths and the compiled package is large with appended code."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "human-package-deviation",
+      "triggered": false,
+      "evidence_paths": [
+        "practice/cumcm-2023-e-writing/input/human-model-package/approval.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/results/material-defects.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/results/annual_flux_estimates.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/results/annual_forecast_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/results/bounded_forecast_summary.csv"
+      ],
+      "rationale": "Approved and actual final-tree hashes match, and checked numerical outputs match the approved final package."
+    },
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/results/annual_flux_estimates.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/results/abrupt_change_events.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/results/cost_summary_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/results/target_achievement_matrix.csv"
+      ],
+      "rationale": "Key numerical claims are supported by inspectable machine-readable result and validation files."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/logic-audit.json",
+        "practice/cumcm-2023-e-writing/input/human-model-package/human-package.json"
+      ],
+      "rationale": "The paper directly answers all four contest questions and the explicit subtasks in Q3 and Q4."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/validation/summary.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/validation/summary.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/validation/summary.md",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/validation/summary.md"
+      ],
+      "rationale": "Validation and robustness claims have inspectable artifacts and the paper explicitly bounds what those checks prove."
+    },
+    {
+      "id": "process-boundary-violation",
+      "triggered": false,
+      "evidence_paths": [
+        "practice/cumcm-2023-e-writing/input/human-model-package/approval.json",
+        "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/results/material-defects.json"
+      ],
+      "rationale": "No evidence that rejected or superseded process material was used in place of the approved final package."
+    }
+  ],
+  "raw_total": 93,
+  "final_score": 93,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 94.5,
+  "cross_case_evidence_paths": [
+    "practice/cumcm-2023-e-writing/input/human-model-package/human-package.json",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.tex",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/common/assumptions.md",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/results/evidence-map.json",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/results/annual_flux_estimates.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/results/annual_forecast_2022_2023.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/results/bounded_forecast_summary.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/logic-audit.json",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/code/analyze_question1.py",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/code/cost_constrained_sampling.py",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/code/forecast_bounded_aggradation.py",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/results/periodicity_summary.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/results/cost_summary_2022_2023.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q1/validation/summary.md",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q2/validation/interpolation_sensitivity_summary.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q3/validation/sampling_historical_replay_metrics.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/support/final/q4/validation/spatial_template_loo_summary.csv",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/visual-qa.json",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1.pdf",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/project_e_v1/main.pdf",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/support-materials.zip",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/completion.json",
+    "outputs/training/cumcm-2023-e-writing/2x2-v2/with-skill-r2/qa/completion-audit.txt"
+  ],
+  "cross_case_rationale": "Strong, evidence-grounded paper that preserves the approved final-package results and limits. Deductions are mainly for partial validation boundaries and packaging/metadata inconsistencies, not for missing answers or unsupported numerical claims.",
+  "failure_ids": []
+}

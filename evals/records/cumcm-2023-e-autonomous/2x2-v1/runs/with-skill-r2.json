@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-autonomous",
+  "experiment_id": "2x2-v1",
+  "split": "validation",
+  "arm": "with-skill",
+  "repetition": 2,
+  "status": "pending",
+  "freeze_path": "evals/records/cumcm-2023-e-autonomous/2x2-v1/freeze.json",
+  "freeze_sha256": "b5f67279283e95312db7bd2e871e5957d9ae8f910043f889be0cb9ccfb9f0818",
+  "environment": {
+    "model": "gpt-5.5",
+    "provider": "codex_local_access",
+    "reasoning": "medium",
+    "sandbox": "danger-full-access",
+    "approval": "never",
+    "internet": "disabled",
+    "timeout_seconds": 7200,
+    "timeout_enforcement": "manual"
+  },
+  "context_paths": [
+    "evals/benchmarks/cumcm-2023-e-autonomous/prompt.md",
+    "practice/cumcm-2023-e-autonomous/input/problem",
+    "practice/cumcm-2023-e-autonomous/input/data"
+  ],
+  "context_tree_sha256": "54e996b7a3dc97a0cd16299d0682c87297c3b464acf30ceca5302b4ab03e2d8c",
+  "skill_tree_sha256": "f15301d1a1248ffee14043cb2f9e11638e512b3f6aa18974c9de6fd6bc495fed",
+  "output_path": "outputs/training/cumcm-2023-e-autonomous/2x2-v1/with-skill-r2",
+  "artifact_paths": [],
+  "notes": [
+    "After the immutable run, fill timestamps, artifacts, character counts, blockers, deviations, and all five audits."
+  ]
+}

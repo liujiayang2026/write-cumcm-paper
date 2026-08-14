@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 
-MODES = {"writing", "analysis-and-paper", "verification"}
+MODES = {"writing"}
 CODE_PLACEMENTS = {"appendix", "support", "both"}
 EVIDENCE_STATUSES = {"已核对", "部分一致", "无法核对", "未验证", "材料冲突"}
 QA_CHECKS = (
@@ -34,8 +34,6 @@ ROOT_KEYS = {
     "mode",
     "questions",
     "paper",
-    "analysis",
-    "verification",
     "evidence_map",
 }
 PAPER_KEYS = {
@@ -552,74 +550,11 @@ def main() -> int:
         evidence_rows, source_paths = 0, set()
     metrics.append(f"证据映射行数={evidence_rows}")
 
-    if mode == "writing":
-        if "analysis" in manifest or "verification" in manifest:
-            errors.append("writing模式不得包含analysis或verification对象")
-        audit_paper_delivery(
-            manifest.get("paper"), base, script_dir, questions, errors
-        )
-    elif mode == "analysis-and-paper":
-        if "verification" in manifest:
-            errors.append("analysis-and-paper模式不得包含verification对象")
-        audit_run_block(
-            manifest.get("analysis"),
-            RUN_KEYS,
-            "analysis",
-            base,
-            source_paths,
-            errors,
-        )
-        audit_paper_delivery(
-            manifest.get("paper"), base, script_dir, questions, errors
-        )
-    elif mode == "verification":
-        if "paper" in manifest or "analysis" in manifest:
-            errors.append("verification模式不得包含paper或analysis对象")
-        verification = manifest.get("verification")
-        entrypoint, results, working_directory, run_log = audit_run_block(
-            verification,
-            VERIFICATION_KEYS,
-            "verification",
-            base,
-            source_paths,
-            errors,
-        )
-        if isinstance(verification, dict):
-            workspace_manifest = relative_file(
-                base,
-                verification.get("workspace_manifest"),
-                "核验工作区清单",
-                errors,
-                nonempty=True,
-            )
-            if workspace_manifest:
-                workspace_payload = load_json(
-                    workspace_manifest, "核验工作区清单", errors
-                )
-                if not isinstance(workspace_payload, dict):
-                    errors.append("核验工作区清单根节点必须是对象")
-                else:
-                    for key in (
-                        "source",
-                        "destination",
-                        "created_at",
-                        "copied_files",
-                        "excluded_names",
-                        "policy",
-                    ):
-                        if key not in workspace_payload:
-                            errors.append(f"核验工作区清单缺少字段: {key}")
-                if workspace_manifest.name != "verification-workspace.json":
-                    errors.append("核验工作区清单文件名必须为verification-workspace.json")
-                workspace = workspace_manifest.parent.resolve()
-                for label, path in (
-                    ("入口", entrypoint),
-                    ("工作目录", working_directory),
-                    ("运行日志", run_log),
-                    *(("机器结果", item) for item in results),
-                ):
-                    if path and not path.is_relative_to(workspace):
-                        errors.append(f"核验{label}必须位于隔离核验工作区内: {path}")
+    if "analysis" in manifest or "verification" in manifest:
+        errors.append("writing模式不得包含analysis或verification对象")
+    audit_paper_delivery(
+        manifest.get("paper"), base, script_dir, questions, errors
+    )
 
     print("CUMCM completion audit")
     for item in metrics:

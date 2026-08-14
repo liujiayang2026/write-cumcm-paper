@@ -38,12 +38,17 @@ $arguments = @(
 
 $previousHome = $env:CODEX_HOME
 $hadHome = Test-Path Env:CODEX_HOME
+$previousErrorAction = $ErrorActionPreference
 try {
     $env:CODEX_HOME = $graderHome
     $prompt = [IO.File]::ReadAllText($promptPath, [Text.Encoding]::UTF8)
+    $ErrorActionPreference = "Continue"
     $prompt | & $CodexCommand @arguments 2>&1 | Set-Content -LiteralPath $logPath -Encoding UTF8
-    if ($LASTEXITCODE -ne 0) { throw "Codex grader exited with code $LASTEXITCODE" }
+    $codexExitCode = $LASTEXITCODE
+    $ErrorActionPreference = $previousErrorAction
+    if ($codexExitCode -ne 0) { throw "Codex grader exited with code $codexExitCode" }
 } finally {
+    if ($null -ne $previousErrorAction) { $ErrorActionPreference = $previousErrorAction }
     if ($hadHome) { $env:CODEX_HOME = $previousHome } else { Remove-Item Env:CODEX_HOME -ErrorAction SilentlyContinue }
 }
 

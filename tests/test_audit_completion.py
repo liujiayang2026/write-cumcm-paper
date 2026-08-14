@@ -393,77 +393,21 @@ class CompletionAuditTests(unittest.TestCase):
             )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_analysis_mode_requires_reusable_entrypoint(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            manifest_path = self.prepare_paper(
-                Path(temporary), mode="analysis-and-paper"
-            )
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            manifest["analysis"].pop("entrypoint")
-            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-            result = self.run_audit(manifest_path)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("analysis入口", result.stdout)
-
-    def test_analysis_entrypoint_cannot_be_a_chat_log(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            manifest_path = self.prepare_paper(
-                Path(temporary), mode="analysis-and-paper"
-            )
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            manifest["analysis"]["entrypoint"] = "../support/logs/analysis.log"
-            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-            evidence_path = Path(temporary) / "qa" / "evidence-map.json"
-            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-            evidence["rows"][0]["source_artifacts"].append(
-                "../support/logs/analysis.log"
-            )
-            evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
-            result = self.run_audit(manifest_path)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("入口不能只是文档或聊天日志", result.stdout)
-
-    def test_analysis_artifacts_must_be_referenced_by_evidence(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            manifest = self.prepare_paper(root, mode="analysis-and-paper")
-            evidence_path = root / "qa" / "evidence-map.json"
-            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-            evidence["rows"][0]["source_artifacts"] = ["../input/data.xlsx"]
-            evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
-            result = self.run_audit(manifest)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("未被证据映射引用", result.stdout)
-
-    def test_stochastic_analysis_requires_seed(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            manifest_path = self.prepare_paper(
-                Path(temporary), mode="analysis-and-paper"
-            )
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            manifest["analysis"]["randomness"] = "stochastic"
-            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-            result = self.run_audit(manifest_path)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("没有记录随机种子", result.stdout)
-
-    def test_verification_mode_does_not_require_a_paper(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            result = self.run_audit(self.prepare_verification(Path(temporary)))
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertNotIn("--- 内容审计 ---", result.stdout)
-
-    def test_verification_mode_rejects_unverified_status(self) -> None:
+    def test_analysis_and_paper_mode_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             result = self.run_audit(
-                self.prepare_verification(
-                    Path(temporary),
-                    evidence_status="未验证",
-                    gap_reason="尚未运行",
-                )
+                self.prepare_paper(Path(temporary), mode="analysis-and-paper")
             )
         self.assertEqual(result.returncode, 1)
-        self.assertIn("核验模式不允许未验证状态", result.stdout)
+        self.assertIn("完成清单mode无效", result.stdout)
+        self.assertIn("完成清单包含未知字段: analysis", result.stdout)
+
+    def test_verification_mode_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = self.run_audit(self.prepare_verification(Path(temporary)))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("完成清单mode无效", result.stdout)
+        self.assertIn("完成清单包含未知字段: verification", result.stdout)
 
     def test_visual_qa_requires_every_check(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

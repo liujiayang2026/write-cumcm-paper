@@ -21,7 +21,12 @@ $auditSpec = Join-Path $repo "src\write-cumcm-paper\references\logic-audit.md"
 $schema = Join-Path $repo "src\write-cumcm-paper\assets\logic-audit.schema.json"
 $validator = Join-Path $repo "src\write-cumcm-paper\scripts\audit_logic.py"
 if ([string]::IsNullOrWhiteSpace($CodexHome)) {
-    $CodexHome = Join-Path $repo "test-home\training\no-skill"
+    $testHome = if ([string]::IsNullOrWhiteSpace($env:CUMCM_TEST_HOME)) {
+        Join-Path (Join-Path (Split-Path -Parent $repo) ((Split-Path -Leaf $repo) + "-runtime")) "test-home"
+    } else {
+        $env:CUMCM_TEST_HOME
+    }
+    $CodexHome = Join-Path $testHome "training\no-skill"
 }
 $CodexHome = [IO.Path]::GetFullPath($CodexHome)
 

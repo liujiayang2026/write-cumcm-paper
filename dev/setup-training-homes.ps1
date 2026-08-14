@@ -1,11 +1,19 @@
 [CmdletBinding()]
-param()
+param([string]$TestHome)
 
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $skillSource = Join-Path $repoRoot "src\write-cumcm-paper"
-$trainingRoot = Join-Path $repoRoot "test-home\training"
+if ([string]::IsNullOrWhiteSpace($TestHome)) {
+    $TestHome = if ([string]::IsNullOrWhiteSpace($env:CUMCM_TEST_HOME)) {
+        Join-Path (Join-Path (Split-Path -Parent $repoRoot) ((Split-Path -Leaf $repoRoot) + "-runtime")) "test-home"
+    } else {
+        $env:CUMCM_TEST_HOME
+    }
+}
+$TestHome = [System.IO.Path]::GetFullPath($TestHome)
+$trainingRoot = Join-Path $TestHome "training"
 $noSkillHome = Join-Path $trainingRoot "no-skill"
 $withSkillHome = Join-Path $trainingRoot "with-skill"
 $noSkillTarget = Join-Path $noSkillHome "skills\write-cumcm-paper"

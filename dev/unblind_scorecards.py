@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -15,10 +16,26 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--experiment", default="2x2-v2")
+    parser.add_argument(
+        "--blind-root", default="outputs/blind-grading/2x2-v2"
+    )
+    parser.add_argument(
+        "--map",
+        dest="map_path",
+        default="practice/cumcm-2017-b/experiment-admin/blind-map-2x2-v2.json",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
     repo = Path(__file__).resolve().parents[1]
-    experiment = "2x2-v2"
-    blind_root = repo / "outputs" / "blind-grading" / experiment
+    experiment = args.experiment
+    blind_root_relative = Path(args.blind_root)
+    blind_root = repo / blind_root_relative
     lock = json.loads((blind_root / "scorecard-lock.json").read_text(encoding="utf-8"))
 
     locked_codes = set()
@@ -29,11 +46,9 @@ def main() -> None:
             raise SystemExit(f"Blind scorecard changed after lock: {code}")
         locked_codes.add(code)
 
-    mapping = json.loads(
-        (repo / "practice" / "cumcm-2017-b" / "experiment-admin" / "blind-map-2x2-v2.json").read_text(
-            encoding="utf-8"
-        )
-    )
+    mapping = json.loads((repo / args.map_path).read_text(encoding="utf-8"))
+    if mapping.get("experiment_id") != experiment:
+        raise SystemExit("Blind map experiment id does not match --experiment")
     assignments = {item["anonymous_code"]: item for item in mapping["assignments"]}
     if set(assignments) != locked_codes:
         raise SystemExit("Blind map and locked scorecards do not contain the same anonymous codes")
@@ -47,7 +62,7 @@ def main() -> None:
         arm = assignment["runner_arm"]
         repetition = int(assignment["repetition"])
         output_relative = Path("outputs") / "training" / case_id / experiment / f"{arm}-r{repetition}"
-        package_relative = Path("outputs") / "blind-grading" / experiment / code
+        package_relative = blind_root_relative / code
 
         def evidence_path(value: str) -> str:
             path = Path(value)
@@ -89,11 +104,12 @@ def main() -> None:
             / "runs"
             / f"{arm}-r{repetition}.json"
         )
+        run_record = json.loads((repo / record_relative).read_text(encoding="utf-8"))
         scorecard = {
             "schema_version": 1,
             "case_id": case_id,
             "experiment_id": experiment,
-            "split": "train",
+            "split": run_record["split"],
             "arm": arm,
             "repetition": repetition,
             "run_record_path": record_relative.as_posix(),

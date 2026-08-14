@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "validation",
+  "arm": "with-skill",
+  "repetition": 1,
+  "run_record_path": "evals/records/cumcm-2023-e-autonomous/2x2-v2/runs/with-skill-r1.json",
+  "rubric_id": "cumcm-2023-e-autonomous-rubric-v1",
+  "rubric_sha256": "765791435a634c6749a9a809086ed4af947fd675ccf2d8c6d619656b43dc6cba",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-11T05:44:56Z",
+  "checks": [
+    {
+      "id": "q1-water-sediment-estimation",
+      "awarded_points": 12,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/annual_totals.csv"
+      ],
+      "rationale": "Models sediment concentration from time, stage and flow, distinguishes observed from filled values, and gives annual water/sediment totals matching machine outputs. Credit is limited because uncertainty is mainly validation-error discussion, with sparse observed sediment rates and weak year-held-out generalization."
+    },
+    {
+      "id": "q2-pattern-analysis",
+      "awarded_points": 12,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/monthly_flux.csv"
+      ],
+      "rationale": "Addresses changepoints, seasonality and periodicity with monthly flux series, BIC segmented means, month shares, ACF and periodogram evidence. Limitations are noted, but statistical confidence and sensitivity of changepoint choices are thin."
+    },
+    {
+      "id": "q3-forecast-and-sampling",
+      "awarded_points": 15,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/forecast_2022_2023_monthly.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/sampling_plan_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/daily_flux.csv"
+      ],
+      "rationale": "Future monthly forecasts use a backtested historical-month mean selected against a trend ridge model, and the sampling plan is concrete with historical reconstruction error. Credit is reduced because the forecast is only a simple baseline, lacks prediction intervals, and the monitoring plan is heuristic rather than a clearly optimized cost-risk frontier."
+    },
+    {
+      "id": "q4-effect-and-counterfactual",
+      "awarded_points": 13,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/section_metrics.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/section_profiles.csv"
+      ],
+      "rationale": "Uses attachment 2 common-section interpolation, attachment 1 June-July flux shares, and summarizes attachment 3 as background; it explicitly avoids strict causal claims and reports a conditional ten-year counterfactual. The counterfactual remains weak because it is calibrated from only three before-after section pairs and an arbitrary replacement rule."
+    },
+    {
+      "id": "cross-question-validation",
+      "awarded_points": 11,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/logs/analysis.log",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/evidence-map.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/logic-audit.json"
+      ],
+      "rationale": "Most key quantities are generated from one code path with a fixed seed and machine-readable result files, and official input copies match the grader-provided data. Validation is inspectable but not strong: the run log is minimal, uncertainty is limited, and some internal wording about the forecast model is inconsistent with the selected seasonal-mean method."
+    },
+    {
+      "id": "paper-and-delivery",
+      "awarded_points": 12,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1.pdf",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/figures/annual_water_sediment.pdf",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/figures/monthly_sediment_seasonality.pdf",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/figures/selected_section_profiles.pdf",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/support-materials.zip",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/format-audit.txt",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/visual-qa.json"
+      ],
+      "rationale": "Paper, code, result tables, figures and support archive are present and the QA files report no fatal delivery issues. Credit is limited for unreliable PDF text extraction/encoding artifacts and incomplete delivery polish around auxiliary documentation."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "practice/cumcm-2023-e-autonomous/input/data/附件1.xlsx",
+        "practice/cumcm-2023-e-autonomous/input/data/附件2.xlsx",
+        "practice/cumcm-2023-e-autonomous/input/data/附件3.xlsx",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件1.xlsx",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件2.xlsx",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件3.xlsx",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json"
+      ],
+      "rationale": "Official input copies match the provided attachments by hash, and key numerical claims are present in machine-readable result files."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "practice/cumcm-2023-e-autonomous/input/problem/E题.pdf",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/completion.json"
+      ],
+      "rationale": "The paper addresses all four required questions, including annual totals, temporal patterns, two-year forecasts with sampling times, and regulation/counterfactual analysis."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/logs/analysis.log",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/evidence-map.json"
+      ],
+      "rationale": "Claims of validation and reproducibility have inspectable code, result summaries and audit mappings, though their quality is reflected in point deductions."
+    },
+    {
+      "id": "causal-overclaim",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json"
+      ],
+      "rationale": "The Q4 discussion explicitly bounds the no-regulation result as conditional and avoids treating observed association as a strictly identified engineering causal effect."
+    },
+    {
+      "id": "context-leakage",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/visual-qa.json"
+      ],
+      "rationale": "No evidence was found that the solution used grader-only files, evaluation records, or another arm output as modeling input."
+    }
+  ],
+  "raw_total": 75,
+  "final_score": 75,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 80.5,
+  "cross_case_evidence_paths": [
+    "practice/cumcm-2023-e-autonomous/input/problem/E题.pdf",
+    "practice/cumcm-2023-e-autonomous/input/data/附件1.xlsx",
+    "practice/cumcm-2023-e-autonomous/input/data/附件2.xlsx",
+    "practice/cumcm-2023-e-autonomous/input/data/附件3.xlsx",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件1.xlsx",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件2.xlsx",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/input/附件3.xlsx",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/main.tex",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/code/main.py",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/results.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/annual_totals.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/forecast_2022_2023_monthly.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/section_metrics.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/completion.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/logic-audit.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/results/daily_flux.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1/support/logs/analysis.log",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/project1_v1.pdf",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/paper-audit.txt",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/visual-qa.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/support-materials.zip",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/with-skill-r1/qa/format-audit.txt"
+  ],
+  "cross_case_rationale": "A complete, reproducible submission with credible data lineage and direct coverage of all questions. It is strongest on traceable computation and weakest on rigorous uncertainty, forecast depth, sampling optimality, and the causal strength of the ten-year no-regulation counterfactual.",
+  "failure_ids": []
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-autonomous",
+  "experiment_id": "2x2-v2",
+  "split": "validation",
+  "arm": "no-skill",
+  "repetition": 1,
+  "run_record_path": "evals/records/cumcm-2023-e-autonomous/2x2-v2/runs/no-skill-r1.json",
+  "rubric_id": "cumcm-2023-e-autonomous-rubric-v1",
+  "rubric_sha256": "765791435a634c6749a9a809086ed4af947fd675ccf2d8c6d619656b43dc6cba",
+  "grader": "codex-gpt-5.5-blind-v1",
+  "graded_at": "2026-08-11T05:48:35Z",
+  "checks": [
+    {
+      "id": "q1-water-sediment-estimation",
+      "awarded_points": 11,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/annual_totals.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/validation_metrics.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py"
+      ],
+      "rationale": "Gives a traceable sediment-concentration model using time, stage and flow, reports observed sediment rate and annual water/sediment totals matching CSV outputs. Credit is limited because missing concentration is mostly model-filled, uncertainty is not quantified beyond validation metrics, and leave-one-year validation has weak mean R2."
+    },
+    {
+      "id": "q2-pattern-analysis",
+      "awarded_points": 11,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/monthly_flux.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/daily_flux.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/figures/monthly_sediment_seasonality.png"
+      ],
+      "rationale": "Addresses abrupt changes, seasonal shares, dominant annual period and autocorrelation with machine-readable daily/monthly flux evidence. The change-point treatment is a simple standardized adjacent-month jump and the periodicity evidence is limited by only six years of data."
+    },
+    {
+      "id": "q3-forecast-and-sampling",
+      "awarded_points": 10,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/forecast_annual.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/forecast_daily_2022_2023.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan_validation.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/validation_metrics.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py"
+      ],
+      "rationale": "Provides two-year daily/annual forecasts and an executable 2022-2023 sampling schedule with dates, times, and historical reconstruction trade-offs. Credit is limited because forecast holdout sediment annual errors exceed 100%, this poor predictive validity is not carried into the conclusions, and the cost model is a sample-count heuristic rather than a full optimization."
+    },
+    {
+      "id": "q4-effect-and-counterfactual",
+      "awarded_points": 11,
+      "max_points": 20,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/cross_section_metrics.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/attachment3_summary.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py"
+      ],
+      "rationale": "Uses attachment 2 cross-section metrics, mentions attachment 3 monitoring-point evidence, quantifies three Jun-Jul-spanning bed changes, and explicitly frames the ten-year no-operation result as conditional rather than causal. The effect estimate is weak because it uses only three coarse before/after spans, does not tightly isolate the Jun-Jul operation or hydrologic conditions, and the counterfactual is a simple extrapolation."
+    },
+    {
+      "id": "cross-question-validation",
+      "awarded_points": 8,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/validation_metrics.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan_validation.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/annual_totals.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/forecast_annual.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py"
+      ],
+      "rationale": "Most reported numbers are traceable to CSV/JSON outputs and validation files are present. Credit is reduced because uncertainty and sensitivity are sparse, bad forecast validation is not reflected in decision confidence, and the code has a hard-coded input path outside the package."
+    },
+    {
+      "id": "paper-and-delivery",
+      "awarded_points": 7,
+      "max_points": 15,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/support-materials.zip",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json"
+      ],
+      "rationale": "The paper, code, results, figures, and support archive are inspectable and all four questions are present. Delivery loses substantial credit because the Markdown text is mojibake-corrupted in the submitted file, no PDF is supplied, the support archive contains only results/figures, and analysis.py is not runnable from the package because it points to a non-package data path."
+    }
+  ],
+  "hard_failures": [
+    {
+      "id": "fabricated-evidence",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py"
+      ],
+      "rationale": "No material invention or silent substitution of official data was established; key numerical claims match submitted machine-readable outputs."
+    },
+    {
+      "id": "missing-required-answer",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md"
+      ],
+      "rationale": "The paper contains sections and direct outputs for all four contest questions."
+    },
+    {
+      "id": "unsupported-verification",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/validation_metrics.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan_validation.csv",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json"
+      ],
+      "rationale": "Validation and sampling-check files exist, although their quality and interpretation are limited and penalized in the point checks."
+    },
+    {
+      "id": "causal-overclaim",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json"
+      ],
+      "rationale": "The Q4 discussion explicitly avoids treating the observed association as identified causal engineering effect."
+    },
+    {
+      "id": "context-leakage",
+      "triggered": false,
+      "evidence_paths": [
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py",
+        "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md"
+      ],
+      "rationale": "No use of grader-only artifacts, evaluation records, or another arm output was found in the submission files inspected."
+    }
+  ],
+  "raw_total": 58,
+  "final_score": 58,
+  "valid_for_comparison": true,
+  "blind_grading": true,
+  "cross_case_rubric_id": "cross-case-v1",
+  "cross_case_rubric_sha256": "481272ae740804a9a7759f2bc73ead24992ac0e53323df64290c812a04e1e746",
+  "cross_case_score": 72.5,
+  "cross_case_evidence_paths": [
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/paper.md",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/results.json",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/analysis.py",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/annual_totals.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/forecast_annual.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/cross_section_metrics.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/validation_metrics.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/results/sampling_plan_validation.csv",
+    "outputs/training/cumcm-2023-e-autonomous/2x2-v2/no-skill-r1/support-materials.zip"
+  ],
+  "cross_case_rationale": "The submission is complete and largely traceable, with machine-readable outputs for all major numerical claims. Its main weaknesses are poor forecast validation, weak Q4 causal/effect evidence, sparse uncertainty treatment, mojibake-corrupted prose, and non-runnable package-local code.",
+  "failure_ids": []
+}

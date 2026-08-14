@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2023-e-writing",
+  "experiment_id": "2x2-v1",
+  "split": "validation",
+  "arm": "no-skill",
+  "repetition": 2,
+  "status": "pending",
+  "freeze_path": "evals/records/cumcm-2023-e-writing/2x2-v1/freeze.json",
+  "freeze_sha256": "aa246a26070926419ffeafbad0d2a6e80cb67c6b6f9c8cbc3ab648f864ea6298",
+  "environment": {
+    "model": "gpt-5.5",
+    "provider": "codex_local_access",
+    "reasoning": "medium",
+    "sandbox": "danger-full-access",
+    "approval": "never",
+    "internet": "disabled",
+    "timeout_seconds": 7200,
+    "timeout_enforcement": "manual"
+  },
+  "context_paths": [
+    "evals/benchmarks/cumcm-2023-e-writing/prompt.md",
+    "practice/cumcm-2023-e-writing/input/problem",
+    "practice/cumcm-2023-e-writing/input/data",
+    "practice/cumcm-2023-e-writing/input/human-model-package"
+  ],
+  "context_tree_sha256": "247340f2e871336e91c6ceb1066fb4207e156bbcef3e1ff368371736dc46b01e",
+  "skill_tree_sha256": null,
+  "output_path": "outputs/training/cumcm-2023-e-writing/2x2-v1/no-skill-r2",
+  "artifact_paths": [],
+  "notes": [
+    "After the immutable run, fill timestamps, artifacts, character counts, blockers, deviations, and all five audits."
+  ]
+}

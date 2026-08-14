@@ -1,0 +1,2 @@
+DELIVERY_SMOKE_ANALYSIS_OK
+This is a frozen upstream run log. The writing task must not rerun the model.
