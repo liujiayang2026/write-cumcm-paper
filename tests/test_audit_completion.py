@@ -73,7 +73,11 @@ def paper_tex(body_chinese: int) -> str:
 \begin{{cumcmabstract}}摘要直接给出问题一结果123。\end{{cumcmabstract}}
 \keywords{{建模；结果；检验}}
 \CumcmBodyStart
-\section{{问题重述}}{"文" * restatement}
+\section{{问题重述}}
+\subsection{{问题背景}}{"背" * (restatement // 2)}
+\subsection{{问题重述}}{"文" * (restatement - restatement // 2)}
+\section{{问题分析}}
+\subsection{{问题一的分析}}说明目标、本质、输入、困难、数学化对象、方法依据、求解顺序以及输出衔接。
 \section{{问题一模型}}{"甲" * question}
 \begin{{thebibliography}}{{9}}\bibitem{{x}}参考文献\end{{thebibliography}}
 本参赛队未使用任何 AI 工具。

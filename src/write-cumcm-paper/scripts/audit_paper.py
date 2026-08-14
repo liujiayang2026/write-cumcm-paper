@@ -12,6 +12,18 @@ CJK_RE = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
 QUESTION_SECTION_RE = re.compile(
     r'\\section\{((?:问题|第)[一二三四五六七八九十0-9]+(?:问)?)[^}]*\}'
 )
+SUBSECTION_RE = re.compile(r'\\subsection\{([^}]*)\}')
+SUBSECTION_RESPONSIBILITIES = (
+    ("数据准备", re.compile(r"数据|预处理|尺度|口径|输入|变量定义")),
+    ("路线选择", re.compile(r"路线|候选|选模|(?:模型|方法)选择")),
+    ("模型建立", re.compile(r"模型(?:的)?(?:建立|构建)|建模")),
+    ("参数估计", re.compile(r"参数(?:估计|确定|设置)")),
+    ("模型求解", re.compile(r"求解|算法")),
+    ("结果或方案", re.compile(r"结果|方案|日历|预测区间")),
+    ("模型验证", re.compile(r"验证|检验|稳健性|敏感性|回放|基线比较")),
+    ("适用边界", re.compile(r"局限|边界|误差来源|不确定性")),
+    ("本问结论", re.compile(r"结论|小结")),
+)
 
 
 def strip_latex_comments(text: str) -> str:
@@ -76,6 +88,54 @@ def section(text: str, begin: str, end_patterns: tuple[str, ...]) -> str:
     tail = text[start + len(begin):]
     ends = [tail.find(pattern) for pattern in end_patterns if tail.find(pattern) >= 0]
     return tail[: min(ends)] if ends else tail
+
+
+def latex_section(text: str, *titles: str) -> str:
+    """Return one named LaTeX section, stopping at the next section."""
+    title_pattern = "|".join(re.escape(title) for title in titles)
+    match = re.search(rf"\\section\{{(?:{title_pattern})\}}", text)
+    if not match:
+        return ""
+    next_section = re.search(r"\\section\{", text[match.end():])
+    end = match.end() + next_section.start() if next_section else len(text)
+    return text[match.end():end]
+
+
+def question_number(label: str) -> str:
+    """Return the Chinese/Arabic number carried by a question-section label."""
+    match = re.search(r'[一二三四五六七八九十0-9]+', label)
+    return match.group(0) if match else ""
+
+
+def missing_analysis_subsections(text: str, analysis: str) -> list[str]:
+    """Find main-question sections that lack a corresponding analysis subsection."""
+    labels: list[str] = []
+    for match in QUESTION_SECTION_RE.finditer(text):
+        label = match.group(1)
+        if label not in labels:
+            labels.append(label)
+
+    missing: list[str] = []
+    for label in labels:
+        number = re.escape(question_number(label))
+        pattern = rf"\\subsection\{{(?:问题{number}|第{number}问)(?:的)?分析[^}}]*\}}"
+        if not re.search(pattern, analysis):
+            missing.append(f"问题{question_number(label)}")
+    return missing
+
+
+def overloaded_subsections(text: str) -> list[tuple[str, list[str]]]:
+    """Return subsection titles that combine independent writing responsibilities."""
+    findings: list[tuple[str, list[str]]] = []
+    for title in SUBSECTION_RE.findall(strip_latex_comments(text)):
+        responsibilities = [
+            label
+            for label, pattern in SUBSECTION_RESPONSIBILITIES
+            if pattern.search(title)
+        ]
+        if len(responsibilities) >= 2:
+            findings.append((title, responsibilities))
+    return findings
 
 
 def main() -> int:
@@ -187,6 +247,44 @@ def main() -> int:
     for label, token in required.items():
         if token not in text:
             errors.append(f"缺少{label}: {token}")
+
+    restatement = section(
+        text,
+        r"\section{问题重述}",
+        (
+            r"\section{问题分析}",
+            r"\section{问题分析与总体路线}",
+            r"\section{模型假设}",
+        ),
+    )
+    if restatement and not args.allow_short_draft:
+        if not re.search(r"\\subsection\{问题背景\}", restatement):
+            errors.append("完整稿的问题重述必须包含二级小节：问题背景")
+        if not re.search(r"\\subsection\{问题重述\}", restatement):
+            errors.append("完整稿的问题重述必须包含二级小节：问题重述")
+
+    analysis = latex_section(text, "问题分析", "问题分析与总体路线")
+    if not analysis:
+        errors.append("缺少问题分析: \\section{问题分析}")
+    else:
+        if re.search(
+            r"\\subsection\{[^}]*(?:问题间关系[^}]*总体路线|总体路线[^}]*问题间关系)[^}]*\}",
+            analysis,
+        ):
+            errors.append(
+                "问题分析不得另设“问题间关系与总体路线”小节；"
+                "请把跨问依赖就近写入对应各问的分析"
+            )
+        if not args.allow_short_draft:
+            for label in missing_analysis_subsections(text, analysis):
+                errors.append(f"完整稿的问题分析缺少对应二级小节：{label}的分析")
+
+    if not args.allow_short_draft:
+        for title, responsibilities in overloaded_subsections(body):
+            errors.append(
+                f"完整稿的二级小节“{title}”捆绑多个独立职责："
+                f"{'、'.join(responsibilities)}；请按子任务或论证动作拆分"
+            )
 
     abstract = section(text, r"\begin{cumcmabstract}", (r"\end{cumcmabstract}",))
     if abstract:

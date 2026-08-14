@@ -91,6 +91,36 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn(r"\textbf{核心模型}", self.template_main)
         self.assertIn("不得整句或整段加粗", self.template_main)
 
+    def test_problem_restatement_separates_background_and_each_question(self):
+        self.assertIn("默认拆成“问题背景”和“问题重述”", self.writing)
+        self.assertIn("按题面各问分别成段", self.writing)
+        self.assertIn("不得把附件清单和全部任务压缩成一个并列长句", self.writing)
+        self.assertIn(r"\subsection{问题背景}", self.template_main)
+        self.assertIn(r"\subsection{问题重述}", self.template_main)
+        self.assertIn("先写“问题背景”", self.workflow)
+
+    def test_problem_analysis_is_per_question_and_reasoned(self):
+        self.assertIn("必须按题面逐问设置“问题一的分析”", self.writing)
+        self.assertIn("题目目标 → 问题本质 → 输入与可用信息", self.writing)
+        self.assertIn("不得把“问题分析”写成模型名称", self.writing)
+        self.assertIn("前问的哪项输出成为本问的输入", self.writing)
+        self.assertIn("不得另设“问题间关系与总体路线”小节", self.writing)
+        self.assertIn(r"\subsection{问题一的分析}", self.template_main)
+        self.assertIn(r"\subsection{问题二的分析}", self.template_main)
+        self.assertNotIn("确有必要时可增加“问题间关系与总体路线”", self.template_main)
+        self.assertIn("目标、本质、输入、困难、数学化对象", self.workflow)
+
+    def test_body_subsections_have_one_primary_responsibility(self):
+        self.assertIn("一个二级小节只承担一种主要职责", self.writing)
+        self.assertIn("具体方案、验证与结论", self.writing)
+        self.assertIn("拆分依据是子任务或论证职责发生变化", self.writing)
+        self.assertIn("结果展示与情境解释可放在同一小节", self.writing)
+        self.assertIn("子任务—论证动作", self.workflow)
+        self.assertIn(r"\subsection{模型检验}", self.template_main)
+        self.assertIn(r"\subsection{适用边界与局限}", self.template_main)
+        self.assertIn(r"\subsection{本问结论}", self.template_main)
+        self.assertNotIn(r"\subsection{结果与检验}", self.template_main)
+
     def test_citations_and_ai_marks_use_distinct_superscripts(self):
         self.assertIn("右上角顺序编码", self.citations)
         self.assertIn("6–8 篇", self.citations)
